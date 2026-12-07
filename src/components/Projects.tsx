@@ -281,6 +281,17 @@ export function Projects({
                             {t(translations.projects.source)}
                           </a>
                         )}
+                        {p.startUrl && (
+                          <a
+                            href={p.startUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded px-2 font-mono text-xs font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            {lang === "fa" ? "راهنمای شروع" : "Get started"}
+                          </a>
+                        )}
                         {p.packageUrl && (
                           <a
                             href={p.packageUrl}
@@ -409,6 +420,17 @@ export function Projects({
                         >
                           <Github className="h-3 w-3" aria-hidden="true" />{" "}
                           {t(translations.projects.source)}
+                        </a>
+                      )}
+                      {p.startUrl && (
+                        <a
+                          href={p.startUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded px-2 font-mono text-xs font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          {lang === "fa" ? "راهنمای شروع" : "Get started"}
                         </a>
                       )}
                       {p.packageUrl && (

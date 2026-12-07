@@ -164,7 +164,7 @@ export const translations = {
     backHome: { en: "Return to Home", fa: "بازگشت به صفحه اصلی" },
   },
   achievements: {
-    "Public Repositories": { en: "Public Repos", fa: "مخزن عمومی" },
+    "Project Showcases": { en: "Project Showcases", fa: "نمونه‌کار" },
     "Supported OS Targets": { en: "OS Targets", fa: "سیستم‌عامل" },
     "Chemistry Elements": { en: "Elements", fa: "عنصر شیمیایی" },
     "Featured Projects": { en: "Featured Projects", fa: "پروژه منتخب" },

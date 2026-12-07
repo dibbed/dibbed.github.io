@@ -73,6 +73,7 @@ export interface Project {
   architecture?: ArchitectureData;
   repoUrl?: string;
   demoUrl?: string;
+  startUrl?: string;
   packageUrl?: string;
   packageName?: string;
   focus?: string[];
@@ -120,12 +121,12 @@ export const profile: Profile = {
 
 export const achievements: Achievement[] = [
   {
-    label: "Public Repositories",
-    value: "16",
+    label: "Project Showcases",
+    value: "11",
   },
   {
     label: "Supported OS Targets",
-    value: "3",
+    value: "2",
   },
   {
     label: "Chemistry Elements",
@@ -325,6 +326,7 @@ export const projects: Project[] = [
       "محیط MCP چندسکویی برای اتوماسیون توسعه: ابزارهای نوع‌دار فایل، ترمینال، Git، مرورگر و تحلیل کد، همراه با کارهای ماندگار و بازیابی پس از خطا. اتوماسیون دسکتاپ بومی در ویندوز هم ارائه می‌شود.",
     tech: ["Python", "MCP", "SQLite", "Playwright", "LSP", "GitHub Actions"],
     repoUrl: "https://github.com/dibbed/computerpilot-mcp",
+    startUrl: "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/START_HERE.md",
     focus: ["Backend", "DevOps", "Automation"],
     featured: true,
     caseStudy: {
@@ -399,6 +401,7 @@ export const projects: Project[] = [
       "فریمورک بازیابی چندمستاجری با FastAPI، فضای برداری و کش مجزا، کلید API هش‌شده، بازیابی ترکیبی فارسی و انگلیسی، بازرتبه‌بندی و ارزیابی آفلاین بازتولیدپذیر.",
     tech: ["Python", "FastAPI", "RAG", "Vector Search", "API Security"],
     repoUrl: "https://github.com/dibbed/tenant-rag",
+    startUrl: "https://github.com/dibbed/tenant-rag/blob/main/README.md",
     focus: ["Backend", "AI/ML"],
     featured: true,
     caseStudy: {
@@ -477,6 +480,7 @@ export const projects: Project[] = [
       "وب‌اپ آموزشی فارسی‌محور با Django/DRF و Next.js برای مفاهیم روانشناسی، گراف دانش مستند، اطلس مغز و اطلاعات مرجع سنجش. ابزار تشخیص بالینی نیست.",
     tech: ["Python", "Django", "Next.js", "PostgreSQL", "Knowledge Graph"],
     repoUrl: "https://github.com/dibbed/psychology-atlas",
+    startUrl: "https://github.com/dibbed/psychology-atlas#visual-tour",
     focus: ["Backend", "Frontend", "Psychology"],
     featured: true,
     caseStudy: {
@@ -554,6 +558,7 @@ export const projects: Project[] = [
       "ربات خودمیزبان پخش صوت و تصویر در تماس‌های گروهی تلگرام با استخر حساب‌های کمکی MTProto، بازیابی پخش، مدیریت گروه و اعتبار اشتراک. نسخه آلفای اولیه در PyPI منتشر شده است.",
     tech: ["Python", "Kurigram", "PyTgCalls", "FFmpeg", "Redis", "PostgreSQL"],
     repoUrl: "https://github.com/dibbed/telegram-voice-streamer",
+    startUrl: "https://github.com/dibbed/telegram-voice-streamer/blob/main/docs/START_HERE.md",
       packageName: "telegram-voice-streamer",
       packageUrl: "https://pypi.org/project/telegram-voice-streamer/",
     focus: ["Backend", "DevOps", "Automation"],
@@ -574,6 +579,7 @@ export const projects: Project[] = [
       "جدول تناوبی آموزشی فارسی‌محور با ۱۱۸ رکورد عنصر، مدل شماتیک سه‌بعدی لایه‌ها، مقایسه، آزمون تمرینی و تخمین ساده فاز. رابط React مشترک به‌صورت ایستا در GitHub Pages یا با API و SQLite اجرا می‌شود.",
     tech: ["React", "Three.js", "Vite", "Express", "SQLite", "Playwright"],
     repoUrl: "https://github.com/dibbed/smart-periodic-table-fullstack",
+    startUrl: "https://github.com/dibbed/smart-periodic-table-fullstack/blob/main/docs/START_HERE.md",
     focus: ["Backend", "Frontend"],
     architecture: {
       mermaid:
@@ -605,6 +611,7 @@ export const projects: Project[] = [
       "کتابخانه و ابزار خط فرمان تبدیل متن به گفتار منتشرشده در PyPI با تمرکز بر فارسی. پشتیبانی از Edge TTS، gTTS و Piper آفلاین، دانلود مدل با اعتبارسنجی، FastAPI و تلگرام اختیاری و کش ایمن در چند پردازش.",
     tech: ["Python", "FastAPI", "Edge TTS", "Piper", "FFmpeg", "PyPI"],
     repoUrl: "https://github.com/dibbed/TTSKit-multi-engine-tts",
+    startUrl: "https://github.com/dibbed/TTSKit-multi-engine-tts/blob/main/docs/START_HERE.md",
     packageUrl: "https://pypi.org/project/ttskit-multi-engine/",
     packageName: "ttskit-multi-engine",
     focus: ["Backend", "AI/ML"],
@@ -644,6 +651,7 @@ export const projects: Project[] = [
       "چارچوب خط فرمان پایتونی با عامل هماهنگ‌کننده و پردازه اجرایی مجزا، قرارداد JSON، محدودیت حجم خروجی، مدیریت زمان‌پایان و اجرای آزمایشی آفلاین.",
     tech: ["Python", "CLI", "Subprocess", "Agent Workflow"],
     repoUrl: "https://github.com/dibbed/cli-orchestrator",
+    startUrl: "https://github.com/dibbed/cli-orchestrator/blob/main/docs/START_HERE.md",
     focus: ["Automation", "AI/ML"],
     architecture: {
       mermaid:
@@ -662,6 +670,7 @@ export const projects: Project[] = [
       "فیلتر آگهی‌های شغلی با Playwright، تطبیق اختیاری Gemini، ذخیره اتمیک سوابق و پیش‌نمایش به‌صورت پیش‌فرض. ارسال واقعی به اقدام صریح و بررسی دستی وضعیت نیاز دارد.",
     tech: ["Python", "Playwright", "Browser Automation", "CSV"],
     repoUrl: "https://github.com/dibbed/jobvision-auto-apply",
+    startUrl: "https://github.com/dibbed/jobvision-auto-apply/blob/main/docs/START_HERE.md",
     focus: ["Automation"],
     architecture: {
       mermaid:
@@ -680,6 +689,7 @@ export const projects: Project[] = [
       "ابزار خط فرمان پیکربندی پروکسی معکوس Nginx و گواهی Certbot، همراه با نوشتن مرحله‌ای، اعتبارسنجی و بازیابی تنظیمات قبلی در صورت خطا.",
     tech: ["Python", "Nginx", "Certbot", "TLS", "CLI"],
     repoUrl: "https://github.com/dibbed/nginx-ssl-auto",
+    startUrl: "https://github.com/dibbed/nginx-ssl-auto/blob/main/docs/START_HERE.md",
     focus: ["DevOps", "Automation"],
     architecture: {
       mermaid:
@@ -698,6 +708,7 @@ export const projects: Project[] = [
       "بررسی نقشه صندلی‌ها با Playwright، اعتبارسنجی تنظیمات محلی، آزادسازی منابع مرورگر، جلوگیری از اقدام تکراری و ثبت دستی سفارش به‌صورت پیش‌فرض.",
     tech: ["Python", "Playwright", "Browser Automation"],
     repoUrl: "https://github.com/dibbed/iranconcert_scanner",
+    startUrl: "https://github.com/dibbed/iranconcert_scanner/blob/main/docs/START_HERE.md",
     focus: ["Automation"],
     architecture: {
       mermaid:
@@ -716,6 +727,7 @@ export const projects: Project[] = [
       "ابزار خط فرمان پایتون با پشتیبان‌گیری جریانی و باینری Redis، بررسی یکپارچگی و حفظ زمان انقضا، آرشیو مرحله‌ای MongoDB و بازیابی صریح فرمت قدیمی.",
     tech: ["Python", "Redis", "MongoDB", "CLI"],
     repoUrl: "https://github.com/dibbed/redis-mongo-backup-tool",
+    startUrl: "https://github.com/dibbed/redis-mongo-backup-tool/blob/main/docs/START_HERE.md",
     focus: ["Backend", "DevOps"],
     architecture: {
       mermaid:

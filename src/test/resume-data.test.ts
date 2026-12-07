@@ -12,6 +12,14 @@ describe("public portfolio content", () => {
     }
   });
 
+  it("provides a first-use link for all showcased repositories", () => {
+    for (const project of projects) {
+      expect(project.startUrl?.startsWith(project.repoUrl ?? "missing")).toBe(true);
+    }
+    expect(achievements.find((item) => item.label === "Project Showcases")?.value).toBe(String(projects.length));
+    expect(achievements.find((item) => item.label === "Supported OS Targets")?.value).toBe("2");
+  });
+
   it("uses the renamed Telegram Voice Streamer repository and accurate stack", () => {
     const streamer = projects.find((project) => project.name === "Telegram Voice Streamer");
     expect(streamer?.repoUrl).toBe("https://github.com/dibbed/telegram-voice-streamer");
