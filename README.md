@@ -5,6 +5,7 @@ Bilingual portfolio for Python backend engineering, automation, developer toolin
 - **Live:** [https://dibbed.github.io/](https://dibbed.github.io/)
 - **GitHub:** [https://github.com/dibbed](https://github.com/dibbed)
 - **GitHub profile README:** [https://github.com/dibbed/dibbed](https://github.com/dibbed/dibbed)
+- **ComputerPilot MCP:** [verified Python package candidate](https://github.com/dibbed/computerpilot-mcp/blob/ae32dd6f1154071c8268b748fdb194f79ca5920b/docs/PYPI.md) (public PyPI upload pending)
 - **Published TTSKit SDK:** [ttskit-multi-engine on PyPI](https://pypi.org/project/ttskit-multi-engine/)
 - **Periodic table demo:** [https://dibbed.github.io/smart-periodic-table-fullstack/](https://dibbed.github.io/smart-periodic-table-fullstack/)
 

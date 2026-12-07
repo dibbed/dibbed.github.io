@@ -328,11 +328,13 @@ export const projects: Project[] = [
       "Typed MCP tools with capability gating per OS target",
       "Durable SQLite-backed jobs with restart recovery & mutation safeguards",
       "Windows and Linux CI; native Windows UIA; experimental macOS source execution",
+      "Python 3.11+ wheel candidate: clean Windows and Ubuntu WSL2 stdio and durable-job acceptance; PyPI upload pending",
     ],
     highlightsFa: [
       "ابزارهای MCP نوع‌دار با فعال‌سازی مبتنی بر قابلیت هر سیستم‌عامل",
       "کارهای ماندگار با SQLite، بازیابی پس از راه‌اندازی مجدد و محافظت از تغییرات",
       "CI ویندوز و لینوکس؛ UIA بومی ویندوز؛ اجرای آزمایشی سورس در مک",
+      "بسته آزمایشی Python 3.11+؛ نصب تمیز و اجرای Job واقعی روی ویندوز و Ubuntu WSL2 تأیید شده؛ انتشار PyPI هنوز انجام نشده",
     ],
     terminalPreview: {
       command: "python -m scripts.read_only_demo",
