@@ -20,6 +20,15 @@ describe("public portfolio content", () => {
     expect(achievements.find((item) => item.label === "Supported OS Targets")?.value).toBe("2");
   });
 
+  it("keeps ComputerPilot positioning and platform scope accurate", () => {
+    const pilot = projects.find((project) => project.name === "ComputerPilot MCP");
+    expect(pilot?.description).toContain("computer use");
+    expect(pilot?.description).toContain("document operations");
+    expect(pilot?.highlights?.join(" ")).toContain("experimental macOS");
+    expect(pilot?.terminalPreview?.command).toBe("python -m scripts.read_only_demo");
+    expect(pilot?.caseStudy?.evidence.some((item) => item.url.endsWith("COMPARISON.md"))).toBe(true);
+  });
+
   it("uses the renamed Telegram Voice Streamer repository and accurate stack", () => {
     const streamer = projects.find((project) => project.name === "Telegram Voice Streamer");
     expect(streamer?.repoUrl).toBe("https://github.com/dibbed/telegram-voice-streamer");

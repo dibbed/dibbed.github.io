@@ -6,7 +6,7 @@ A small, searchable starting point for Ali Khalili's project showcases. Each gui
 
 ## Find a project
 
-- [ComputerPilot MCP](computerpilot-mcp.md): Local coding-agent tools and durable jobs.
+- [ComputerPilot MCP](computerpilot-mcp.md): Local-first computer-use tools, document operations and durable automation.
 
 - [TTSKit](ttskit.md): Persian and multilingual speech from one Python API.
 

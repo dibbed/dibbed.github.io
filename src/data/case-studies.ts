@@ -52,34 +52,34 @@ export const caseStudies: CaseStudy[] = [
     slug: "computerpilot-mcp",
     projectName: "ComputerPilot MCP",
     repo: "computerpilot-mcp",
-    sourceCommit: "cb532f3894561f83bf3a8670883ee36eb126c6c4",
+    sourceCommit: "689c0a167fa13c191d9d04b291d080bcf8e6f69d",
     category: L("Developer infrastructure / automation", "زیرساخت توسعه و اتوماسیون"),
     headline: L(
       "Automation that knows when not to retry.",
       "اتوماسیونی که می‌داند چه زمانی نباید دوباره اجرا شود."
     ),
     deck: L(
-      "A typed MCP runtime connecting development agents to files, Git, terminal processes, browser sessions and long-running workflows, with explicit boundaries around uncertain side effects.",
-      "یک محیط اجرایی MCP با ابزارهای نوع‌دار برای فایل، Git، پردازه‌ها، مرورگر و گردش‌کارهای طولانی؛ همراه با مدیریت روشن عملیات‌هایی که نتیجه‌شان پس از قطعی نامشخص است."
+      "A local-first typed MCP runtime connecting AI agents to files, code, terminal processes, browser sessions, Windows desktop interfaces, documents and long-running workflows, with explicit handling of uncertain side effects.",
+      "محیط اجرایی MCP محلی با ابزارهای نوع‌دار برای فایل، کد، پردازه‌ها، مرورگر، دسکتاپ ویندوز، اسناد و گردش‌کارهای طولانی؛ همراه با مدیریت عملیات‌هایی که نتیجه‌شان پس از قطعی نامشخص است."
     ),
     challenge: L(
-      "Developer automation changes real systems. When a process crashes after a write, blindly replaying the step may repeat a commit, mutation or external action. The runtime also has to expose different capabilities on Windows, Linux and macOS without pretending their desktop support is identical.",
-      "اتوماسیون توسعه در سیستم واقعی تغییر ایجاد می‌کند. اگر پردازه بعد از یک عملیات نوشتن از کار بیفتد، تکرار کورکورانه ممکن است یک تغییر یا عمل خارجی را دوباره انجام دهد. از طرفی امکانات ویندوز، لینوکس و مک هم یکسان نیست."
+      "Computer-use automation changes real systems. When a process crashes after a write, blindly replaying the step may repeat a commit, mutation or external action. The runtime also has to expose different capabilities on supported Windows and Linux release targets without pretending their desktop support is identical.",
+      "اتوماسیون کنترل رایانه در سیستم واقعی تغییر ایجاد می‌کند. اگر پردازه بعد از یک عملیات نوشتن از کار بیفتد، تکرار کورکورانه ممکن است یک تغییر یا عمل خارجی را دوباره انجام دهد. امکانات ویندوز و لینوکس نیز یکسان نیست."
     ),
     implementation: L(
       "The project separates typed tool admission, operation execution, persisted job/workflow state and recovery. Durable checkpoints record progress; uncertain changes are inspected and reconciled rather than silently assumed successful or safe to repeat. Platform capability gates distinguish portable tools from Windows-only native desktop functions.",
       "سیستم اعتبارسنجی ابزار، اجرای عملیات، وضعیت ماندگار Job و Workflow و بازیابی را از هم جدا می‌کند. چک‌پوینت‌ها پیشرفت را ثبت می‌کنند و عملیات نامطمئن به‌جای تکرار خودکار، بررسی و تطبیق داده می‌شوند. محدودیت‌های هر سیستم‌عامل نیز در سطح قابلیت اعمال شده‌اند."
     ),
     outcome: L(
-      "A public developer-tooling runtime with recovery-oriented workflows, filesystem and process safeguards, and a documented cross-platform quality matrix. The source includes portable browser tooling and Windows-specific native UI automation.",
-      "یک محیط ابزار توسعه با گردش‌کارهای قابل بازیابی، محافظت از فایل و پردازه، و ماتریس مستند آزمایش چندسکویی. اتوماسیون مرورگر قابل حمل است و امکانات بومی دسکتاپ به ویندوز محدود می‌شود."
+      "A public computer-use and automation runtime with recovery-oriented workflows, filesystem and process safeguards, and a documented platform matrix. The source includes portable browser tooling and Windows-specific native UI automation.",
+      "یک محیط کنترل رایانه و اتوماسیون با گردش‌کارهای قابل بازیابی، محافظت از فایل و پردازه، و ماتریس مستند پلتفرم. اتوماسیون مرورگر قابل حمل است و امکانات بومی دسکتاپ به ویندوز محدود می‌شود."
     ),
     honestLimit: L(
-      "Recovery cannot make arbitrary external side effects transactional. Linux/macOS are documented as Preview, and macOS physical desktop acceptance is not claimed. The project is a local agent runtime, not a publicly hosted control plane.",
-      "بازیابی نمی‌تواند همه اثرات خارجی را تراکنشی کند. لینوکس و مک در مستندات با وضعیت Preview مشخص شده‌اند و پذیرش دسکتاپ واقعی روی مک ادعا نشده است. این یک محیط اجرایی محلی است، نه سرویس کنترل عمومی روی اینترنت."
+      "Recovery cannot make arbitrary external side effects transactional. Windows and Linux are release targets; macOS source execution is experimental and unsupported. The full catalog is not a sandbox, and the project is not a publicly hosted control plane.",
+      "بازیابی نمی‌تواند همه اثرات خارجی را تراکنشی کند. ویندوز و لینوکس هدف انتشار هستند؛ اجرای سورس در مک آزمایشی و بدون پشتیبانی رسمی است. کاتالوگ کامل محیط ایزوله امنیتی نیست و پروژه سرویس کنترل عمومی روی اینترنت محسوب نمی‌شود."
     ),
     stats: [
-      { value: "3", label: L("CI operating systems", "سیستم‌عامل در CI"), detail: L("Windows, Linux and macOS; native coverage differs", "ویندوز، لینوکس و مک با سطح پشتیبانی متفاوت") },
+      { value: "2", label: L("Release OS targets", "سیستم‌عامل هدف انتشار"), detail: L("Windows and Linux; native coverage differs", "ویندوز و لینوکس با سطح قابلیت بومی متفاوت") },
       { value: "SQLite", label: L("Durable job state", "وضعیت ماندگار"), detail: L("Persisted workflows and checkpoints", "گردش‌کار و چک‌پوینت") },
       { value: "MCP", label: L("Typed tool interface", "رابط ابزار نوع‌دار"), detail: L("Capability-gated operations", "عملیات وابسته به قابلیت سیستم") },
     ],
@@ -87,7 +87,7 @@ export const caseStudies: CaseStudy[] = [
     flow: [
       { name: L("Agent request", "درخواست ایجنت"), role: L("Typed MCP tool call", "فراخوانی ابزار نوع‌دار") },
       { name: L("Admission", "پذیرش"), role: L("Schema and capability checks", "اعتبارسنجی و کنترل قابلیت") },
-      { name: L("Execution", "اجرا"), role: L("File, Git, browser or process work", "کار روی فایل، Git، مرورگر یا پردازه") },
+      { name: L("Execution", "اجرا"), role: L("Files, browser, documents, desktop or processes", "کار روی فایل، مرورگر، اسناد، دسکتاپ یا پردازه") },
       { name: L("Checkpoint", "چک‌پوینت"), role: L("Persist operation and workflow state", "ذخیره وضعیت عملیات و گردش‌کار") },
       { name: L("Reconciliation", "تطبیق"), role: L("Investigate uncertain side effects", "بررسی اثرات نامطمئن") },
     ],
@@ -115,11 +115,12 @@ export const caseStudies: CaseStudy[] = [
       { kind: "architecture", label: L("Architecture and component boundaries", "معماری و مرز کامپوننت‌ها"), description: L("The runtime, orchestration and recovery model.", "ساختار اجرای ابزار، هماهنگی و بازیابی."), path: "docs/architecture.md" },
       { kind: "test", label: L("Platform capability regression", "تست قابلیت‌های سیستم‌عامل"), description: L("Actual source tests of supported and gated capabilities.", "فایل واقعی تست امکانات مجاز و محدودشده."), path: "tests/test_platform_capabilities.py" },
       { kind: "workflow", label: L("Platform validation workflow", "گردش‌کار اعتبارسنجی"), description: L("GitHub Actions configuration for cross-platform release checks.", "پیکربندی CI برای بررسی نسخه روی سیستم‌عامل‌های مختلف."), path: ".github/workflows/platform-validation.yml" },
+      { kind: "test", label: L("Read-only HTTP onboarding", "آزمون اتصال HTTP اولیه"), description: L("Isolated loopback fixture verification.", "اعتبارسنجی نمونه در سرور محلی مجزا."), path: "tests/test_read_only_demo.py" },
       { kind: "audit", label: L("Testing standards", "استانداردهای تست"), description: L("Maintainer-defined quality and verification practices.", "چارچوب کنترل کیفیت و روش‌های اعتبارسنجی پروژه."), path: "docs/development/TESTING-STANDARDS.md" },
     ],
     scopeNote: L(
-      "Source snapshot: public repository reviewed on 21 Nov 2026. Test and platform claims are scoped to the repository's own documentation, not a new external certification.",
-      "منبع: ریپازیتوری عمومی بررسی‌شده در ۲۱ نوامبر ۲۰۲۶. اطلاعات تست و پلتفرم از مستندات همان پروژه است و به‌معنای تأیید مستقل جدید نیست."
+      "Source snapshot: 7 Dec 2026. Platform and test claims are scoped to the repository's documented capabilities and recorded tests, not independent certification or an assertion that all latest CI jobs passed.",
+      "منبع: نسخه عمومی ۷ دسامبر ۲۰۲۶. ادعاهای تست و پلتفرم محدود به قابلیت‌های مستند و تست‌های ثبت‌شده است؛ نه تأیید مستقل یا ادعای موفقیت همه CIهای جدید."
     ),
   },
   {

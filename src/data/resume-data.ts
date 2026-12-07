@@ -202,7 +202,6 @@ export const skills: Skill[] = [
     items: [
       { name: "Linux" },
       { name: "Windows" },
-      { name: "macOS CI" },
       { name: "Docker" },
       { name: "Nginx" },
       { name: "GitHub Actions" },
@@ -264,14 +263,14 @@ export const experiences: Experience[] = [
     period: "2026",
     periodFa: "۲۰۲۶",
     bullets: [
-      "Develop a typed MCP runtime for filesystem, terminal, Git, testing, code intelligence, and browser tasks.",
+      "Develop a local-first MCP runtime for computer use: files, terminal, Git, code, browser, documents and native Windows desktop tasks.",
       "Implement durable jobs and workflows with restart recovery and mutation safeguards.",
-      "Validate supported functionality across Windows, Linux, and macOS CI without claiming identical native desktop support.",
+      "Validate Windows and Linux release targets; native Windows desktop tools are platform-gated and macOS source execution is experimental.",
     ],
     bulletsFa: [
-      "توسعه محیط MCP با ابزارهای نوع‌دار برای فایل‌ها، ترمینال، Git، تست، تحلیل کد و مرورگر.",
+      "توسعه محیط MCP محلی برای فایل، ترمینال، Git، تحلیل کد، مرورگر، اسناد و دسکتاپ بومی ویندوز.",
       "پیاده‌سازی کارهای ماندگار و گردش‌کارهای قابل بازیابی با محافظت از تغییرات.",
-      "آزمایش قابلیت‌های قابل پشتیبانی در Windows و Linux و CI مک، بدون ادعای پشتیبانی یکسان دسکتاپ.",
+      "اعتبارسنجی نسخه‌های ویندوز و لینوکس؛ ابزارهای بومی دسکتاپ مختص ویندوز و اجرای سورس در مک آزمایشی است.",
     ],
     tech: ["Python", "MCP", "SQLite", "Playwright", "GitHub Actions"],
   },
@@ -321,9 +320,9 @@ export const projects: Project[] = [
   {
     name: "ComputerPilot MCP",
     description:
-      "Cross-platform MCP runtime for developer automation: typed file, terminal, Git, browser and code tools, plus durable jobs, workflows and recovery safeguards. Windows has additional native desktop automation.",
+      "Local-first MCP runtime for computer use, development and automation: files, code, terminal, browsers, Windows desktop interfaces, document operations, durable jobs and recovery.",
     descriptionFa:
-      "محیط MCP چندسکویی برای اتوماسیون توسعه: ابزارهای نوع‌دار فایل، ترمینال، Git، مرورگر و تحلیل کد، همراه با کارهای ماندگار و بازیابی پس از خطا. اتوماسیون دسکتاپ بومی در ویندوز هم ارائه می‌شود.",
+      "محیط MCP محلی برای کنترل رایانه، توسعه و اتوماسیون: فایل، کد، ترمینال، مرورگر، دسکتاپ ویندوز، اسناد، کارهای ماندگار و بازیابی.",
     tech: ["Python", "MCP", "SQLite", "Playwright", "LSP", "GitHub Actions"],
     repoUrl: "https://github.com/dibbed/computerpilot-mcp",
     startUrl: "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/START_HERE.md",
@@ -332,35 +331,37 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "Automation tools must survive interruptions without silently repeating state-changing work, while supporting different operating systems.",
       problemFa: "ابزارهای اتوماسیون باید در برابر قطع شدن مقاوم باشند، بدون اینکه عملیات تغییردهنده را ناخواسته تکرار کنند؛ در عین حال روی چند سیستم‌عامل کار کنند.",
-      approach: "Typed MCP tools, OS capability gates and SQLite-backed durable jobs separate execution, authorization and recovery responsibilities.",
-      approachFa: "ابزارهای نوع‌دار MCP، محدودسازی امکانات بر اساس سیستم‌عامل و کارهای ماندگار مبتنی بر SQLite مسئولیت اجرا، مجوز و بازیابی را جدا می‌کنند.",
+      approach: "Typed MCP operations, OS capability gates, cooperative resource claims and durable local state separate execution, coordination and recovery. The full catalog is not a security sandbox.",
+      approachFa: "ابزارهای نوع‌دار MCP، قابلیت‌های وابسته به سیستم‌عامل، هماهنگی منابع و وضعیت ماندگار، اجرا و بازیابی را از هم جدا می‌کنند. کاتالوگ کامل محیط ایزوله امنیتی نیست.",
       evidence: [
         { label: "Architecture documentation", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/architecture.md" },
         { label: "Platform capability tests", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/tests/test_platform_capabilities.py" },
-        { label: "Cross-platform CI", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/.github/workflows/platform-validation.yml" },
+        { label: "Cross-platform CI configuration", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/.github/workflows/platform-validation.yml" },
+        { label: "Real read-only HTTP workflow and fixture", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/read-only-demo.md" },
+        { label: "Technical comparison", url: "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/COMPARISON.md" },
       ],
     },
     highlights: [
       "Typed MCP tools with capability gating per OS target",
       "Durable SQLite-backed jobs with restart recovery & mutation safeguards",
-      "Cross-platform CI matrix across Windows, Linux, and macOS",
+      "Windows and Linux CI; native Windows UIA; experimental macOS source execution",
     ],
     highlightsFa: [
       "ابزارهای MCP نوع‌دار با فعال‌سازی مبتنی بر قابلیت هر سیستم‌عامل",
       "کارهای ماندگار با SQLite، بازیابی پس از راه‌اندازی مجدد و محافظت از تغییرات",
-      "آزمون خودکار CI روی ویندوز، لینوکس و مک",
+      "CI ویندوز و لینوکس؛ UIA بومی ویندوز؛ اجرای آزمایشی سورس در مک",
     ],
     terminalPreview: {
-      command: "python scripts/doctor.py --check",
+      command: "python -m scripts.read_only_demo",
       output: [
         "# Demonstration only; this is not an actual diagnostic log.",
-        "# --check validates a cached success fingerprint (exit 0 or 2).",
-        "# For full validation, use the project installation guide.",
+        "# Start the local HTTP observer instance first.",
+        "# Reads a bounded window of the public synthetic fixture.",
       ],
     },
     architecture: {
       mermaid:
-        "flowchart LR\n Agent[Agent] --> MCP[MCP Runtime]\n MCP --> Tools[Typed Tools]\n Tools --> FS[Files and Git]\n Tools --> Browser[Browser and Code]\n MCP --> Jobs[Durable Jobs]\n Jobs --> Store[(SQLite State)]",
+        "flowchart LR\n Agent[Agent] --> MCP[MCP Runtime]\n MCP --> Tools[Typed Tools]\n Tools --> FS[Files and Git]\n Tools --> Browser[Browser and Desktop]\n Tools --> Docs[Document Operations]\n MCP --> Jobs[Durable Jobs]\n Jobs --> Store[(SQLite State)]",
       summary:
         "MCP runtime exposes typed tools. Long-running jobs and workflows use persistent state and recovery safeguards. Platform-specific features are capability-gated.",
       summaryFa:
@@ -375,8 +376,8 @@ export const projects: Project[] = [
         {
           id: "Tools",
           label: "Typed Tools",
-          role: "Structured interfaces for filesystem, Git, terminal sessions, Playwright browser control, and LSP code intelligence.",
-          roleFa: "رابط‌های نوع‌دار برای سیستم فایل، Git، ترمینال، کنترل مرورگر با Playwright و تحلیل کد LSP.",
+          role: "Structured interfaces for filesystem, Git, terminal, Playwright, Windows UIA, document operations and LSP code intelligence.",
+          roleFa: "رابط‌های نوع‌دار برای فایل، Git، ترمینال، مرورگر، UIA ویندوز، اسناد و تحلیل کد LSP.",
         },
         {
           id: "Jobs",

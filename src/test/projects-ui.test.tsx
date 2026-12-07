@@ -90,6 +90,6 @@ describe("project portfolio interactions", () => {
     fireEvent.mouseDown(terminalTab, { button: 0, ctrlKey: false });
     fireEvent.click(terminalTab);
     expect(screen.getByText(/not a recorded test run or live shell output/i)).toBeTruthy();
-    expect(screen.getByText(/python scripts\/doctor.py --check/i)).toBeTruthy();
+    expect(screen.getByText(/python -m scripts\.read_only_demo/i)).toBeTruthy();
   });
 });

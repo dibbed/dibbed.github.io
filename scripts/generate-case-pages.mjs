@@ -20,7 +20,7 @@ const pages = [
     slug: "computerpilot-mcp",
     title: "ComputerPilot MCP | Durable Automation Case Study | Ali Khalili",
     description:
-      "How ComputerPilot MCP handles typed developer tools, uncertain side effects, durable jobs, crash recovery and cross-platform capabilities. Source-backed architecture and tests.",
+      "How ComputerPilot MCP handles computer use, typed automation tools, uncertain side effects, durable jobs, crash recovery and platform-specific capabilities. Source-backed architecture and tests.",
   },
   {
     slug: "tenant-rag",

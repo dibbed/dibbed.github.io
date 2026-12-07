@@ -102,7 +102,7 @@ describe("routing and evidence links", () => {
     const previews = projects.map((p) => p.terminalPreview?.command ?? "").join(" | ");
     expect(previews).not.toContain("computerpilot.doctor --capabilities");
     expect(previews).not.toContain("tests/test_tenant_isolation.py");
-    expect(previews).toContain("scripts/doctor.py --check");
+    expect(previews).toContain("scripts.read_only_demo");
     expect(previews).toContain("tests/integration/test_multi_tenant_isolation.py");
   });
 });
