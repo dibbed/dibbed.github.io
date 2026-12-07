@@ -127,75 +127,77 @@ export const caseStudies: CaseStudy[] = [
     slug: "tenant-rag",
     projectName: "TenantRAG",
     repo: "tenant-rag",
-    sourceCommit: "362b8a6a008d62419566f35655b3c935c9c2021b",
+    sourceCommit: "6ca0099601ba5cabd6c58e8a20a5bf781c0c2d84",
     category: L("Backend / multi-tenant retrieval", "بک‌اند و بازیابی چندمستاجری"),
     headline: L(
       "Retrieval boundaries matter more than a clever answer.",
       "مرز دسترسی به داده مهم‌تر از یک پاسخ هوشمندانه است."
     ),
     deck: L(
-      "An API-first RAG microservice designed for SaaS backends, where authentication, vector retrieval and semantic caches all need to honor the same tenant boundary.",
-      "یک میکروسرویس RAG مبتنی بر API برای بک‌اند SaaS که در آن احراز هویت، جست‌وجوی برداری و کش معنایی باید مرز یکسانی برای داده هر مستاجر داشته باشند."
+      "An API-first RAG microservice designed for SaaS backends, where authentication, PostgreSQL forced RLS, bounded per-tenant vector stores, and semantic caches enforce the same tenant boundary.",
+      "یک میکروسرویس RAG مبتنی بر API برای بک‌اند SaaS که در آن احراز هویت، RLS اجباری PostgreSQL، فضای برداری محدود به مستاجر و کش معنایی مرز یکسانی اعمال می‌کنند."
     ),
     challenge: L(
       "A shared retrieval engine is useful until one customer's document, cache entry or API key can influence another customer's result. The difficult part is keeping authorization consistent across storage, caching, ingestion, metadata and concurrent requests.",
       "موتور بازیابی مشترک تا وقتی مفید است که سند، کش یا کلید API یک مشتری وارد نتیجه مشتری دیگر نشود. چالش اصلی حفظ یک مرز امنیتی در ذخیره‌سازی، کش، ورود اسناد، متادیتا و درخواست‌های هم‌زمان است."
     ),
     implementation: L(
-      "The service resolves caller identity through API keys stored as salted scrypt hashes, enforces tenant-scoped storage and semantic-cache partitions, and uses tenant-scoped metadata/database rules. The code supports FAISS, ChromaDB and Qdrant, with security regression tests for authorization, tenant isolation and SSRF-sensitive inputs.",
-      "سرویس هویت درخواست‌کننده را با کلیدهای API هش‌شده با scrypt و نمک مستقل مشخص می‌کند، داده برداری و کش معنایی را به مستاجر محدود می‌کند و برای متادیتا مرزهای پایگاه‌داده دارد. از FAISS، ChromaDB و Qdrant پشتیبانی می‌کند و تست‌های امنیتی برای مجوزها، جداسازی مستأجر و ورودی‌های SSRF دارد."
+      "TenantRAG resolves caller identity through salted scrypt API keys and SHA-256 sessions, enforces PostgreSQL 17 forced Row-Level Security with a non-owner NOBYPASSRLS runtime role, bounds the number of resident tenant stores via an LRU cache (max 64), indexes SemanticCache by tenant with synchronous reset invalidation, and checks isolation through a security regression suite and reproducible two-tenant end-to-end walkthrough.",
+      "سرویس TenantRAG هویت را با کلیدهای scrypt نمک‌دار و نشست‌های SHA-256 بررسی می‌کند، Row-Level Security اجباری PostgreSQL 17 را با نقش غیرمالک NOBYPASSRLS اعمال می‌کند، فضای برداری هر مستاجر را در کش LRU (سقف ۶۴ مخزن) جدا نگه می‌دارد، کش معنایی را با شاخص مستاجر و ابطال هم‌زمان به‌روز می‌کند و مرزها را با مجموعه تست رگرسیون امنیتی و دموی دومستاجری بررسی می‌کند."
     ),
     outcome: L(
-      "An inspectable FastAPI service with tenant provisioning, RAG query/ingest endpoints, multiple vector backends, provider selection and security-oriented CI. The repository also includes reproducible benchmark scripts rather than unverifiable latency claims.",
-      "یک سرویس FastAPI قابل بررسی با ساخت مستاجر، API ورود و پرسش از اسناد، چند موتور برداری، انتخاب ارائه‌دهنده مدل و CI با تمرکز امنیت. اسکریپت‌های بنچمارک هم داخل ریپازیتوری هستند تا عملکرد در محیط واقعی سنجیده شود."
+      "An inspectable FastAPI service backed by bilingual English/Persian offline evaluation (160 queries), matched startup/cache performance telemetry, un-omitted branch coverage tracking, CycloneDX SBOM generation, and end-to-end bilingual onboarding guides.",
+      "یک سرویس FastAPI قابل ممیزی همراه با ارزیابی دوزبانه فارسی/انگلیسی آفلاین (۱۶۰ پرسش)، تله‌متری همسان عملکرد، پوشش شاخه‌ای بدون استثنا، تولید SBOM و راهنمای کامل راه‌اندازی دوزبانه."
     ),
     honestLimit: L(
-      "Filesystem partitions are not disk encryption. Optional model providers and vector engines have different deployment requirements; benchmark scripts must be run in a known environment before any production latency comparison.",
-      "جداسازی فایل‌ها به معنای رمزنگاری دیسک نیست. ارائه‌دهنده‌های مدل و موتورهای برداری شرایط استقرار متفاوتی دارند و برای ادعای سرعت عملیاتی باید بنچمارک در محیط مشخص اجرا شود."
+      "Local per-tenant FAISS directories are not encryption at rest and require shared storage or Qdrant for horizontal multi-pod scaling; independent human review is still pending; release status is recorded separately.",
+      "جداسازی پوشه‌های FAISS محلی جایگزین رمزنگاری دیسک نیست و مقیاس‌پذیری افقی چندپادی به ذخیره‌ساز مشترک یا Qdrant نیاز دارد؛ بازبینی مستقل انسانی هنوز انجام نشده و وضعیت انتشار جداگانه ثبت می‌شود."
     ),
     stats: [
-      { value: "3", label: L("Vector backends", "موتور برداری"), detail: L("FAISS, ChromaDB, Qdrant", "FAISS، ChromaDB و Qdrant") },
+      { value: "RLS", label: L("Metadata isolation", "جداسازی متادیتا"), detail: L("PostgreSQL 17 forced RLS + NOBYPASSRLS", "PostgreSQL 17 RLS اجباری و نقش غیرمالک") },
       { value: "scrypt", label: L("API-key storage", "ذخیره کلید API"), detail: L("Salted hashes, not plaintext secrets", "هش نمک‌دار به جای کلید خام") },
-      { value: "RLS", label: L("Metadata isolation", "جداسازی متادیتا"), detail: L("PostgreSQL row-level security", "امنیت سطح ردیف PostgreSQL") },
+      { value: "160", label: L("Offline eval queries", "پرسش ارزیابی آفلاین"), detail: L("100 development + 60 held-out synthetic queries", "۱۰۰ پرسش توسعه و ۶۰ پرسش کنارگذاشته‌شده مصنوعی") },
     ],
-    tech: ["FastAPI", "PostgreSQL", "Redis", "FAISS", "ChromaDB", "Qdrant", "pytest"],
+    tech: ["FastAPI", "PostgreSQL", "Alembic", "Redis", "FAISS", "ChromaDB", "Qdrant", "pytest"],
     flow: [
-      { name: L("API request", "درخواست API"), role: L("Key and tenant context", "کلید و هویت مستاجر") },
-      { name: L("Authorization", "مجوز"), role: L("Tenant scope and access checks", "کنترل محدوده مستاجر") },
-      { name: L("Ingestion / query", "ورود یا پرسش"), role: L("Load, chunk, embed or retrieve", "بارگذاری، بخش‌بندی، embedding و بازیابی") },
-      { name: L("Tenant partition", "فضای مستاجر"), role: L("Vector store and semantic cache", "فضای برداری و کش معنایی") },
-      { name: L("Grounded response", "پاسخ مستند"), role: L("Return context-backed content", "پاسخ بر پایه محتوای بازیابی‌شده") },
+      { name: L("API request", "درخواست API"), role: L("Edge checks, key and tenant context", "کنترل لبه، کلید و هویت مستاجر") },
+      { name: L("PostgreSQL RLS", "RLS پایگاه‌داده"), role: L("SET LOCAL tenant scope and authorization", "محدوده تراکنش app.tenant_id و مجوزها") },
+      { name: L("Ingestion / query", "ورود یا پرسش"), role: L("Load, normalize EN/FA, chunk, embed", "بارگذاری، نرمال‌سازی دوزبانه و بردارسازی") },
+      { name: L("Tenant partition", "فضای مستاجر"), role: L("LRU-bounded store and _tenant_index cache", "مخزن با LRU محدود و کش معنایی مستاجر") },
+      { name: L("Grounded response", "پاسخ مستند"), role: L("Return tenant-scoped context and citations", "پاسخ و ارجاع محدود به مستاجر مجاز") },
     ],
     decisions: [
       {
-        title: L("Tenant boundaries across layers", "مرز مستاجر در چند لایه"),
-        choice: L("Partition vector indices and semantic cache by authenticated tenant, with database-level constraints for metadata.", "ایندکس برداری و کش با هویت مستاجر جدا می‌شوند و متادیتا هم کنترل پایگاه‌داده دارد."),
-        tradeoff: L("Isolation adds storage/key-management complexity, but reduces cross-tenant exposure paths.", "پیچیدگی مدیریت کلید و ذخیره‌سازی بیشتر می‌شود، اما مسیرهای نشت داده بین مستأجرها کمتر می‌شود."),
-        source: "tests/integration/test_multi_tenant_isolation.py",
+        title: L("Partitioning and PostgreSQL RLS over filter-only", "جداسازی و RLS به جای فیلتر ساده"),
+        choice: L("Combine PostgreSQL forced RLS with isolated tenant vector partitions, LRU eviction, and _tenant_index semantic caching.", "ترکیب RLS اجباری PostgreSQL با پارتیشن برداری مجزا، LRU و کش معنایی با شاخص مستاجر."),
+        tradeoff: L("Operates cleanly with strong blast-radius containment, at the cost of managing cold store reloads above the LRU cap.", "انفجار خطا را مهار می‌کند، ولی بالاتر از سقف LRU مستاجرها دوباره از دیسک بارگذاری می‌شوند."),
+        source: "docs/architecture/tenant-partitioning-rls-case-study.md",
       },
       {
-        title: L("Hashed API keys", "هش کلیدهای API"),
-        choice: L("Store salted scrypt hashes and verify keys by identifier with constant-time comparison.", "هش نمک‌دار scrypt ذخیره می‌شود و بررسی کلید با شناسه و مقایسه ثابت‌زمان انجام می‌شود."),
-        tradeoff: L("Credential verification is more expensive than a naive lookup, but the original secret is not retained.", "بررسی اعتبار نسبت به مقایسه ساده هزینه بیشتری دارد، ولی متن کلید حفظ نمی‌شود."),
+        title: L("Hashed API keys & role separation", "هش کلید API و تفکیک نقش"),
+        choice: L("Store salted scrypt hashes and derive system-admin rights strictly from UserRole.SUPER_ADMIN rather than key permissions.", "ذخیره هش نمک‌دار scrypt و محدود کردن دسترسی ادمین سیستم به نقش super_admin."),
+        tradeoff: L("Credential verification adds scrypt work, but avoids storing raw keys and reduces privilege-escalation risk.", "راستی‌آزمایی نسبت به مقایسه ساده سنگین‌تر است، ولی راز خام نگهداری نمی‌شود و ریسک ارتقای غیرمجاز دسترسی کاهش می‌یابد."),
         source: "tests/security/test_phase2_api_key_hashing.py",
       },
       {
-        title: L("Reproducible measurement", "اندازه‌گیری بازتولیدپذیر"),
-        choice: L("Ship cache, memory, concurrency and ingest benchmark scripts with environment-dependent output.", "اسکریپت‌های بنچمارک کش، حافظه، هم‌زمانی و ورود سند همراه پروژه ارائه شده‌اند."),
-        tradeoff: L("No single impressive latency number is universally defensible across model providers and stores.", "یک عدد سرعت واحد برای همه مدل‌ها و موتورهای برداری قابل تعمیم نیست."),
-        source: "benchmarks/bench_cache.py",
+        title: L("Reproducible demos & verification gates", "دمو و گیت‌های بازتولیدپذیر"),
+        choice: L("Ship an executable two-tenant HTTP walkthrough alongside offline bilingual evals and CI gates.", "ارائه دموی دومستاجری قابل اجرا همراه با ارزیابی آفلاین دوزبانه و گیت‌های CI."),
+        tradeoff: L("Deterministic offline embedders keep checks reproducible without hiding upstream LLM cost and latency variance.", "ارزیابی آفلاین بازتولیدپذیر است، اما جایگزین سنجش مدل زبانی زنده در محیط واقعی نمی‌شود."),
+        source: "examples/two_tenant_demo.py",
       },
     ],
     evidence: [
+      { kind: "architecture", label: L("Tenant partitioning & RLS case study", "مطالعه موردی جداسازی و RLS"), description: L("Why partitioning and PostgreSQL forced RLS replace filter-only indexing.", "چرایی جایگزینی فیلتر ساده با جداسازی چندلایه و RLS."), path: "docs/architecture/tenant-partitioning-rls-case-study.md" },
       { kind: "architecture", label: L("TenantRAG system architecture", "معماری TenantRAG"), description: L("FastAPI, retrieval, storage and cache layering.", "لایه‌های FastAPI، بازیابی، ذخیره‌سازی و کش."), path: "docs/ARCHITECTURE.md" },
+      { kind: "test", label: L("Executable two-tenant demo", "دموی اجرایی دومستاجری"), description: L("End-to-end ingest, semantic cache, 403 cross-tenant denial, revocation and reset.", "ورود سند، کش معنایی، رد ۴۰۳ بین‌مستاجری، ابطال کلید و بازنشانی."), path: "examples/two_tenant_demo.py" },
       { kind: "test", label: L("Tenant isolation integration tests", "تست یکپارچه جداسازی مستأجر"), description: L("Security boundaries under real service interactions.", "مرزهای امنیتی در تعامل سرویس."), path: "tests/integration/test_multi_tenant_isolation.py" },
-      { kind: "test", label: L("API-key hashing tests", "تست هش کلید API"), description: L("Credential hashing and verification behavior.", "رفتار ذخیره و بررسی کلید."), path: "tests/security/test_phase2_api_key_hashing.py" },
       { kind: "test", label: L("SSRF protection tests", "تست محافظت SSRF"), description: L("Input and outbound request safety checks.", "کنترل ورودی‌ها و درخواست‌های خروجی."), path: "tests/security/test_phase2_ssrf_protection.py" },
-      { kind: "workflow", label: L("Verification pipeline", "پایپ‌لاین اعتبارسنجی"), description: L("CI gates for tests, security and static checks.", "گیت‌های CI برای تست، امنیت و بررسی ایستا."), path: ".github/workflows/ci.yml" },
+      { kind: "architecture", label: L("Bounded comparison & readiness report", "مقایسه فنی و گزارش نهایی آمادگی"), description: L("Architectural tradeoffs, coverage, mutation results, and disclosed blockers.", "موازنه‌های معماری، پوشش، تست جهش و محدودیت‌های شفاف."), path: "docs/reviews/tenant-rag-hardening/final-report.md" },
+      { kind: "workflow", label: L("Verification pipeline", "پایپ‌لاین اعتبارسنجی"), description: L("CI gates for tests, PostgreSQL RLS, security, SBOM and static checks.", "گیت‌های CI برای تست، RLS، امنیت، SBOM و بررسی ایستا."), path: ".github/workflows/ci.yml" },
     ],
     scopeNote: L(
-      "Source snapshot: public repository reviewed on 21 Nov 2026. Feature descriptions are backed by source and docs; no hosted demo, live benchmark or independent penetration-test result is claimed.",
-      "منبع: ریپازیتوری عمومی بررسی‌شده در ۲۱ نوامبر ۲۰۲۶. قابلیت‌ها بر پایه کد و مستندات هستند؛ دموی آنلاین، بنچمارک زنده یا نتیجه تست نفوذ مستقل ادعا نشده است."
+      "Source snapshot: commit 6ca0099 reviewed on 7 Dec 2026. Architecture, onboarding, PostgreSQL 17 checks, offline eval and security regression counts come from verified source and CI runs; independent human review is still pending; see release status in the source repository.",
+      "منبع: کامیت 6ca0099 بررسی‌شده در ۷ دسامبر ۲۰۲۶. معماری، راهنمای راه‌اندازی، آزمون‌های PostgreSQL 17، ارزیابی آفلاین و تست‌های امنیتی مستند به سورس و CI هستند؛ بازبینی مستقل انسانی هنوز انجام نشده است؛ وضعیت انتشار در مخزن اصلی ثبت می‌شود."
     ),
   },
   {
