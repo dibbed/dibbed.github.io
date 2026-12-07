@@ -46,7 +46,7 @@ To have the site at the root URL above, use a repo named `dibbed.github.io` unde
 - The radar chart counts selected projects in each focus area; it is **not** a percentage-based skill assessment.
 - GitHub Activity loads public events from GitHub's API. If the API is unavailable, the site shows an explicit fallback rather than fabricated commits.
 - Repository count is a snapshot of the public GitHub profile (November 2026); update it when the count changes.
-- Full-stack APIs are not hosted by GitHub Pages. The periodic-table demo is a static frontend build.
+- Full-stack APIs are not hosted by GitHub Pages. The periodic-table demo is a static frontend build using the canonical element snapshot. The full-stack runtime uses the same React UI with Express and SQLite. See its [scientific limitations](https://github.com/dibbed/smart-periodic-table-fullstack/blob/main/docs/DATA_AND_SCIENCE.md) and [browser/CI verification](https://github.com/dibbed/smart-periodic-table-fullstack/actions/workflows/ci.yml).
 
 ### Resume (Download CV)
 

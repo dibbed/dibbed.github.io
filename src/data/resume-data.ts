@@ -563,19 +563,31 @@ export const projects: Project[] = [
   {
     name: "Smart Periodic Table",
     description:
-      "Interactive periodic table with 118 elements, 3D models, element search and chemistry challenges. React and Three.js frontend; Node/Express API in the full-stack repository. Live demo runs statically on GitHub Pages.",
+      "Persian-first educational periodic table with 118 element records, schematic 3D shell models, comparisons, practice quizzes and simplified phase estimates. The same React UI runs statically on GitHub Pages or with an Express/SQLite API.",
     descriptionFa:
-      "جدول تناوبی تعاملی با ۱۱۸ عنصر، مدل‌های سه‌بعدی، جستجو و چالش شیمی. فرانت‌اند React و Three.js و API با Express در سورس کامل؛ نسخه نمایشی روی GitHub Pages ایستا است.",
-    tech: ["React", "Three.js", "Vite", "Express", "SQLite"],
+      "جدول تناوبی آموزشی فارسی‌محور با ۱۱۸ رکورد عنصر، مدل شماتیک سه‌بعدی لایه‌ها، مقایسه، آزمون تمرینی و تخمین ساده فاز. رابط React مشترک به‌صورت ایستا در GitHub Pages یا با API و SQLite اجرا می‌شود.",
+    tech: ["React", "Three.js", "Vite", "Express", "SQLite", "Playwright"],
     repoUrl: "https://github.com/dibbed/smart-periodic-table-fullstack",
     focus: ["Backend", "Frontend"],
     architecture: {
       mermaid:
-        "flowchart LR\n UI[React and Three.js] --> Data[Element Dataset]\n API[Express API] --> DB[(SQLite)]\n API --> Data\n Demo[GitHub Pages Demo] --> UI",
+        "flowchart LR\n Data[Canonical element snapshot] --> Static[Bundled JSON]\n Data --> Seed[SQLite seed]\n Seed --> DB[(SQLite)]\n DB --> API[Express API]\n Static --> UI[React and Three.js UI]\n API --> UI",
       summary:
-        "The repository includes a Node/Express API and SQLite. The public Pages demo bundles element data and does not run the Express server.",
+        "One canonical element dataset feeds the static bundle and the default SQLite seed. Both runtimes use the same React UI; GitHub Pages does not host the API. Phase estimates are conservative educational approximations, not a phase diagram.",
       summaryFa:
-        "سورس پروژه شامل API با Express و پایگاه SQLite است، اما نسخه عمومی GitHub Pages داده عناصر را در مرورگر بارگذاری می‌کند و سرور Express ندارد.",
+        "یک مجموعه داده مرجع، داده بسته ایستا و Seed پیش‌فرض SQLite را تأمین می‌کند. هر دو حالت از رابط React مشترک استفاده می‌کنند؛ GitHub Pages میزبان API نیست. تخمین فاز صرفاً یک تقریب آموزشی است، نه نمودار تعادل فازی.",
+    },
+    caseStudy: {
+      problem: "Duplicate data, diverging client/server phase estimates, and a mobile inspector that could block element selection.",
+      problemFa: "داده‌های تکراری، اختلاف تخمین فاز در کلاینت و سرور و پنل جزئیات موبایل که می‌توانست مانع انتخاب عنصر شود.",
+      approach: "Consolidated the runtime snapshot, aligned phase logic and clarified scientific limitations. Added regression checks for all element records and Playwright coverage of the built full-stack, static and mobile Chromium views. Independent scientific review remains open.",
+      approachFa: "یکپارچه‌سازی داده مرجع، هماهنگ‌سازی منطق فاز و توضیح محدودیت‌های علمی. افزودن تست رگرسیون برای همه رکوردها و آزمون Playwright روی نسخه Full-stack، ایستا و نمای موبایل Chromium. بازبینی مستقل علمی همچنان باقی است.",
+      evidence: [
+        { label: "Data provenance and scientific limits", url: "https://github.com/dibbed/smart-periodic-table-fullstack/blob/main/docs/DATA_AND_SCIENCE.md" },
+        { label: "Phase regression tests", url: "https://github.com/dibbed/smart-periodic-table-fullstack/blob/main/tests/phase-contract.test.js" },
+        { label: "Browser tests and CI", url: "https://github.com/dibbed/smart-periodic-table-fullstack/actions/workflows/ci.yml" },
+        { label: "Live static demo", url: "https://dibbed.github.io/smart-periodic-table-fullstack/" },
+      ],
     },
     demoUrl: "https://dibbed.github.io/smart-periodic-table-fullstack/",
   },

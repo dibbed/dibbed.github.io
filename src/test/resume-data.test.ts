@@ -33,6 +33,11 @@ describe("public portfolio content", () => {
     const periodicTable = projects.find((project) => project.name === "Smart Periodic Table");
     expect(periodicTable?.demoUrl).toBe("https://dibbed.github.io/smart-periodic-table-fullstack/");
     expect(periodicTable?.description).toContain("statically");
+    expect(periodicTable?.description).toContain("schematic");
+    expect(periodicTable?.tech).toContain("Playwright");
+    expect(periodicTable?.architecture?.mermaid).toContain("Canonical element snapshot");
+    expect(periodicTable?.caseStudy?.evidence.some((item) => item.url.endsWith("DATA_AND_SCIENCE.md"))).toBe(true);
+    expect(periodicTable?.caseStudy?.evidence.some((item) => item.url.endsWith("ci.yml"))).toBe(true);
   });
 
   it("lists both verified university qualifications with distinct completion statuses", () => {
