@@ -150,8 +150,8 @@ export const caseStudies: CaseStudy[] = [
       "یک سرویس FastAPI قابل ممیزی همراه با ارزیابی دوزبانه فارسی/انگلیسی آفلاین (۱۶۰ پرسش)، تله‌متری همسان عملکرد، پوشش شاخه‌ای بدون استثنا، تولید SBOM و راهنمای کامل راه‌اندازی دوزبانه."
     ),
     honestLimit: L(
-      "Local per-tenant FAISS directories are not encryption at rest and require shared storage or Qdrant for horizontal multi-pod scaling; independent human review is still pending; release status is recorded separately.",
-      "جداسازی پوشه‌های FAISS محلی جایگزین رمزنگاری دیسک نیست و مقیاس‌پذیری افقی چندپادی به ذخیره‌ساز مشترک یا Qdrant نیاز دارد؛ بازبینی مستقل انسانی هنوز انجام نشده و وضعیت انتشار جداگانه ثبت می‌شود."
+      "Local per-tenant FAISS directories are not encryption at rest and require shared storage or Qdrant for horizontal multi-pod scaling; independent human review is still pending. Version 1.0.0 is published on PyPI, not a production deployment certification.",
+      "جداسازی پوشه‌های FAISS محلی جایگزین رمزنگاری دیسک نیست و مقیاس‌پذیری افقی چندپادی به ذخیره‌ساز مشترک یا Qdrant نیاز دارد؛ بازبینی مستقل انسانی هنوز انجام نشده است. نسخه 1.0.0 در PyPI منتشر شده، اما این انتشار گواهی آمادگی تولید نیست."
     ),
     stats: [
       { value: "RLS", label: L("Metadata isolation", "جداسازی متادیتا"), detail: L("PostgreSQL 17 forced RLS + NOBYPASSRLS", "PostgreSQL 17 RLS اجباری و نقش غیرمالک") },
@@ -196,8 +196,8 @@ export const caseStudies: CaseStudy[] = [
       { kind: "workflow", label: L("Verification pipeline", "پایپ‌لاین اعتبارسنجی"), description: L("CI gates for tests, PostgreSQL RLS, security, SBOM and static checks.", "گیت‌های CI برای تست، RLS، امنیت، SBOM و بررسی ایستا."), path: ".github/workflows/ci.yml" },
     ],
     scopeNote: L(
-      "Source snapshot: commit 6ca0099 reviewed on 7 Dec 2026. Architecture, onboarding, PostgreSQL 17 checks, offline eval and security regression counts come from verified source and CI runs; independent human review is still pending; see release status in the source repository.",
-      "منبع: کامیت 6ca0099 بررسی‌شده در ۷ دسامبر ۲۰۲۶. معماری، راهنمای راه‌اندازی، آزمون‌های PostgreSQL 17، ارزیابی آفلاین و تست‌های امنیتی مستند به سورس و CI هستند؛ بازبینی مستقل انسانی هنوز انجام نشده است؛ وضعیت انتشار در مخزن اصلی ثبت می‌شود."
+      "Source snapshot: commit 6ca0099 reviewed on 7 Dec 2026. Architecture, onboarding, PostgreSQL 17 checks, offline eval and security regression counts come from verified source and CI runs; version 1.0.0 was published from this commit and independently smoke-tested on Windows; human review is pending.",
+      "منبع: کامیت 6ca0099 بررسی‌شده در ۷ دسامبر ۲۰۲۶. معماری، راهنمای راه‌اندازی، آزمون‌های PostgreSQL 17، ارزیابی آفلاین و تست‌های امنیتی مستند به سورس و CI هستند؛ نسخه 1.0.0 از همین کامیت منتشر و نصب آن روی ویندوز بررسی شده است؛ بازبینی مستقل انسانی هنوز انجام نشده."
     ),
   },
   {

@@ -385,6 +385,7 @@ export const projects: Project[] = [
       "فریمورک بازیابی چندمستاجری با FastAPI، RLS اجباری PostgreSQL 17، فضای برداری و کش مجزا، کلید API هش‌شده با scrypt، بازیابی ترکیبی فارسی و انگلیسی، ارزیابی آفلاین بازتولیدپذیر و سخت‌سازی انتشار.",
     tech: ["Python", "FastAPI", "PostgreSQL", "Alembic", "RAG", "Vector Search", "API Security"],
     repoUrl: "https://github.com/dibbed/tenant-rag",
+    packageUrl: "https://pypi.org/project/tenant-rag/1.0.0/",
     startUrl: "https://github.com/dibbed/tenant-rag/blob/main/docs/ONBOARDING.md",
     focus: ["Backend", "AI/ML"],
     featured: true,
