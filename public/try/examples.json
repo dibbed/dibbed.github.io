@@ -1,0 +1,80 @@
+[
+  {
+    "id": "dev_en_001",
+    "language": "en",
+    "question": "What header prefix must enterprise tenants use for REST API key authentication?",
+    "answer": "Enterprise tenants use X-API-Key headers formatted with the rgb_ prefix.",
+    "sources": [
+      {
+        "passage_id": "en_auth_p1",
+        "title": "API Authentication & Key Rotation",
+        "content": "Enterprise tenants authenticate REST requests via X-API-Key headers formatted with the rgb_ prefix. All workspace keys expire automatically after 90 days unless renewed by an organization administrator. Legacy bearer tokens without SHA-256 server-side hashing were deprecated in release v2.4."
+      }
+    ]
+  },
+  {
+    "id": "dev_en_002",
+    "language": "en",
+    "question": "Which SQL command sets the active tenant identifier for PostgreSQL 17 RLS?",
+    "answer": "TenantRAG sets app.current_tenant inside transaction-local configuration using SET LOCAL.",
+    "sources": [
+      {
+        "passage_id": "en_rls_p1",
+        "title": "PostgreSQL Row-Level Security Isolation",
+        "content": "PostgreSQL 17 isolation sets app.current_tenant inside transaction-local configuration via SET LOCAL before executing any repository query. Both ENABLE ROW LEVEL SECURITY and FORCE ROW LEVEL SECURITY are enforced for non-owner runtime roles across tenant tables."
+      }
+    ]
+  },
+  {
+    "id": "dev_en_003",
+    "language": "en",
+    "question": "What happens to active sessions when an admin downgrades a member to viewer?",
+    "answer": "TenantRAG immediately revokes active interactive sessions and strips administrative permissions.",
+    "sources": [
+      {
+        "passage_id": "en_auth_p2",
+        "title": "Session Revocation on Role Changes",
+        "content": "When an administrator downgrades a team member's role from admin to viewer, TenantRAG immediately revokes active interactive sessions and strips administrative permissions such as delete_documents and rotate_keys."
+      }
+    ]
+  },
+  {
+    "id": "dev_fa_001",
+    "language": "fa",
+    "question": "سازمان‌ها برای احراز هویت درخواست‌های API از چه هدر و پیشوندی باید استفاده کنند؟",
+    "answer": "سازمان‌ها باید هدر X-API-Key با پیشوند rgb_ را برای احراز هویت API ارسال کنند.",
+    "sources": [
+      {
+        "passage_id": "fa_auth_p1",
+        "title": "سیاست احراز هویت و چرخش کلید API",
+        "content": "سازمان‌ها برای ارسال درخواست‌های API باید هدر X-API-Key با پیشوند rgb_ را ارسال کنند. تمامی کلیدهای دسترسی پس از ۹۰ روز به صورت خودکار منقضی می‌شوند و کلیدهای غیرفعال یا لغوشده بلافاصله مسدود می‌گردند."
+      }
+    ]
+  },
+  {
+    "id": "dev_fa_002",
+    "language": "fa",
+    "question": "مقدار شناسه سازمان در PostgreSQL 17 با چه دستوری تنظیم می‌شود؟",
+    "answer": "مقدار app.current_tenant با دستور SET LOCAL در ابتدای هر تراکنش تنظیم می‌شود و FORCE ROW LEVEL SECURITY اجرا می‌گردد.",
+    "sources": [
+      {
+        "passage_id": "fa_rls_p1",
+        "title": "جداسازی پایگاه‌داده با RLS در پستگرس‌کیو‌ال",
+        "content": "پایگاه‌داده PostgreSQL 17 مقدار app.current_tenant را با دستور SET LOCAL در ابتدای هر تراکنش تنظیم می‌کند. سیاست FORCE ROW LEVEL SECURITY برای نقش غیرمالک اجرا می‌شود تا هیچ سازمانی به داده‌های سازمان دیگر دسترسی نداشته باشد."
+      }
+    ]
+  },
+  {
+    "id": "dev_fa_003",
+    "language": "fa",
+    "question": "هنگام کاهش نقش کاربر از مدیر به بیننده چه اتفاقی برای نشست‌های فعال می‌افتد؟",
+    "answer": "نشست‌های فعال بلافاصله ابطال می‌شوند و مجوزهای مدیریتی از حساب کاربر سلب می‌گردد.",
+    "sources": [
+      {
+        "passage_id": "fa_auth_p2",
+        "title": "لغو نشست هنگام تغییر نقش کاربر",
+        "content": "در صورت کاهش سطح دسترسی کاربر از مدیر به بیننده، نشست‌های فعال بلافاصله ابطال می‌شوند و مجوزهای مدیریتی مانند حذف اسناد و چرخش کلیدها از حساب کاربر سلب می‌گردد."
+      }
+    ]
+  }
+]

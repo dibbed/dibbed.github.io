@@ -41,6 +41,19 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Set up Python for project guides
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+
+      - name: Build searchable guides
+        run: |
+          python -m pip install -r requirements-docs.txt
+          python -m mkdocs build --strict
+          node scripts/verify-guide-assets.mjs
+
       - name: Verify output assets
         run: |
           test -f dist/index.html
@@ -55,6 +68,11 @@ jobs:
             grep -Fq "https://dibbed.github.io/case-studies/$project/" "dist/case-studies/$project/index.html"
             grep -Eq 'src="/assets/' "dist/case-studies/$project/index.html"
           done
+          test -f dist/guides/index.html
+          test -f dist/guides/search/search_index.json
+          test -f dist/try/index.html
+          test -f dist/try/examples.json
+          test -s dist/try/persian-offline-demo.mp3
           test -f dist/sitemap.xml
           test -f dist/robots.txt
 

@@ -36,6 +36,12 @@ describe("project portfolio interactions", () => {
     expect(screen.getAllByText("Psychology Atlas").length).toBeGreaterThan(0);
   });
 
+  it("links to the real samples and searchable project guides", () => {
+    render(<ProjectHarness />);
+    expect(screen.getByRole("link", { name: "Try real project samples" }).getAttribute("href")).toBe("/try/");
+    expect(screen.getByRole("link", { name: "Searchable project guides" }).getAttribute("href")).toBe("/guides/");
+  });
+
   it("searches project names and shows an honest empty state", () => {
     const { container } = render(<ProjectHarness />);
     const search = screen.getByRole("searchbox");

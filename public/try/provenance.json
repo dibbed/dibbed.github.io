@@ -1,0 +1,21 @@
+{
+  "corpus": {
+    "repo": "dibbed/tenant-rag",
+    "commit": "b06983e8893c537cdba8812eaa37071227d62238",
+    "split": "dev",
+    "files": {
+      "corpus_docs.jsonl": "7b89c9276e9cb68328db8cd4551b4b0468002323d5f6fef4151072eba626dc41",
+      "dev_queries.jsonl": "be9ea63b57c867b15c50bf6ffcfa1a6781c09f38478984b08d599a255a4680af",
+      "manifest.json": "43c8b5ec82ff6f493807d49ce069a007c1acf151bca83d3d2351c93951a9b94e"
+    },
+    "sample_sha256": "f6728478df2f2636bfd948f875886902ef788490bb8a1619dd148a745562cc6b"
+  },
+  "audio": {
+    "engine": "piper",
+    "package": "ttskit-multi-engine==1.1.4",
+    "voice": "fa_IR-amir-medium",
+    "new_sample_sha256": "0e0071e14f78094c3eea8b889717e71e72b410c23be9a0ce8681f111c474053b",
+    "original_sample_sha256": "6176532e77b0ba609ce61ee1a7eb942ab5656f4971190da6f0df50deb168c466",
+    "source": "https://github.com/dibbed/TTSKit-multi-engine-tts"
+  }
+}

@@ -64,3 +64,7 @@ Place your PDF as `public/resume.pdf`, then commit and push. After deploy, the â
 - public/favicon.svg is the white AK monogram with a fully transparent background. Regenerate PNG/ICO fallbacks with python scripts/generate-favicons.py (requires Pillow).
 - The root URL remains /resume.pdf for backward compatibility; download buttons save Ali_Khalili_CV.pdf.
 - Edit the source scripts and validate generated assets before committing changes.
+
+## Project guides and sample gallery
+
+The Pages build includes a searchable MkDocs guide hub and a static, no-login sample gallery. For local verification, after `npm run build` run `python -m pip install -r requirements-docs.txt` and `python -m mkdocs build --strict`. Then serve `dist` over HTTP. The gallery plays pre-generated TTS recordings and displays six labelled public TenantRAG development examples, not live inference.

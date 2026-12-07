@@ -85,6 +85,14 @@ export function Projects({
   return (
     <section id="projects" className="scroll-mt-24 px-4 py-14 sm:py-24">
       <div className="mx-auto max-w-5xl">
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
+            <a href="/try/" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10 focus-visible:outline focus-visible:outline-2">
+              {lang === "fa" ? "دموها و نمونه‌های واقعی" : "Try real project samples"}
+            </a>
+            <a href="/guides/" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline focus-visible:outline-2">
+              {lang === "fa" ? "راهنمای جست‌وجوپذیر پروژه‌ها" : "Searchable project guides"}
+            </a>
+          </div>
         <motion.h2
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

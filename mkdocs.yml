@@ -1,0 +1,27 @@
+site_name: Ali Khalili | Project guides
+site_url: https://dibbed.github.io/guides/
+repo_url: https://github.com/dibbed/dibbed.github.io
+edit_uri: edit/main/guides-src/
+docs_dir: guides-src
+site_dir: dist/guides
+strict: true
+theme:
+  name: mkdocs
+  color_mode: auto
+  user_color_mode_toggle: true
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Projects:
+      - "ComputerPilot MCP": computerpilot-mcp.md
+      - "TTSKit": ttskit.md
+      - "TenantRAG": tenant-rag.md
+      - "Telegram Voice Streamer": telegram-voice-streamer.md
+      - "Psychology Atlas": psychology-atlas.md
+      - "Smart Periodic Table": smart-periodic-table-fullstack.md
+      - "CLI Orchestrator": cli-orchestrator.md
+      - "Nginx SSL Auto": nginx-ssl-auto.md
+      - "Redis & Mongo Backup Tool": redis-mongo-backup-tool.md
+      - "JobVision Auto Apply": jobvision-auto-apply.md
+      - "IranConcert Scanner": iranconcert_scanner.md
