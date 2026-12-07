@@ -394,9 +394,9 @@ export const projects: Project[] = [
   {
     name: "TenantRAG",
     description:
-      "Multi-tenant retrieval framework built with FastAPI. Isolates tenant vector stores and semantic caches, authenticates requests with hashed API keys, and documents its security boundaries.",
+      "Multi-tenant FastAPI retrieval framework with tenant-scoped vector stores and caches, hashed API keys, bilingual English/Persian hybrid retrieval, reranking and reproducible offline evaluation.",
     descriptionFa:
-      "فریمورک بازیابی اطلاعات چندمستاجری با FastAPI. فضای برداری و کش معنایی هر مستاجر جداست، کلیدهای API هش می‌شوند و مرزهای امنیتی مستند شده‌اند.",
+      "فریمورک بازیابی چندمستاجری با FastAPI، فضای برداری و کش مجزا، کلید API هش‌شده، بازیابی ترکیبی فارسی و انگلیسی، بازرتبه‌بندی و ارزیابی آفلاین بازتولیدپذیر.",
     tech: ["Python", "FastAPI", "RAG", "Vector Search", "API Security"],
     repoUrl: "https://github.com/dibbed/tenant-rag",
     focus: ["Backend", "AI/ML"],
@@ -404,11 +404,13 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "A multi-tenant retrieval service must not return or cache one tenant\u0027s documents for another tenant.",
       problemFa: "در سرویس بازیابی چندمستاجری، داده و پاسخ‌های کش‌شده یک مستاجر نباید به مستاجر دیگری برسد.",
-      approach: "Authentication resolves a tenant scope before retrieval, and vector stores, cache keys and tests preserve that boundary.",
-      approachFa: "درخواست پیش از بازیابی به مستاجر مشخص متصل می‌شود و فضای برداری، کلیدهای کش و تست‌ها مرز دسترسی را کنترل می‌کنند.",
+      approach: "Authentication resolves tenant scope before retrieval. BM25 and dense retrieval fusion, reranking and mutation-aware cache invalidation complement tenant isolation. A versioned corpus contains 100 development and 60 held-out queries; scoring uses an offline deterministic judge, not a live LLM.",
+      approachFa: "درخواست پیش از بازیابی به مستاجر مشخص متصل می‌شود. ترکیب BM25 و بازیابی برداری، بازرتبه‌بندی و ابطال کش پس از تغییر داده، جداسازی را تکمیل می‌کنند. مجموعه ارزیابی نسخه‌بندی‌شده شامل ۱۰۰ پرسش توسعه و ۶۰ پرسش کنارگذاشته‌شده است؛ داوری قطعی آفلاین جایگزین ارزیابی مدل زبانی زنده نیست.",
       evidence: [
         { label: "Architecture documentation", url: "https://github.com/dibbed/tenant-rag/blob/main/docs/ARCHITECTURE.md" },
         { label: "Multi-tenant isolation tests", url: "https://github.com/dibbed/tenant-rag/blob/main/tests/integration/test_multi_tenant_isolation.py" },
+          { label: "Bilingual offline evaluation report", url: "https://github.com/dibbed/tenant-rag/blob/main/docs/reviews/tenant-rag-hardening/rag-evaluation-report.md" },
+          { label: "Versioned evaluation corpus", url: "https://github.com/dibbed/tenant-rag/blob/main/evals/README.md" },
         { label: "CI workflow", url: "https://github.com/dibbed/tenant-rag/blob/main/.github/workflows/ci.yml" },
       ],
     },
@@ -416,11 +418,13 @@ export const projects: Project[] = [
       "Per-tenant vector store and semantic cache isolation",
       "Hashed API key authentication and explicit request validation",
       "Documented security boundaries verified by automated pytest suites",
+        "Bilingual hybrid retrieval and a 160-query offline evaluation corpus",
     ],
     highlightsFa: [
       "جداسازی کامل فضای برداری و کش معنایی به ازای هر مستاجر",
       "احراز هویت با کلیدهای API هش‌شده و اعتبارسنجی دقیق درخواست‌ها",
       "مستندسازی شفاف مرزهای امنیتی همراه با آزمون‌های خودکار pytest",
+        "بازیابی ترکیبی دوزبانه و مجموعه ارزیابی آفلاین ۱۶۰ پرسشی",
     ],
     terminalPreview: {
       command: "pytest tests/integration/test_multi_tenant_isolation.py -q",
@@ -545,11 +549,13 @@ export const projects: Project[] = [
   {
     name: "Telegram Voice Streamer",
     description:
-      "Self-hosted Telegram audio and video streaming bot with MTProto helper pools, playback recovery, group administration and subscription-credit management.",
+      "Self-hosted Telegram audio and video streaming bot with MTProto helper pools, playback recovery, group administration and subscription-credit management. Available as an initial alpha package on PyPI.",
     descriptionFa:
-      "ربات خودمیزبان پخش صوت و تصویر در تماس‌های گروهی تلگرام با استخر حساب‌های کمکی MTProto، بازیابی پخش، مدیریت گروه و اعتبار اشتراک.",
+      "ربات خودمیزبان پخش صوت و تصویر در تماس‌های گروهی تلگرام با استخر حساب‌های کمکی MTProto، بازیابی پخش، مدیریت گروه و اعتبار اشتراک. نسخه آلفای اولیه در PyPI منتشر شده است.",
     tech: ["Python", "Kurigram", "PyTgCalls", "FFmpeg", "Redis", "PostgreSQL"],
     repoUrl: "https://github.com/dibbed/telegram-voice-streamer",
+      packageName: "telegram-voice-streamer",
+      packageUrl: "https://pypi.org/project/telegram-voice-streamer/",
     focus: ["Backend", "DevOps", "Automation"],
     architecture: {
       mermaid:

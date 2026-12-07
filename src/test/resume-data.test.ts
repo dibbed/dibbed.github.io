@@ -21,6 +21,15 @@ describe("public portfolio content", () => {
     expect(JSON.stringify(projects)).not.toContain("tg-vc-player-saas");
   });
 
+  it("links the published voice streamer alpha and the bilingual RAG evaluation", () => {
+    const streamer = projects.find((project) => project.name === "Telegram Voice Streamer");
+    expect(streamer?.packageUrl).toBe("https://pypi.org/project/telegram-voice-streamer/");
+    expect(streamer?.description).toContain("alpha");
+    const rag = projects.find((project) => project.name === "TenantRAG");
+    expect(rag?.caseStudy?.approach).toContain("offline deterministic judge");
+    expect(rag?.caseStudy?.evidence.some((item) => item.url.endsWith("rag-evaluation-report.md"))).toBe(true);
+  });
+
   it("links the published TTSKit package and source-backed evidence", () => {
     const tts = projects.find((project) => project.name === "TTSKit");
     expect(tts?.packageName).toBe("ttskit-multi-engine");
