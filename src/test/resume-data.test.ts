@@ -40,6 +40,17 @@ describe("public portfolio content", () => {
     expect(periodicTable?.caseStudy?.evidence.some((item) => item.url.endsWith("ci.yml"))).toBe(true);
   });
 
+  it("reflects the small-project safety changes without claiming live verification", () => {
+    const find = (name: string) => projects.find((project) => project.name === name);
+    expect(find("CLI Orchestrator")?.architecture?.summary).toContain("not an OS sandbox");
+    expect(find("JobVision Auto-Apply")?.description).toContain("preview-only default");
+    expect(find("Nginx SSL Auto")?.description).toContain("restoration of previous configuration");
+    expect(find("IranConcert Scanner")?.description).toContain("manual order submission by default");
+    expect(find("Redis & Mongo Backup Tool")?.description).toContain("streaming binary-safe");
+    expect(find("CLI Orchestrator")?.terminalPreview).toBeUndefined();
+    expect(find("Nginx SSL Auto")?.terminalPreview).toBeUndefined();
+  });
+
   it("lists both verified university qualifications with distinct completion statuses", () => {
     expect(education).toHaveLength(2);
     expect(education[0]).toMatchObject({

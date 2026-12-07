@@ -633,107 +633,91 @@ export const projects: Project[] = [
   {
     name: "CLI Orchestrator",
     description:
-      "Python command-line harness that separates task planning from execution using an orchestrator and an isolated worker, with timeout and error handling.",
+      "Python command-line harness for a separate orchestrator and worker process, with structured JSON contracts, bounded output capture, timeout handling and offline mock workflows.",
     descriptionFa:
-      "چارچوب خط فرمان پایتونی که برنامه‌ریزی کار را از اجرای آن جدا می‌کند. عامل هماهنگ‌کننده و عامل اجرایی مجزا دارد و زمان‌پایان و خطاها را مدیریت می‌کند.",
+      "چارچوب خط فرمان پایتونی با عامل هماهنگ‌کننده و پردازه اجرایی مجزا، قرارداد JSON، محدودیت حجم خروجی، مدیریت زمان‌پایان و اجرای آزمایشی آفلاین.",
     tech: ["Python", "CLI", "Subprocess", "Agent Workflow"],
     repoUrl: "https://github.com/dibbed/cli-orchestrator",
     focus: ["Automation", "AI/ML"],
-    terminalPreview: {
-      command: "cli-orchestrator run --task plan.json --timeout 60",
-      output: [
-        "[orchestrator] parsed structured task graph (3 steps)",
-        "[worker] spawned isolated subprocess (timeout=60s)",
-        "[worker] returned structured result -> status: ok",
-      ],
-    },
     architecture: {
       mermaid:
-        "flowchart LR\n Task[Task] --> Planner[Orchestrator]\n Planner --> Worker[Isolated Worker]\n Worker --> Result[Structured Result]\n Result --> Planner",
+        "flowchart LR\n Task[Task] --> Planner[Orchestrator]\n Planner --> Worker[Worker Subprocess]\n Worker --> Capture[Bounded Output]\n Capture --> Planner",
       summary:
-        "A Python harness hands off structured tasks to an isolated worker process and handles process failures and timeouts.",
+        "Captures CLI output within configured limits, rejects nonzero exits and attempts bounded process-tree cleanup. Worker separation is not an OS sandbox.",
       summaryFa:
-        "چارچوب پایتونی، وظیفه‌های ساختاریافته را به پردازه اجرایی جداگانه واگذار می‌کند و خطاها و پایان زمان را مدیریت می‌کند.",
+        "خروجی خط فرمان را با سقف مشخص دریافت می‌کند، خروج ناموفق را رد می‌کند و برای توقف پردازه‌ها تلاش محدود انجام می‌دهد. جداسازی پردازه به معنای محیط ایزوله امنیتی نیست.",
     },
   },
   {
     name: "JobVision Auto-Apply",
     description:
-      "Playwright-based job browsing and application automation with geographic and remote-work filters, saved application history, and optional model-assisted matching.",
+      "Playwright listing filters with optional Gemini matching, atomic local application records and preview-only default. Explicit live attempts require manual pending-state review.",
     descriptionFa:
-      "اتوماسیون مرور فرصت‌های شغلی با Playwright، فیلتر دورکاری و موقعیت مکانی، ذخیره سوابق درخواست و تطبیق اختیاری با مدل زبانی.",
+      "فیلتر آگهی‌های شغلی با Playwright، تطبیق اختیاری Gemini، ذخیره اتمیک سوابق و پیش‌نمایش به‌صورت پیش‌فرض. ارسال واقعی به اقدام صریح و بررسی دستی وضعیت نیاز دارد.",
     tech: ["Python", "Playwright", "Browser Automation", "CSV"],
     repoUrl: "https://github.com/dibbed/jobvision-auto-apply",
     focus: ["Automation"],
     architecture: {
       mermaid:
-        "flowchart LR\n Filters[Job Filters] --> Browser[Playwright]\n Browser --> Jobs[Matching Listings]\n Jobs --> Review[Application Flow]\n Review --> Log[Application History]",
+        "flowchart LR\n Filters[Job Filters] --> Browser[Playwright]\n Browser --> Jobs[Matching Listings]\n Jobs --> Preview[Preview]\n Preview --> Review[Explicit Review]\n Review --> State[Atomic Pending State]",
       summary:
-        "Browser automation filters listings and records application attempts for review. It depends on the target site's current behavior.",
+        "Dry runs do not write application records; uncertain submissions are recorded as pending and blocked from automatic repetition. Live website behavior is not verified by offline tests.",
       summaryFa:
-        "اتوماسیون مرورگر آگهی‌ها را فیلتر می‌کند و سابقه درخواست‌ها را ثبت می‌کند. عملکرد آن به تغییرات سایت مقصد وابسته است.",
+        "پیش‌نمایش سوابق ارسال را تغییر نمی‌دهد. ارسال نامطمئن در وضعیت انتظار ثبت می‌شود و تکرار خودکار آن مسدود است. تست آفلاین رفتار زنده سایت را تأیید نمی‌کند.",
     },
   },
   {
     name: "Nginx SSL Auto",
     description:
-      "CLI utility for configuring Nginx reverse proxies and obtaining Let's Encrypt certificates through Certbot, including redirects and validation.",
+      "CLI for Nginx reverse proxies and Certbot TLS provisioning, with staged configuration writes, validation and restoration of previous configuration on failure.",
     descriptionFa:
-      "ابزار خط فرمان برای پیکربندی پروکسی معکوس Nginx و گرفتن گواهی Let's Encrypt با Certbot، همراه با ریدایرکت و اعتبارسنجی.",
+      "ابزار خط فرمان پیکربندی پروکسی معکوس Nginx و گواهی Certbot، همراه با نوشتن مرحله‌ای، اعتبارسنجی و بازیابی تنظیمات قبلی در صورت خطا.",
     tech: ["Python", "Nginx", "Certbot", "TLS", "CLI"],
     repoUrl: "https://github.com/dibbed/nginx-ssl-auto",
     focus: ["DevOps", "Automation"],
-    terminalPreview: {
-      command: "nginx-ssl-auto setup --domain api.example.com --upstream 127.0.0.1:8000",
-      output: [
-        "[nginx] generated reverse proxy config + validated (`nginx -t`)",
-        "[certbot] requesting Let's Encrypt TLS certificate...",
-        "[nginx] enabled HTTPS redirect and reloaded service",
-      ],
-    },
     architecture: {
       mermaid:
-        "flowchart LR\n CLI[CLI] --> Config[Nginx Config]\n CLI --> Certbot[Certbot]\n Certbot --> TLS[TLS Certificate]\n Config --> Server[Nginx]\n TLS --> Server",
+        "flowchart LR\n CLI[CLI] --> Backup[Previous Config]\n CLI --> Stage[Staged Config]\n Stage --> Validate[Validation]\n Validate --> Reload[Nginx Reload]\n Validate --> Rollback[Rollback on Failure]\n Backup --> Rollback\n CLI --> Certbot[Certbot]",
       summary:
-        "The CLI coordinates Nginx configuration, Certbot certificate issuance and optional HTTP-to-HTTPS redirects.",
+        "Checks configuration before activation and restores saved configuration on failure. Privileged live server and Certbot changes are not covered by offline tests.",
       summaryFa:
-        "ابزار خط فرمان تنظیمات Nginx و صدور گواهی Certbot و ریدایرکت اختیاری HTTP به HTTPS را هماهنگ می‌کند.",
+        "تنظیمات پیش از فعال‌سازی بررسی و در صورت شکست بازیابی می‌شوند. تست آفلاین تغییرات واقعی سرور و Certbot را پوشش نمی‌دهد.",
     },
   },
   {
     name: "IranConcert Scanner",
     description:
-      "Playwright automation for scanning seating maps, finding adjacent available seats using configurable criteria, and preserving authenticated browser sessions.",
+      "Playwright seating-map inspection with local configuration validation, browser resource cleanup, duplicate-action protection and manual order submission by default.",
     descriptionFa:
-      "اتوماسیون Playwright برای بررسی نقشه سالن، پیدا کردن صندلی‌های آزاد مجاور با معیارهای قابل تنظیم و نگهداری نشست ورود مرورگر.",
+      "بررسی نقشه صندلی‌ها با Playwright، اعتبارسنجی تنظیمات محلی، آزادسازی منابع مرورگر، جلوگیری از اقدام تکراری و ثبت دستی سفارش به‌صورت پیش‌فرض.",
     tech: ["Python", "Playwright", "Browser Automation"],
     repoUrl: "https://github.com/dibbed/iranconcert_scanner",
     focus: ["Automation"],
     architecture: {
       mermaid:
-        "flowchart LR\n Browser[Browser Session] --> Map[Seat Map]\n Map --> Scan[Availability Scan]\n Scan --> Match[Adjacent Seat Match]\n Match --> Result[Reservation Flow]",
+        "flowchart LR\n Config[Validated Config] --> Browser[Browser Lifecycle]\n Browser --> Map[Seat Map]\n Map --> Review[Bounded Selection]\n Review --> Manual[Manual Order Review]",
       summary:
-        "Browser automation inspects seat availability and can follow the configured reservation flow; outcomes depend on current website state.",
+        "Offline browser fixtures verify guarded selection, duplicate-action prevention and cancellation. The current live website and ticket purchases are not verified.",
       summaryFa:
-        "اتوماسیون مرورگر ظرفیت صندلی‌ها را بررسی می‌کند و بر اساس تنظیمات وارد روند رزرو می‌شود. نتیجه به وضعیت فعلی سایت بستگی دارد.",
+        "تست‌های مرورگر محلی کنترل انتخاب، جلوگیری از اقدام تکراری و لغو را بررسی می‌کنند. عملکرد زنده سایت و خرید بلیت تأیید نشده است.",
     },
   },
   {
     name: "Redis & Mongo Backup Tool",
     description:
-      "Small Python CLI for pattern-based Redis key backup and restore, plus MongoDB database dumps and restores using MongoDB Database Tools.",
+      "Python CLI with streaming binary-safe Redis backups, checksum validation and absolute expiry preservation; staged MongoDB archives and explicit legacy restore support.",
     descriptionFa:
-      "ابزار سبک خط فرمان پایتون برای پشتیبان‌گیری و بازیابی کلیدهای Redis بر اساس الگو و عملیات dump و restore پایگاه MongoDB.",
+      "ابزار خط فرمان پایتون با پشتیبان‌گیری جریانی و باینری Redis، بررسی یکپارچگی و حفظ زمان انقضا، آرشیو مرحله‌ای MongoDB و بازیابی صریح فرمت قدیمی.",
     tech: ["Python", "Redis", "MongoDB", "CLI"],
     repoUrl: "https://github.com/dibbed/redis-mongo-backup-tool",
     focus: ["Backend", "DevOps"],
     architecture: {
       mermaid:
-        "flowchart LR\n CLI[CLI] --> Redis[Redis Handler]\n CLI --> Mongo[MongoDB Tools]\n Redis --> Files[Backup Files]\n Mongo --> Files",
+        "flowchart LR\n CLI[CLI] --> Redis[Redis Stream]\n Redis --> Check[Integrity Check]\n Check --> Files[Backup Files]\n CLI --> Mongo[MongoDB Tools]\n Mongo --> Stage[Staged Archive]\n Stage --> Files",
       summary:
-        "An environment-configured CLI routes backup and restore requests to Redis operations and mongodump/mongorestore.",
+        "Streams Redis records without loading the complete dataset and validates backups before restoring. MongoDB archives are staged before replacement; restores are not transactional.",
       summaryFa:
-        "ابزار خط فرمان با تنظیمات محیطی عملیات پشتیبان‌گیری و بازیابی را به Redis و ابزارهای mongodump و mongorestore ارجاع می‌دهد.",
+        "رکوردهای Redis بدون بارگذاری کل داده‌ها به‌صورت جریانی ذخیره و پیش از بازیابی بررسی می‌شوند. آرشیو MongoDB قبل از جایگزینی آماده می‌شود؛ بازیابی تراکنشی نیست.",
     },
   },
 ];
