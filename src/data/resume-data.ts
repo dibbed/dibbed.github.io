@@ -391,13 +391,14 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "A multi-tenant retrieval service must not return or cache one tenant\u0027s documents for another tenant.",
       problemFa: "در سرویس بازیابی چندمستاجری، داده و پاسخ‌های کش‌شده یک مستاجر نباید به مستاجر دیگری برسد.",
-      approach: "Authentication resolves tenant scope before retrieval. BM25 and dense retrieval fusion, reranking and mutation-aware cache invalidation complement tenant isolation. A versioned corpus contains 100 development and 60 held-out queries; scoring uses an offline deterministic judge, not a live LLM.",
-      approachFa: "درخواست پیش از بازیابی به مستاجر مشخص متصل می‌شود. ترکیب BM25 و بازیابی برداری، بازرتبه‌بندی و ابطال کش پس از تغییر داده، جداسازی را تکمیل می‌کنند. مجموعه ارزیابی نسخه‌بندی‌شده شامل ۱۰۰ پرسش توسعه و ۶۰ پرسش کنارگذاشته‌شده است؛ داوری قطعی آفلاین جایگزین ارزیابی مدل زبانی زنده نیست.",
+      approach: "Authentication resolves tenant scope before retrieval. BM25 and dense retrieval fusion, reranking and mutation-aware cache invalidation complement tenant isolation. A versioned corpus contains 100 development and 60 held-out queries; scoring uses an offline deterministic judge, not a live LLM. Phase 4.3 adds lazy imports, bounded tenant-store LRU caches, tenant-indexed semantic-cache lookups and a reproducible local benchmark suite.",
+      approachFa: "درخواست پیش از بازیابی به مستاجر مشخص متصل می‌شود. ترکیب BM25 و بازیابی برداری، بازرتبه‌بندی و ابطال کش پس از تغییر داده، جداسازی را تکمیل می‌کنند. مجموعه ارزیابی نسخه‌بندی‌شده شامل ۱۰۰ پرسش توسعه و ۶۰ پرسش کنارگذاشته‌شده است؛ داوری قطعی آفلاین جایگزین ارزیابی مدل زبانی زنده نیست. فاز ۴.۳ بارگذاری تنبل، کش LRU محدود برای مستاجرها، جست‌وجوی کش معنایی با شاخص مستاجر و مجموعه بنچمارک محلی بازتولیدپذیر را اضافه می‌کند.",
       evidence: [
         { label: "Architecture documentation", url: "https://github.com/dibbed/tenant-rag/blob/main/docs/ARCHITECTURE.md" },
         { label: "Multi-tenant isolation tests", url: "https://github.com/dibbed/tenant-rag/blob/main/tests/integration/test_multi_tenant_isolation.py" },
           { label: "Bilingual offline evaluation report", url: "https://github.com/dibbed/tenant-rag/blob/main/docs/reviews/tenant-rag-hardening/rag-evaluation-report.md" },
           { label: "Versioned evaluation corpus", url: "https://github.com/dibbed/tenant-rag/blob/main/evals/README.md" },
+          { label: "Phase 4.3 performance report", url: "https://github.com/dibbed/tenant-rag/blob/main/docs/reviews/tenant-rag-hardening/performance-report.md" },
         { label: "CI workflow", url: "https://github.com/dibbed/tenant-rag/blob/main/.github/workflows/ci.yml" },
       ],
     },

@@ -15,3 +15,7 @@ In the configured source checkout, run `python scripts/verification/run_rag_eval
 ## Scope
 
 Consult the repository's license, evidence and known limitations before reuse. No paid service, private credentials, user accounts or production systems are required to read this guide.
+
+## Phase 4.3 performance work
+
+The [merged Phase 4.3 changes](https://github.com/dibbed/tenant-rag/pull/12) add lazy imports, bounded tenant caches, indexed semantic-cache lookups and an offline benchmark suite. See the [performance report](https://github.com/dibbed/tenant-rag/blob/main/docs/reviews/tenant-rag-hardening/performance-report.md) for measured conditions and limitations; these are not production throughput or independent comparative results.
