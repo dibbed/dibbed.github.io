@@ -1,1 +1,4 @@
 *.pdf binary
+public/try/examples.json text eol=lf
+public/try/provenance.json text eol=lf
+public/try/*.mp3 binary
