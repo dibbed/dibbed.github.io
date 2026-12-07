@@ -541,21 +541,21 @@ export const projects: Project[] = [
     },
   },
   {
-    name: "Telegram Voice Streaming Engine",
+    name: "Telegram Voice Streamer",
     description:
-      "Telegram voice-chat streaming project with MTProto helper-session pooling, FFmpeg media processing, PostgreSQL state and Redis-backed coordination, plus stream recovery mechanisms.",
+      "Self-hosted Telegram audio and video streaming bot with MTProto helper pools, playback recovery, group administration and subscription-credit management.",
     descriptionFa:
-      "پروژه پخش صوت در تماس‌های گروهی تلگرام با استخر نشست‌های MTProto، پردازش رسانه با FFmpeg، ذخیره‌سازی PostgreSQL، هماهنگی Redis و سازوکار بازیابی پخش.",
-    tech: ["Python", "Pyrogram", "PyTgCalls", "FFmpeg", "Redis", "PostgreSQL"],
-    repoUrl: "https://github.com/dibbed/tg-vc-player-saas",
+      "ربات خودمیزبان پخش صوت و تصویر در تماس‌های گروهی تلگرام با استخر حساب‌های کمکی MTProto، بازیابی پخش، مدیریت گروه و اعتبار اشتراک.",
+    tech: ["Python", "Kurigram", "PyTgCalls", "FFmpeg", "Redis", "PostgreSQL"],
+    repoUrl: "https://github.com/dibbed/telegram-voice-streamer",
     focus: ["Backend", "DevOps", "Automation"],
     architecture: {
       mermaid:
         "flowchart LR\n Telegram[Telegram Group] --> Pool[Helper Pool]\n Pool --> Media[FFmpeg Pipeline]\n Pool --> Redis[(Redis Coordination)]\n Pool --> DB[(PostgreSQL State)]\n Media --> Call[Voice Stream]",
       summary:
-        "Streaming orchestration coordinates helper sessions, media processing and persisted playback state. Claims of deployed scale are intentionally omitted.",
+        "Coordinates helper sessions, media processing and persisted playback state with instance-scoped databases and locks. CI validates disposable PostgreSQL and Redis services; live Telegram capacity is not independently benchmarked.",
       summaryFa:
-        "هماهنگی پخش شامل نشست‌های کمکی، پردازش رسانه و ذخیره وضعیت پخش است. آمار مربوط به مقیاس استقرار بدون مدرک ذکر نشده است.",
+        "هماهنگی نشست‌های کمکی، پردازش رسانه و ذخیره وضعیت پخش با دیتابیس و قفل‌های مستقل هر نمونه انجام می‌شود. CI سرویس‌های موقت PostgreSQL و Redis را آزمایش می‌کند؛ ظرفیت پخش زنده تلگرام مستقلاً اندازه‌گیری نشده است.",
     },
   },
   {

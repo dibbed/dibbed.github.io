@@ -141,9 +141,9 @@ y = project(p, y, "Psychology Atlas", "https://github.com/dibbed/psychology-atla
     "Persian-first educational platform built around Django/DRF and Next.js.",
     ["Organizes linked psychology concepts, knowledge graphs, Brain Atlas and assessment references.",
      "Makes scientific attribution, content rights and non-diagnostic scope explicit."])
-y = project(p, y, "Telegram Voice Streaming Engine", "https://github.com/dibbed/tg-vc-player-saas",
-    "MTProto voice-chat streaming project with session coordination and FFmpeg media processing.",
-    ["Redis and PostgreSQL support coordination and persisted streaming state; recovery workflows are included."])
+y = project(p, y, "Telegram Voice Streamer", "https://github.com/dibbed/telegram-voice-streamer",
+    "Self-hosted Telegram audio/video bot with helper pools, group administration and playback recovery.",
+    ["CI validates PostgreSQL migrations, Redis lock contention and synthetic FFmpeg/Opus audio."])
 y = project(p, y, "TTSKit", "https://github.com/dibbed/TTSKit-multi-engine-tts",
     "Multi-engine text-to-speech toolkit with Persian support, FastAPI, CLI and Telegram adapters.",
     ["Includes caching and FFmpeg-based audio conversion."])

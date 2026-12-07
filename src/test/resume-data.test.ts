@@ -12,6 +12,15 @@ describe("public portfolio content", () => {
     }
   });
 
+  it("uses the renamed Telegram Voice Streamer repository and accurate stack", () => {
+    const streamer = projects.find((project) => project.name === "Telegram Voice Streamer");
+    expect(streamer?.repoUrl).toBe("https://github.com/dibbed/telegram-voice-streamer");
+    expect(streamer?.tech).toContain("Kurigram");
+    expect(streamer?.description).toContain("Self-hosted");
+    expect(streamer?.architecture?.summary).toContain("not independently benchmarked");
+    expect(JSON.stringify(projects)).not.toContain("tg-vc-player-saas");
+  });
+
   it("links the periodic table demo without implying the API is hosted", () => {
     const periodicTable = projects.find((project) => project.name === "Smart Periodic Table");
     expect(periodicTable?.demoUrl).toBe("https://dibbed.github.io/smart-periodic-table-fullstack/");
