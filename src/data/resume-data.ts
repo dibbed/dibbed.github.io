@@ -551,9 +551,9 @@ export const projects: Project[] = [
       mermaid:
         "flowchart LR\n Telegram[Telegram Group] --> Pool[Helper Pool]\n Pool --> Media[FFmpeg Pipeline]\n Pool --> Redis[(Redis Coordination)]\n Pool --> DB[(PostgreSQL State)]\n Media --> Call[Voice Stream]",
       summary:
-        "Coordinates helper sessions, media processing and persisted playback state with instance-scoped databases and locks. CI validates disposable PostgreSQL and Redis services; live Telegram capacity is not independently benchmarked.",
+        "Coordinates helper sessions, media processing and transactional playback queues with instance-scoped databases and locks. CI verifies PostgreSQL/Redis isolation, worker restart and database backup/restore; live Telegram capacity is not independently benchmarked.",
       summaryFa:
-        "هماهنگی نشست‌های کمکی، پردازش رسانه و ذخیره وضعیت پخش با دیتابیس و قفل‌های مستقل هر نمونه انجام می‌شود. CI سرویس‌های موقت PostgreSQL و Redis را آزمایش می‌کند؛ ظرفیت پخش زنده تلگرام مستقلاً اندازه‌گیری نشده است.",
+        "هماهنگی نشست‌های کمکی، پردازش رسانه و صف پخش تراکنشی با دیتابیس و قفل‌های مستقل هر نمونه انجام می‌شود. CI جداسازی PostgreSQL و Redis، راه‌اندازی مجدد Worker و پشتیبان‌گیری و بازیابی دیتابیس را آزمایش می‌کند؛ ظرفیت پخش زنده تلگرام هنوز اندازه‌گیری نشده است.",
     },
   },
   {
