@@ -48,6 +48,15 @@ describe("project portfolio interactions", () => {
     expect(screen.getByText("No projects match the current filter.")).toBeTruthy();
   });
 
+  it("finds the published speech SDK by distribution name and links to PyPI", () => {
+    render(<ProjectHarness />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ttskit-multi-engine" } });
+    expect(screen.getByRole("heading", { name: "TTSKit" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "PyPI package" }).getAttribute("href")).toBe(
+      "https://pypi.org/project/ttskit-multi-engine/"
+    );
+  });
+
   it("filters by real focus tags instead of just scrolling to the full list", () => {
     const { container } = render(<ProjectHarness />);
     fireEvent.click(screen.getByRole("button", { name: /^Psychology\s+1$/ }));

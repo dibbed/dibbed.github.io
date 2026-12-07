@@ -21,6 +21,14 @@ describe("public portfolio content", () => {
     expect(JSON.stringify(projects)).not.toContain("tg-vc-player-saas");
   });
 
+  it("links the published TTSKit package and source-backed evidence", () => {
+    const tts = projects.find((project) => project.name === "TTSKit");
+    expect(tts?.packageName).toBe("ttskit-multi-engine");
+    expect(tts?.packageUrl).toBe("https://pypi.org/project/ttskit-multi-engine/");
+    expect(tts?.caseStudy?.evidence.some((item) => item.url.includes("benchmark-persian.md"))).toBe(true);
+    expect(tts?.terminalPreview?.command).toBe("pip install ttskit-multi-engine");
+  });
+
   it("links the periodic table demo without implying the API is hosted", () => {
     const periodicTable = projects.find((project) => project.name === "Smart Periodic Table");
     expect(periodicTable?.demoUrl).toBe("https://dibbed.github.io/smart-periodic-table-fullstack/");

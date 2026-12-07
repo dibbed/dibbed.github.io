@@ -5,6 +5,7 @@ Bilingual portfolio for Python backend engineering, automation, developer toolin
 - **Live:** [https://dibbed.github.io/](https://dibbed.github.io/)
 - **GitHub:** [https://github.com/dibbed](https://github.com/dibbed)
 - **GitHub profile README:** [https://github.com/dibbed/dibbed](https://github.com/dibbed/dibbed)
+- **Published TTSKit SDK:** [ttskit-multi-engine on PyPI](https://pypi.org/project/ttskit-multi-engine/)
 - **Periodic table demo:** [https://dibbed.github.io/smart-periodic-table-fullstack/](https://dibbed.github.io/smart-periodic-table-fullstack/)
 
 Stack: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, React Router.
@@ -41,7 +42,7 @@ To have the site at the root URL above, use a repo named `dibbed.github.io` unde
 
 ### Content accuracy
 
-- Featured project cards link directly to their public GitHub repositories, with a separate live demo link where available.
+- Featured project cards link directly to their public GitHub repositories, with separate live demo and published package links where available.
 - The radar chart counts selected projects in each focus area; it is **not** a percentage-based skill assessment.
 - GitHub Activity loads public events from GitHub's API. If the API is unavailable, the site shows an explicit fallback rather than fabricated commits.
 - Repository count is a snapshot of the public GitHub profile (November 2026); update it when the count changes.

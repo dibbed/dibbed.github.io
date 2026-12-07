@@ -145,8 +145,8 @@ y = project(p, y, "Telegram Voice Streamer", "https://github.com/dibbed/telegram
     "Self-hosted Telegram audio/video bot with helper pools, group administration and playback recovery.",
     ["CI validates PostgreSQL migrations, Redis lock contention and synthetic FFmpeg/Opus audio."])
 y = project(p, y, "TTSKit", "https://github.com/dibbed/TTSKit-multi-engine-tts",
-    "Multi-engine text-to-speech toolkit with Persian support, FastAPI, CLI and Telegram adapters.",
-    ["Includes caching and FFmpeg-based audio conversion."])
+    "Published Python speech SDK on PyPI, focused on Persian, with online and offline engines.",
+    ["Package: ttskit-multi-engine; verified model downloads, optional API and Telegram adapters."])
 y = project(p, y, "CLI Orchestrator", "https://github.com/dibbed/cli-orchestrator",
     "Python task-orchestration CLI with isolated workers, timeouts and error handling.",
     [])

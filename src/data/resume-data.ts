@@ -73,6 +73,8 @@ export interface Project {
   architecture?: ArchitectureData;
   repoUrl?: string;
   demoUrl?: string;
+  packageUrl?: string;
+  packageName?: string;
   focus?: string[];
   featured?: boolean;
   highlights?: string[];
@@ -580,27 +582,40 @@ export const projects: Project[] = [
   {
     name: "TTSKit",
     description:
-      "Python text-to-speech toolkit routing Persian and other text through Edge, Google and Piper engines. Includes FastAPI, CLI, Telegram adapters, caching and FFmpeg audio output.",
+      "Published Python speech SDK and CLI on PyPI, focused on Persian. Supports Edge TTS, gTTS and offline Piper with verified model downloads, optional FastAPI and Telegram adapters, and process-safe disk caching.",
     descriptionFa:
-      "ابزار تبدیل متن به گفتار پایتون با مسیریابی بین موتورهای Edge، Google و Piper و تمرکز روی فارسی. شامل FastAPI، CLI، اتصال تلگرام، کش و خروجی صوتی FFmpeg.",
-    tech: ["Python", "FastAPI", "Edge TTS", "Piper", "Typer", "FFmpeg"],
+      "کتابخانه و ابزار خط فرمان تبدیل متن به گفتار منتشرشده در PyPI با تمرکز بر فارسی. پشتیبانی از Edge TTS، gTTS و Piper آفلاین، دانلود مدل با اعتبارسنجی، FastAPI و تلگرام اختیاری و کش ایمن در چند پردازش.",
+    tech: ["Python", "FastAPI", "Edge TTS", "Piper", "FFmpeg", "PyPI"],
     repoUrl: "https://github.com/dibbed/TTSKit-multi-engine-tts",
+    packageUrl: "https://pypi.org/project/ttskit-multi-engine/",
+    packageName: "ttskit-multi-engine",
     focus: ["Backend", "AI/ML"],
     terminalPreview: {
-      command: 'ttskit synth --lang fa --engine auto "سلام دنیا"',
+      command: "pip install ttskit-multi-engine",
       output: [
-        "[router] detected language: fa -> selected engine: edge-tts",
-        "[cache] miss -> synthesizing audio stream",
-        "[ffmpeg] encoded output -> out/fa_sample.ogg",
+        "Successfully installed ttskit-multi-engine",
+        "ttskit --help",
       ],
     },
     architecture: {
       mermaid:
-        "flowchart LR\n CLI[CLI] --> Router[Engine Router]\n API[FastAPI] --> Router\n Telegram[Telegram] --> Router\n Router --> Engines[TTS Engines]\n Engines --> Audio[FFmpeg Output]",
+        "flowchart LR\n SDK[Python SDK and CLI] --> Router[Engine Router]\n API[Optional FastAPI] --> Router\n Telegram[Optional Telegram] --> Router\n Router --> Engines[TTS Engines]\n Router --> Cache[Disk and Redis Cache]\n Models[Verified local voice models] --> Engines\n Engines --> Audio[Audio Output]",
       summary:
-        "A common router selects supported TTS engines for API, command-line and Telegram entry points, with caching and audio conversion.",
+        "Lightweight SDK with optional runtime extras, checksum-verified Piper models, explicit offline routing, API authentication and atomic disk-cache transactions. The published package is tested in a clean environment.",
       summaryFa:
-        "مسیریاب مشترک موتور تبدیل گفتار را برای API، خط فرمان و ورودی تلگرام انتخاب می‌کند و از کش و تبدیل صوت پشتیبانی می‌کند.",
+        "کتابخانه سبک با وابستگی‌های اختیاری، مدل‌های Piper دارای اعتبارسنجی SHA-256، مسیریابی آفلاین، احراز هویت API و تراکنش اتمیک کش دیسکی. نصب بسته منتشرشده در محیط تازه آزمایش شده است.",
+    },
+    caseStudy: {
+      problem: "Bundled voice weights and tightly coupled dependencies made installs heavy; caching and fallback needed stronger behavioral guarantees.",
+      problemFa: "وزن مدل‌های صوتی و وابستگی‌های یکپارچه نصب را سنگین می‌کردند؛ کش و fallback نیز نیاز به تضمین‌های رفتاری دقیق‌تر داشتند.",
+      approach: "Separate optional runtimes, verify pinned voice artifacts, test cache concurrency and publish through GitHub Actions Trusted Publishing. The Persian CPU benchmark is hardware-specific, not a production capacity estimate.",
+      approachFa: "جداسازی وابستگی‌های اختیاری، اعتبارسنجی مدل‌های نسخه‌ثابت، آزمون هم‌زمانی کش و انتشار با Trusted Publishing. بنچمارک CPU فارسی وابسته به سخت‌افزار است و ظرفیت سرویس واقعی را تخمین نمی‌زند.",
+      evidence: [
+        { label: "PyPI package", url: "https://pypi.org/project/ttskit-multi-engine/" },
+        { label: "Persian benchmark and audio", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/blob/main/docs/benchmark-persian.md" },
+        { label: "Regression tests and CI", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/actions" },
+        { label: "GitHub releases", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/releases" },
+      ],
     },
   },
   {

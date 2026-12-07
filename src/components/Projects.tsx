@@ -67,6 +67,7 @@ export function Projects({
         project.name,
         project.description,
         project.descriptionFa ?? "",
+        project.packageName ?? "",
         ...project.tech,
         ...(project.focus ?? []),
       ]
@@ -280,6 +281,17 @@ export function Projects({
                             {t(translations.projects.source)}
                           </a>
                         )}
+                        {p.packageUrl && (
+                          <a
+                            href={p.packageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded px-2 font-mono text-xs font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            {lang === "fa" ? "بسته PyPI" : "PyPI package"}
+                          </a>
+                        )}
                         {p.demoUrl && (
                           <a
                             href={p.demoUrl}
@@ -397,6 +409,17 @@ export function Projects({
                         >
                           <Github className="h-3 w-3" aria-hidden="true" />{" "}
                           {t(translations.projects.source)}
+                        </a>
+                      )}
+                      {p.packageUrl && (
+                        <a
+                          href={p.packageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded px-2 font-mono text-xs font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          {lang === "fa" ? "بسته PyPI" : "PyPI package"}
                         </a>
                       )}
                       {p.demoUrl && (
