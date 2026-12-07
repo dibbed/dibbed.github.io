@@ -3,7 +3,7 @@ import { achievements, education, experiences, profile, projects } from "@/data/
 
 describe("public portfolio content", () => {
   it("links every featured project to its public repository", () => {
-    expect(projects).toHaveLength(11);
+    expect(projects).toHaveLength(15);
     expect(new Set(projects.map((project) => project.repoUrl)).size).toBe(projects.length);
     for (const project of projects) {
       expect(project.repoUrl).toMatch(/^https:\/\/github\.com\/dibbed\/[\w.-]+$/);

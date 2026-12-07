@@ -25,3 +25,7 @@ nav:
       - "Redis & Mongo Backup Tool": redis-mongo-backup-tool.md
       - "JobVision Auto Apply": jobvision-auto-apply.md
       - "IranConcert Scanner": iranconcert_scanner.md
+      - "Rahvane": rahvane.md
+      - "RT Retest Transfer": rt-retest-transfer-research.md
+      - "ADHD Reaction-Time Clustering": adhd-rt-clustering-public.md
+      - "Reaction-Time Clustering Utility": adhd-rt-clustering-code.md

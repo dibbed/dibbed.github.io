@@ -1,6 +1,6 @@
 # dibbed
 
-Bilingual portfolio for Python backend engineering, automation, developer tooling, and psychology learning projects. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
+Bilingual portfolio for Python backend engineering, automation, developer tooling, educational software and exploratory reproducible psychology research. Covers 15 public project showcases with source-linked guides. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
 
 - **Live:** [https://dibbed.github.io/](https://dibbed.github.io/)
 - **GitHub:** [https://github.com/dibbed](https://github.com/dibbed)
@@ -11,6 +11,11 @@ Bilingual portfolio for Python backend engineering, automation, developer toolin
 Stack: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, React Router.
 
 ---
+
+- **Project guides:** [15 searchable guides](https://dibbed.github.io/guides/)
+- **Sample gallery:** [real project samples](https://dibbed.github.io/try/)
+- **Research:** [RT Retest Transfer](https://github.com/dibbed/rt-retest-transfer-research), [ADHD clustering analysis](https://github.com/dibbed/adhd-rt-clustering-public), [research utility](https://github.com/dibbed/adhd-rt-clustering-code). Exploratory, not peer reviewed.
+- **Routing alpha:** [Rahvane](https://github.com/dibbed/rahvane)
 
 ## Run locally
 

@@ -24,10 +24,10 @@ assert.equal(hash(await read("try/persian-offline-demo.mp3")), provenance.audio.
 assert.equal(hash(await read("try/persian-piper-original.mp3")), provenance.audio.original_sample_sha256);
 const gallery = (await read("try/index.html")).toString();
 assert.ok(gallery.includes("not live retrieval") && gallery.includes("pre-generated"));
-const slugs = ["computerpilot-mcp","ttskit","tenant-rag","telegram-voice-streamer","psychology-atlas","smart-periodic-table-fullstack","cli-orchestrator","nginx-ssl-auto","redis-mongo-backup-tool","jobvision-auto-apply","iranconcert_scanner"];
+const slugs = ["computerpilot-mcp","ttskit","tenant-rag","telegram-voice-streamer","psychology-atlas","smart-periodic-table-fullstack","cli-orchestrator","nginx-ssl-auto","redis-mongo-backup-tool","jobvision-auto-apply","iranconcert_scanner","rahvane","rt-retest-transfer-research","adhd-rt-clustering-public","adhd-rt-clustering-code"];
 const index = await parse("guides/search/search_index.json");
 for (const slug of slugs) {
   assert.ok((await read(`guides/${slug}/index.html`)).length > 1000);
   assert.ok(index.docs.some(doc => doc.location.startsWith(slug + "/")), slug);
 }
-console.log("Verified 11 guide routes, search index, six labelled examples and both audio hashes.");
+console.log("Verified 15 guide routes, search index, six labelled examples and both audio hashes.");

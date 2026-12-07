@@ -33,7 +33,7 @@ with sync_playwright() as p:
             assert nav.locator("button").count() == 5
             page.locator("#projects").scroll_into_view_if_needed(timeout=16000)
             page.wait_for_timeout(750)
-            assert page.locator('#projects [id^="project-"]').count() == 11
+            assert page.locator('#projects [id^="project-"]').count() == 15
         ctx.close()
         print("PASS", width, mode)
 

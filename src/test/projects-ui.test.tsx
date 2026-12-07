@@ -28,9 +28,9 @@ function ProjectHarness() {
 }
 
 describe("project portfolio interactions", () => {
-  it("shows three flagship systems alongside all eight other projects", () => {
+  it("shows three flagship systems alongside all twelve other projects", () => {
     const { container } = render(<ProjectHarness />);
-    expect(container.querySelectorAll('#projects [id^="project-"]')).toHaveLength(11);
+    expect(container.querySelectorAll('#projects [id^="project-"]')).toHaveLength(15);
     expect(screen.getAllByText("ComputerPilot MCP").length).toBeGreaterThan(0);
     expect(screen.getAllByText("TenantRAG").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Psychology Atlas").length).toBeGreaterThan(0);
@@ -65,10 +65,10 @@ describe("project portfolio interactions", () => {
 
   it("filters by real focus tags instead of just scrolling to the full list", () => {
     const { container } = render(<ProjectHarness />);
-    fireEvent.click(screen.getByRole("button", { name: /^Psychology\s+1$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Psychology\s+4$/ }));
     const headings = Array.from(container.querySelectorAll("#projects h3")).map((el) => el.textContent);
-    expect(headings).toEqual(["Psychology Atlas"]);
-    expect(screen.getByRole("button", { name: /^Psychology\s+1$/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(headings).toEqual(["Psychology Atlas", "RT Retest Transfer", "ADHD Reaction-Time Clustering", "Reaction-Time Clustering Utility"]);
+    expect(screen.getByRole("button", { name: /^Psychology\s+4$/ }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("opens an inspectable engineering note with source links", async () => {

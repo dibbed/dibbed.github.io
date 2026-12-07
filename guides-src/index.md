@@ -27,3 +27,11 @@ A small, searchable starting point for Ali Khalili's project showcases. Each gui
 - [JobVision Auto Apply](jobvision-auto-apply.md): Preview-first listing review.
 
 - [IranConcert Scanner](iranconcert_scanner.md): Educational local browser fixtures and seating-map inspection.
+
+- [Rahvane](rahvane.md): Alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing. External-provider clearance and comparative accuracy are not established.
+
+- [RT Retest Transfer](rt-retest-transfer-research.md): Exploratory paired Stroop and Flanker analysis of reaction-time trimming and test-retest agreement. Public aggregate results, reproducibility checks and methods; not peer reviewed.
+
+- [ADHD Reaction-Time Clustering](adhd-rt-clustering-public.md): Exploratory reproducible secondary analysis of adjacency among relatively slow correct Go responses across two ADHD stop-signal cohorts. Aggregate findings only; not a diagnostic tool or peer-reviewed publication.
+
+- [Reaction-Time Clustering Utility](adhd-rt-clustering-code.md): MIT-licensed original Python research utility and synthetic examples for context-conditioned adjacency of slow correct responses. Software-only release, distinct from the exploratory analysis.

@@ -96,8 +96,8 @@ txt(p, M+307, 130, "t.me/dibbed", 9.25, color=(0.66,0.88,0.99), url="https://t.m
 y = section(p, "Profile", 161)
 y = paragraph(p,
     "Backend-focused Python developer building asynchronous services, Telegram/MTProto automation, "
-    "developer tooling and tenant-aware retrieval systems. Emphasis on authorization boundaries, "
-    "recovery after failure, maintainable APIs and automated verification. Also studying psychology.",
+    "local AI tooling and tenant-aware retrieval systems. Emphasis on authorization boundaries, "
+    "recovery after failure, maintainable APIs and automated verification. Studying psychology and reproducible reaction-time research.",
     M, y, size=9.3, leading=13.4) + 12
 
 y = section(p, "Core engineering strengths", y)
@@ -119,13 +119,16 @@ y = bullet(p, "Build practical developer tooling for browser control, process ma
 
 y = section(p, "Selected engineering projects", y)
 y = project(p, y, "ComputerPilot MCP", "https://github.com/dibbed/computerpilot-mcp",
-    "Developer automation runtime exposing typed MCP tools for files, terminal, Git, browser and code intelligence.",
+    "Local-first MCP runtime for computer use, files, code, terminal, browser, Windows desktop and documents.",
     ["SQLite-backed durable jobs and workflows with restart recovery and mutation safeguards.",
-     "Cross-platform CI for supported features; Windows adds native desktop automation."])
+     "Windows and Linux release targets; macOS source execution is experimental."])
 y = project(p, y, "TenantRAG", "https://github.com/dibbed/tenant-rag",
     "FastAPI multi-tenant retrieval framework with authenticated, tenant-scoped data access.",
     ["Separate vector stores and semantic caches by tenant; hash API keys and validate requests.",
-     "Document security boundaries and test isolation with automated pytest suites."])
+     "English/Persian BM25 and dense retrieval; versioned offline evaluation and isolation tests."])
+y = project(p, y, "Rahvane", "https://github.com/dibbed/rahvane",
+    "Alpha Valhalla routing backend with Persian web and Android planners, route comparison and travel-time evaluation.",
+    ["Local benchmarks only; comparative route accuracy and external-provider clearance remain open."])
 if y > H-57:
     raise RuntimeError(f"Page one content overflow: {y}")
 footer(p, 1)
@@ -145,10 +148,13 @@ y = project(p, y, "Telegram Voice Streamer", "https://github.com/dibbed/telegram
     "Self-hosted Telegram audio/video bot with helper pools, group administration and playback recovery.",
     ["CI validates PostgreSQL migrations, Redis lock contention and synthetic FFmpeg/Opus audio."])
 y = project(p, y, "TTSKit", "https://github.com/dibbed/TTSKit-multi-engine-tts",
-    "Published Python speech SDK on PyPI, focused on Persian, with online and offline engines.",
+    "Published Python speech SDK on PyPI; verified offline Persian Piper audio and online engines.",
     ["Package: ttskit-multi-engine; verified model downloads, optional API and Telegram adapters."])
-y = project(p, y, "CLI Orchestrator", "https://github.com/dibbed/cli-orchestrator",
-    "Python task-orchestration CLI with isolated workers, timeouts and error handling.",
+y = project(p, y, "RT Retest Transfer", "https://github.com/dibbed/rt-retest-transfer-research",
+    "Exploratory paired Stroop/Flanker reliability analysis with aggregate results and reproducibility checks.",
+    [])
+y = project(p, y, "ADHD Reaction-Time Clustering", "https://github.com/dibbed/adhd-rt-clustering-public",
+    "Exploratory two-cohort secondary analysis; no established group effect or clinical validity.",
     [])
 y = section(p, "Technical toolkit", y+1)
 for title, content in [
@@ -164,8 +170,7 @@ txt(p, M, y, "Bachelor's in Psychology (in progress)", 9.7, bold=True)
 txt(p, M, y+14, "Islamic Azad University, Gorgan  |  Currently studying", 8.9, color=MUTED)
 txt(p, M, y+36, "Associate Degree in Computer Studies (completed)", 9.7, bold=True)
 txt(p, M, y+50, "Islamic Azad University, Gorgan", 8.9, color=MUTED)
-txt(p, M, y+72, "Further software engineering learning through independent project work", 8.5, color=MUTED)
-lang_y = section(p, "Languages", y+104)
+lang_y = section(p, "Languages", y+72)
 txt(p, M, lang_y, "Persian: native", 9.2)
 txt(p, M+158, lang_y, "English: technical documentation and communication", 9.2)
 if lang_y+15 > H-47:

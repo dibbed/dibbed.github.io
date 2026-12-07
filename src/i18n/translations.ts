@@ -35,8 +35,8 @@ export const translations = {
   hero: {
     badge: { en: "// PYTHON BACKEND / AUTOMATION / SYSTEMS", fa: "// بک‌اند پایتون / اتوماسیون / سیستم‌ها" },
     subtitle: {
-      en: "I build Python backend services and automation systems that handle uncertain failures, protect tenant data and keep engineering claims testable. Explore the architecture, trade-offs and source evidence behind three flagship projects.",
-      fa: "بک‌اند پایتون و سیستم‌های اتوماسیون می‌سازم؛ با تمرکز بر بازیابی پس از خطا، مرز دسترسی داده‌ها و مهندسی قابل بررسی. معماری، تصمیم‌های فنی و شواهد واقعی سه پروژه اصلی را ببین.",
+      en: "I build Python backends, local-first AI automation and educational software, with an interest in reproducible psychology research. Explore practical demos, engineering trade-offs and source-linked research methods.",
+      fa: "بک‌اند پایتون، ابزارهای اتوماسیون محلی هوش مصنوعی و نرم‌افزار آموزشی می‌سازم و به پژوهش بازتولیدپذیر روان‌شناسی علاقه دارم. دموهای عملی، تصمیم‌های مهندسی و روش‌های پژوهشی مستند را ببین.",
     },
     exploreWork: { en: "Explore Case Studies", fa: "مشاهده نمونه‌کارهای اصلی" },
     contactMe: { en: "Contact", fa: "ارتباط" },

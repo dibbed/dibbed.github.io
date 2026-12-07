@@ -21,6 +21,7 @@ const FOCUS_AREAS = [
   { key: "DevOps", en: "DevOps", fa: "زیرساخت" },
   { key: "Frontend", en: "Frontend", fa: "فرانت‌اند" },
   { key: "Psychology", en: "Psychology", fa: "روانشناسی" },
+  { key: "Research", en: "Research", fa: "پژوهش" },
 ] as const;
 
 interface ProjectsProps {

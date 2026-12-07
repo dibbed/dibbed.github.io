@@ -105,7 +105,7 @@ export const profile: Profile = {
   telegram: "t.me/dibbed",
   github: "github.com/dibbed",
   summary:
-    "Python developer focused on backend services, asynchronous automation, Telegram and MTProto tooling, and reliable developer workflows. Public projects include ComputerPilot MCP, TenantRAG, and a bilingual psychology learning platform. I study psychology alongside software engineering.",
+    "Python backend and automation developer building local-first AI tools, tenant-scoped retrieval, Telegram services and educational software. My psychology studies also inform reproducible computational research on reaction-time measurement.",
   availability: "Open to collaboration and technical conversations",
   languages: [
     {
@@ -119,24 +119,7 @@ export const profile: Profile = {
   ],
 };
 
-export const achievements: Achievement[] = [
-  {
-    label: "Project Showcases",
-    value: "11",
-  },
-  {
-    label: "Supported OS Targets",
-    value: "2",
-  },
-  {
-    label: "Chemistry Elements",
-    value: "118",
-  },
-  {
-    label: "Case Studies",
-    value: "3",
-  },
-];
+
 
 export const skills: Skill[] = [
   {
@@ -738,6 +721,117 @@ export const projects: Project[] = [
       summaryFa:
         "رکوردهای Redis بدون بارگذاری کل داده‌ها به‌صورت جریانی ذخیره و پیش از بازیابی بررسی می‌شوند. آرشیو MongoDB قبل از جایگزینی آماده می‌شود؛ بازیابی تراکنشی نیست.",
     },
+  },
+  {
+    "name": "Rahvane",
+    "description": "Alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing. External-provider clearance and comparative accuracy are not established.",
+    "descriptionFa": "بک‌اند آزمایشی مسیریابی و ارزیابی زمان سفر با Valhalla، برنامه‌ریز فارسی وب و اندروید، مقایسه مسیر و ثبت زمان سفر با رضایت کاربر. مجوز ارائه‌دهندگان بیرونی و برتری دقت هنوز تأیید نشده‌اند.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Valhalla",
+      "Android",
+      "Geospatial"
+    ],
+    "repoUrl": "https://github.com/dibbed/rahvane",
+    "startUrl": "https://github.com/dibbed/rahvane#readme",
+    "focus": [
+      "Backend",
+      "Frontend"
+    ],
+    "architecture": {
+      "mermaid": "flowchart LR\n Web[Persian Web] --> API[Routing API]\n Android[Android Planner] --> API\n API --> V[Valhalla]\n V --> API\n API --> Routes[Route Candidates]",
+      "summary": "Operator-managed Valhalla is the active routing provider. Neshan adapter is implemented and contract-tested but unregistered; Balad is unimplemented. Local benchmarks are not production or on-device accuracy evidence.",
+      "summaryFa": "Valhalla با مدیریت اپراتور ارائه‌دهنده فعال است. آداپتور نشان پیاده‌سازی و تست قراردادی شده اما ثبت نشده؛ بلد پیاده‌سازی نشده است. بنچمارک محلی تأیید دقت یا عملکرد واقعی نیست."
+    }
+  },
+  {
+    "name": "RT Retest Transfer",
+    "description": "Exploratory paired Stroop and Flanker analysis of reaction-time trimming and test-retest agreement. Public aggregate results, reproducibility checks and methods; not peer reviewed.",
+    "descriptionFa": "تحلیل اکتشافی زوجی استروپ و فلنکر درباره حذف دنباله‌های زمان واکنش و توافق بازآزمایی. نتایج تجمیعی، روش و بررسی بازتولیدپذیری عمومی؛ بدون داوری علمی.",
+    "tech": [
+      "Python",
+      "Psychometrics",
+      "ICC",
+      "Secondary Analysis",
+      "Reproducibility"
+    ],
+    "repoUrl": "https://github.com/dibbed/rt-retest-transfer-research",
+    "startUrl": "https://github.com/dibbed/rt-retest-transfer-research#readme",
+    "focus": [
+      "Psychology",
+      "Research"
+    ],
+    "architecture": {
+      "mermaid": "flowchart LR\n S[Paired sessions] --> C[Condition scores]\n C --> M[Mean]\n C --> T[10 percent trim]\n M --> I[ICC agreement]\n T --> I\n I --> R[Paired contrasts]",
+      "summary": "Compares mean-based and trimmed interference scores using ICC(A,1). All four original within-cohort simultaneous contrast intervals include zero. Exploratory computational evidence, not proof of improved measurement or peer-reviewed science.",
+      "summaryFa": "نمره تداخل مبتنی بر میانگین و میانگین برش‌خورده با ICC(A,1) مقایسه می‌شود. هر چهار فاصله همزمان درون‌گروهی اصلی شامل صفر هستند. این شواهد محاسباتی اکتشافی است، نه اثبات بهبود سنجش یا پژوهش داوری‌شده."
+    }
+  },
+  {
+    "name": "ADHD Reaction-Time Clustering",
+    "description": "Exploratory reproducible secondary analysis of adjacency among relatively slow correct Go responses across two ADHD stop-signal cohorts. Aggregate findings only; not a diagnostic tool or peer-reviewed publication.",
+    "descriptionFa": "تحلیل ثانویه اکتشافی و بازتولیدپذیر مجاورت پاسخ‌های صحیح Go نسبتاً کند در دو نمونه تکلیف توقف پاسخ ADHD. نتایج تجمیعی؛ نه ابزار تشخیص و نه مقاله داوری‌شده.",
+    "tech": [
+      "Python",
+      "Reaction Time",
+      "Stop-Signal Task",
+      "Secondary Analysis",
+      "Reproducibility"
+    ],
+    "repoUrl": "https://github.com/dibbed/adhd-rt-clustering-public",
+    "startUrl": "https://github.com/dibbed/adhd-rt-clustering-public#readme",
+    "focus": [
+      "Psychology",
+      "Research"
+    ],
+    "architecture": {
+      "mermaid": "flowchart LR\n D[Public source datasets] --> V[Valid correct Go trials]\n V --> S[Context strata]\n S --> O[Observed adjacency]\n S --> N[Expected adjacency]\n O --> R[Residual and contrasts]\n N --> R",
+      "summary": "Neither reported group contrast establishes greater clustering in ADHD. The UCLA analysis is cross-task transport, not same-protocol replication. No participant-level source data are bundled.",
+      "summaryFa": "هیچ‌یک از دو مقایسه گروهی افزایش خوشه‌بندی در ADHD را اثبات نمی‌کند. تحلیل UCLA انتقال بین تکلیف‌هاست، نه تکرار دقیق پروتکل. داده خام افراد در مخزن قرار ندارد."
+    }
+  },
+  {
+    "name": "Reaction-Time Clustering Utility",
+    "description": "MIT-licensed original Python research utility and synthetic examples for context-conditioned adjacency of slow correct responses. Software-only release, distinct from the exploratory analysis.",
+    "descriptionFa": "ابزار پژوهشی پایتون با مجوز MIT و مثال‌های مصنوعی برای مجاورت پاسخ‌های صحیح کند با شرط‌گذاری بر بافت تکلیف. انتشار صرفاً نرم‌افزاری و جدا از تحلیل اکتشافی.",
+    "tech": [
+      "Python",
+      "Statistics",
+      "Sequence Analysis",
+      "Research Software",
+      "pytest"
+    ],
+    "repoUrl": "https://github.com/dibbed/adhd-rt-clustering-code",
+    "startUrl": "https://github.com/dibbed/adhd-rt-clustering-code#readme",
+    "focus": [
+      "Psychology",
+      "Research"
+    ],
+    "architecture": {
+      "mermaid": "flowchart LR\n A[Valid observations] --> B[Within-stratum threshold]\n B --> C[Adjacent trial pairs]\n C --> D[Observed minus expected]\n D --> E[Descriptive statistic]",
+      "summary": "Uses a within-stratum 75th-percentile threshold and truly adjacent valid positions; errors, missing responses and Stop trials are barriers. Tests address arithmetic and adapters, not individual clinical validity.",
+      "summaryFa": "از صدک ۷۵ در هر لایه و موقعیت‌های معتبر واقعاً مجاور استفاده می‌کند؛ خطاها، داده‌های گمشده و آزمون‌های Stop مانع مجاورت هستند. تست‌ها محاسبات و آداپتورها را بررسی می‌کنند، نه اعتبار بالینی."
+    }
+  },
+];
+
+export const achievements: Achievement[] = [
+  {
+    label: "Project Showcases",
+    value: String(projects.length),
+  },
+  {
+    label: "Supported OS Targets",
+    value: "2",
+  },
+  {
+    label: "Chemistry Elements",
+    value: "118",
+  },
+  {
+    label: "Case Studies",
+    value: "3",
   },
 ];
 
