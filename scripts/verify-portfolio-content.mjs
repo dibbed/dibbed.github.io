@@ -27,6 +27,9 @@ for(const cv of content.resumes){
   const bytes=await read("public/"+cv.file);
   assert.equal(bytes.subarray(0,5).toString(),"%PDF-");
   assert.equal(hash(bytes),manifest.files[cv.file]);
+  const txt=cv.file.replace(/\.pdf$/,".txt");
+  assert.equal(hash(await read("public/"+txt)),manifest.files[txt]);
+  assert.equal(hash(await read("dist/"+txt)),manifest.files[txt]);
 }
 const media=await json("public/showcase/provenance.json");
 for(const asset of media){

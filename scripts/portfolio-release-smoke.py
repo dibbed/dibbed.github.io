@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--screenshots",default="")
+parser.add_argument("--browser", choices=["chromium","firefox","webkit"], default="chromium")
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 shots=Path(args.screenshots) if args.screenshots else None
@@ -24,9 +25,9 @@ def block_external(route):
     else:route.abort()
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(headless=True)
+        browser=getattr(pw,args.browser).launch(headless=True)
         for width,height,lang in [(1440,900,"en"),(390,844,"en"),(320,800,"fa"),(390,844,"fa")]:
-            ctx=browser.new_context(viewport={"width":width,"height":height},is_mobile=width<500,has_touch=width<500,reduced_motion="reduce")
+            ctx=browser.new_context(viewport={"width":width,"height":height},is_mobile=width<500 and args.browser!="firefox",has_touch=width<500,reduced_motion="reduce")
             ctx.route("**/*",block_external)
             page=ctx.new_page();errors=[]
             page.on("pageerror",lambda e: errors.append(str(e)))
@@ -51,10 +52,15 @@ try:
             page.locator('a[href="#project-inquiry"]').click()
             assert inquiry.evaluate("(el)=>el.open")
             inquiry.locator("select").select_option(index=1)
+            inquiry.locator("textarea").first.fill("   ")
+            inquiry.locator('button[type="submit"]').click()
+            assert inquiry.get_by_role("alert").is_visible()
             inquiry.locator("textarea").first.fill("Synthetic smoke test: backend integration")
             inquiry.locator('button[type="submit"]').click()
             assert "Synthetic%20smoke%20test" in inquiry.locator('a[href^="mailto:"]').get_attribute("href")
             assert inquiry.locator("textarea[readonly]").count()==1
+            assert "Synthetic%20smoke%20test" in inquiry.locator('a[href*="t.me"]').get_attribute("href")
+            assert page.locator("#resumes a[href$='.txt']").count()==4
             assert not page.evaluate("Object.keys(localStorage).some(k=>k.includes('inquiry'))")
             inquiry.locator("summary").click()
             page.locator("#for-teams a[href='#projects']").click()
@@ -100,6 +106,21 @@ try:
             assert not errors,errors
             print(f"PASS {lang}: 5 case studies, 2 research and 3 commercial routes")
             ctx.close()
+        # Explicit URLs override persisted language, malformed hashes stay safe.
+        ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="reduce")
+        ctx.route("**/*",block_external)
+        page=ctx.new_page();errors=[]
+        page.on("pageerror",lambda e: errors.append(str(e)))
+        page.goto(base+"/fa/");page.locator("#hero h1").wait_for()
+        page.evaluate("localStorage.setItem('portfolio-lang','fa')")
+        page.goto(base+"/#%ZZ");page.locator("#hero h1").wait_for()
+        assert page.evaluate("document.documentElement.lang")=="en"
+        page.goto(base+"/case-studies/ttskit/");page.locator("#case-content h1").wait_for()
+        assert page.evaluate("document.documentElement.lang")=="en"
+        page.goto(base+"/#project-inquiry");page.locator("#project-inquiry textarea").first.wait_for()
+        assert not errors,errors
+        ctx.close()
+        print("PASS locale, malformed hash and inquiry deep link")
         # Test the actual desktop motion path, not only reduced-motion mode.
         ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
         ctx.route("**/*",block_external)
@@ -134,6 +155,17 @@ try:
         assert page.locator("#question option").count()==3
         assert page.locator("#answer").inner_text()
         assert page.request.get(base+"/try/persian-offline-demo.mp3").status==200
+        for path in ["/try/","/fa/try/"]:
+            page.goto(base+path)
+            page.locator("#tenant-choice").select_option("A")
+            assert "A-101" in page.locator("#tenant-result").inner_text()
+            assert "B-201" not in page.locator("#tenant-result").inner_text()
+            page.locator("#tenant-choice").select_option("B")
+            assert "B-201" in page.locator("#tenant-result").inner_text()
+            assert "A-101" not in page.locator("#tenant-result").inner_text()
+            page.locator("#question option").first.wait_for(state="attached")
+            assert page.locator("#answer").inner_text()
+            assert_width(page,path)
         ctx.close()
         ctx=browser.new_context(java_script_enabled=False)
         page=ctx.new_page()
