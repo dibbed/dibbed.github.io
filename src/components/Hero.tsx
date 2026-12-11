@@ -1,12 +1,13 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { Github, ArrowUpRight, Mail, ChevronDown, FileDown } from "lucide-react";
+import { Github, ArrowUpRight, ChevronDown, FileDown } from "lucide-react";
 import { profile, achievements } from "@/data/resume-data";
 import { Button } from "@/components/ui/button";
 import { TypewriterText } from "@/components/TypewriterText";
 import { CountUp } from "@/components/CountUp";
 import { useLanguage } from "@/i18n/use-language";
 import { translations } from "@/i18n/translations";
+import content from "@/data/portfolio-content.json";
 import { getResumeUrl } from "@/lib/utils";
 import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
@@ -23,7 +24,7 @@ const fadeUp = {
 };
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { isLightweight } = useLightweightMode();
   const { depthEnabled, motionEnabled } = useCinematicMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -40,7 +41,7 @@ export function Hero() {
   const depthRotate = useTransform(smooth, [0, 1], [-17, 24]);
 
   return (
-    <section ref={sectionRef} id="hero" className="relative flex min-h-[min(640px,90dvh)] items-center justify-center overflow-hidden px-4 pb-12 pt-24 lg:min-h-screen lg:pb-0 lg:pt-16">
+    <section ref={sectionRef} id="hero" className="relative flex min-h-[min(640px,90dvh)] items-center justify-center overflow-hidden px-4 pb-12 pt-24 lg:min-h-[min(740px,86dvh)] lg:pb-12 lg:pt-16">
       {/* Ambient glowing orbs (disabled in lightweight / reduced-motion mode) */}
       {!isLightweight && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -80,21 +81,21 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1 variants={fadeUp} className="mb-4 font-mono text-[clamp(1.9rem,9vw,3.25rem)] font-bold tracking-tight sm:text-7xl" dir="ltr">
-          {isLightweight || !depthEnabled ? profile.name : <TypewriterText text={profile.name} />}
+        <motion.h1 variants={fadeUp} className="mb-3 font-mono text-[clamp(1.9rem,9vw,3.25rem)] font-bold tracking-tight sm:text-7xl" dir="ltr" aria-label={profile.name}>
+          {isLightweight || !depthEnabled ? profile.name : <span aria-hidden="true"><TypewriterText text={profile.name} /></span>}
         </motion.h1>
 
+        <p className="mb-4 text-base font-semibold text-foreground sm:text-lg">{lang==="fa"?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":content.profile.title}</p>
+
         <motion.p variants={fadeUp} className="mx-auto mb-6 max-w-2xl text-base leading-7 text-muted-foreground lg:mb-10 lg:text-lg">
-          {t(translations.hero.subtitle)}
+          {content.profile.summary[lang]}
         </motion.p>
 
-        <p className="mb-5 font-mono text-xs font-semibold tracking-wide text-primary lg:hidden" dir="ltr">
-          Python Backend · Automation · MCP
-        </p>
+        <p className="mb-5 text-sm font-semibold text-primary">{content.profile.availability[lang]}</p>
         <div className="flex flex-col">
         {/* Stats: mobile prioritizes evidence-relevant figures after the calls to action. */}
-        <motion.div variants={fadeUp} className="order-2 mt-7 grid grid-cols-2 gap-4 lg:order-1 lg:mb-10 lg:mt-0 lg:flex lg:flex-wrap lg:items-center lg:justify-center lg:gap-8">
-          {achievements.slice(0, 4).map((a) => (
+        <motion.div variants={fadeUp} className="order-2 mt-7 grid grid-cols-3 gap-3 lg:order-1 lg:mb-10 lg:mt-0 lg:flex lg:flex-wrap lg:items-center lg:justify-center lg:gap-8">
+          {achievements.filter((a) => ["Project Showcases", "Published PyPI Projects", "Research Studies"].includes(a.label)).sort((a,b) => ["Project Showcases", "Published PyPI Projects", "Research Studies"].indexOf(a.label)-["Project Showcases", "Published PyPI Projects", "Research Studies"].indexOf(b.label)).map((a) => (
             <div key={a.label} className={"text-center " + (["Supported OS Targets", "Chemistry Elements"].includes(a.label) ? "hidden lg:block" : "")}>
               <div className="font-mono text-3xl font-bold tabular-nums text-foreground">
                 {isLightweight || !depthEnabled ? a.value : <CountUp value={a.value} />}
@@ -111,17 +112,17 @@ export function Hero() {
         {/* Employer-first: links to real evidence, code and contact. */}
         <motion.div variants={fadeUp} className="order-1 grid grid-cols-2 items-center justify-center gap-3 lg:order-2 lg:flex lg:flex-wrap" dir="ltr">
           <Button asChild className="min-h-11 gap-2 font-mono text-xs sm:text-sm">
-            <a href="#projects" onClick={(event) => {
+            <a href="#for-teams" onClick={(event) => {
               event.preventDefault();
-              window.history.pushState({}, "", "#projects");
-              navigateToPortfolioSection("projects", "auto");
+              window.history.pushState({}, "", "#for-teams");
+              navigateToPortfolioSection("for-teams", "auto");
             }}>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              {t(translations.hero.exploreWork)}
+              {lang === "fa" ? "همکاری با من" : "Work with me"}
             </a>
           </Button>
           <Button asChild variant="outline" className="min-h-11 gap-2 border-border/60 bg-card/50 font-mono text-xs backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 sm:text-sm">
-            <a href={getResumeUrl()} download="Ali_Khalili_CV.pdf">
+            <a href={lang==="fa"?"/resume-fa.pdf":getResumeUrl()} download="Ali_Khalili_CV.pdf">
               <FileDown className="h-4 w-4" aria-hidden="true" />
               {t(translations.hero.downloadCv)}
             </a>
@@ -132,9 +133,9 @@ export function Hero() {
             </a>
           </Button>
           <Button variant="outline" asChild className="hidden min-h-11 gap-2 border-border/60 bg-card/50 font-mono text-xs backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 lg:inline-flex sm:text-sm">
-            <a href={"mailto:" + profile.email}>
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {t(translations.hero.contactMe)}
+            <a href="#projects" onClick={(event) => { event.preventDefault(); window.history.pushState({}, "", "#projects"); navigateToPortfolioSection("projects", "auto"); }}>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              {t(translations.hero.exploreWork)}
             </a>
           </Button>
         </motion.div>

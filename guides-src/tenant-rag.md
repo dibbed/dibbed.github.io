@@ -8,6 +8,10 @@ Follow the tested bilingual onboarding guides ([EN](https://github.com/dibbed/te
 
 [End-to-End Onboarding](https://github.com/dibbed/tenant-rag/blob/main/docs/ONBOARDING.md) · [Quick Start](https://github.com/dibbed/tenant-rag/blob/main/docs/QUICK_START.md) · [Repository](https://github.com/dibbed/tenant-rag) · [Report setup friction](https://github.com/dibbed/tenant-rag/issues/new/choose)
 
+## Release update (11 December 2026)
+
+The documented stable package is **1.0.0**. [2.0.0b1](https://github.com/dibbed/tenant-rag/releases/tag/v2.0.0b1) is a core-only local evaluation beta, not a production recommendation. Use one worker and one dataset owner, synthetic data and default FAISS; no multi-host writers. Optional extras have unresolved dependency advisories. Read the [beta scope](https://github.com/dibbed/tenant-rag/blob/main/docs/PUBLISHING.md#20-beta-scope). Earlier evaluation results below describe their original version, not the beta.
+
 ## Architecture, decisions, and comparison
 
 - [Case study: Tenant partitioning + PostgreSQL RLS vs metadata filtering](https://github.com/dibbed/tenant-rag/blob/main/docs/architecture/tenant-partitioning-rls-case-study.md)

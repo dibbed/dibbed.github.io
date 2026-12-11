@@ -1,0 +1,450 @@
+{
+  "reviewed": "2026-12-11",
+  "profile": {
+    "name": "ALI KHALILI",
+    "title": "Python Backend Engineer | AI & Automation",
+    "location": "Gorgan, Iran",
+    "email": "ali0.0kh1380@gmail.com",
+    "github": "github.com/dibbed",
+    "telegram": "t.me/dibbed",
+    "site": "https://dibbed.github.io/",
+    "availability": {
+      "en": "Open to full-time opportunities, freelance projects and technical collaborations.",
+      "fa": "آماده همکاری تمام‌وقت، پروژه‌های فریلنسری و همکاری فنی."
+    },
+    "summary": {
+      "en": "I build asynchronous backend systems, AI infrastructure and practical automation. I also study psychology and explore human cognition through reproducible computational research.",
+      "fa": "سیستم‌های بک‌اند ناهمگام، زیرساخت هوش مصنوعی و اتوماسیون کاربردی می‌سازم. هم‌زمان دانشجوی روان‌شناسی هستم و شناخت انسان را با پژوهش محاسباتی بازتولیدپذیر بررسی می‌کنم."
+    }
+  },
+  "services": [
+    {
+      "title": {
+        "en": "Backend & SaaS",
+        "fa": "بک‌اند و SaaS"
+      },
+      "description": {
+        "en": "APIs, database design, subscriptions, authorization and service lifecycle.",
+        "fa": "API، طراحی دیتابیس، اشتراک، کنترل دسترسی و چرخه عمر سرویس."
+      }
+    },
+    {
+      "title": {
+        "en": "AI infrastructure",
+        "fa": "زیرساخت هوش مصنوعی"
+      },
+      "description": {
+        "en": "MCP tools, RAG, agent integrations and local-first workflows.",
+        "fa": "ابزارهای MCP، بازیابی اطلاعات، اتصال ایجنت‌ها و گردش‌کار محلی."
+      }
+    },
+    {
+      "title": {
+        "en": "Telegram systems",
+        "fa": "سیستم‌های تلگرام"
+      },
+      "description": {
+        "en": "Asynchronous bots, media processing, admin workflows and integrations.",
+        "fa": "ربات ناهمگام، پردازش رسانه، گردش‌کار مدیریتی و اتصال سرویس‌ها."
+      }
+    },
+    {
+      "title": {
+        "en": "Automation & reliability",
+        "fa": "اتوماسیون و پایداری"
+      },
+      "description": {
+        "en": "Browser automation, scheduling, recovery and operational tooling.",
+        "fa": "اتوماسیون مرورگر، زمان‌بندی، بازیابی و ابزارهای عملیاتی."
+      }
+    }
+  ],
+  "experience": [
+    {
+      "title": {
+        "en": "Service management & subscriptions",
+        "fa": "مدیریت سرویس و اشتراک"
+      },
+      "description": {
+        "en": "Implemented order and subscription workflows, service provisioning, renewal, API integration and administrative operations.",
+        "fa": "پیاده‌سازی گردش‌کار سفارش و اشتراک، راه‌اندازی و تمدید سرویس، اتصال API و عملیات مدیریتی."
+      },
+      "tech": [
+        "Python",
+        "Redis",
+        "MongoDB",
+        "REST APIs"
+      ]
+    },
+    {
+      "title": {
+        "en": "Transactional business workflows",
+        "fa": "گردش‌کارهای تجاری تراکنشی"
+      },
+      "description": {
+        "en": "Built multi-step approval, verification and order-management flows with permission boundaries, database transactions and audit-oriented records.",
+        "fa": "ساخت فرآیندهای چندمرحله‌ای تأیید، اعتبارسنجی و مدیریت سفارش با کنترل دسترسی، تراکنش دیتابیس و ثبت رویداد."
+      },
+      "tech": [
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Telegram"
+      ]
+    },
+    {
+      "title": {
+        "en": "Operational automation & recovery",
+        "fa": "اتوماسیون عملیاتی و بازیابی"
+      },
+      "description": {
+        "en": "Designed multi-process automation, scheduled jobs, state coordination, deduplication and recovery paths; reduced unnecessary database and network operations through profiling and review.",
+        "fa": "طراحی اتوماسیون چندپردازه، زمان‌بندی، هماهنگی وضعیت، حذف عملیات تکراری و بازیابی؛ کاهش عملیات غیرضروری دیتابیس و شبکه با بررسی عملکرد."
+      },
+      "tech": [
+        "asyncio",
+        "Redis",
+        "MongoDB",
+        "Linux"
+      ]
+    }
+  ],
+  "skills": {
+    "backend": "Python | asyncio | FastAPI | Django/DRF | REST APIs | SQLAlchemy | Alembic | pytest",
+    "data": "PostgreSQL | Redis | MongoDB | SQLite | RAG | vector retrieval",
+    "systems": "MCP | Playwright | Telegram/MTProto | FFmpeg | Docker | Linux | GitHub Actions",
+    "frontend": "React | TypeScript | Next.js"
+  },
+  "education": [
+    {
+      "en": "Bachelor's in Psychology (in progress)",
+      "fa": "کارشناسی روان‌شناسی (در حال تحصیل)",
+      "institution": "Islamic Azad University, Gorgan",
+      "institutionFa": "دانشگاه آزاد اسلامی، گرگان"
+    },
+    {
+      "en": "Associate Degree in Computer Studies (completed)",
+      "fa": "کاردانی کامپیوتر (فارغ‌التحصیل)",
+      "institution": "Islamic Azad University, Gorgan",
+      "institutionFa": "دانشگاه آزاد اسلامی، گرگان"
+    }
+  ],
+  "projects": [
+    {
+      "name": "ComputerPilot MCP",
+      "repo": "computerpilot-mcp",
+      "status": "released",
+      "version": "0.11.0",
+      "featured": 1,
+      "summary": {
+        "en": "Local-first computer-use and developer infrastructure for AI agents.",
+        "fa": "زیرساخت محلی کنترل رایانه و ابزار توسعه برای ایجنت‌های هوش مصنوعی."
+      },
+      "cv": "Typed tools, SQLite-backed durable jobs and guarded recovery; Windows/Linux releases, native desktop automation on Windows.",
+      "primary": {
+        "en": "Download release",
+        "fa": "دانلود نسخه",
+        "url": "https://github.com/dibbed/computerpilot-mcp/releases/tag/v0.11.0"
+      },
+      "demo": {
+        "en": "Real workflow recording",
+        "fa": "دموی اجرای واقعی",
+        "url": "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/product-demo.md"
+      },
+      "note": {
+        "en": "PyPI candidate verified; public upload pending. macOS source execution experimental.",
+        "fa": "بسته آزمایشی PyPI بررسی شده؛ انتشار عمومی هنوز انجام نشده. اجرای سورس در مک آزمایشی است."
+      },
+      "caseSlug": "computerpilot-mcp"
+    },
+    {
+      "name": "TenantRAG",
+      "repo": "tenant-rag",
+      "status": "published",
+      "version": "1.0.0",
+      "beta": "2.0.0b1",
+      "featured": 2,
+      "summary": {
+        "en": "Tenant-scoped SaaS retrieval with PostgreSQL RLS and English/Persian hybrid search.",
+        "fa": "بازیابی چندمستاجری SaaS با RLS پستگرس و جستجوی ترکیبی فارسی و انگلیسی."
+      },
+      "cv": "FastAPI, tenant-scoped vector stores/caches, salted scrypt API keys, PostgreSQL 17 forced RLS and reproducible offline evaluation.",
+      "primary": {
+        "en": "Stable PyPI package",
+        "fa": "بسته پایدار PyPI",
+        "url": "https://pypi.org/project/tenant-rag/1.0.0/"
+      },
+      "demo": {
+        "en": "Reference retrieval examples",
+        "fa": "نمونه‌های مرجع بازیابی",
+        "url": "/try/#retrieval"
+      },
+      "note": {
+        "en": "2.0.0b1 is a core-only local-evaluation pre-release, not production-ready; optional extras have unresolved advisories. Use stable 1.0.0 for the documented baseline.",
+        "fa": "بتای 2.0.0b1 فقط برای ارزیابی محلی هسته است و آماده تولید نیست؛ وابستگی‌های اختیاری هشدارهای حل‌نشده دارند. نسخه 1.0.0 مبنای مستند پایدار است."
+      },
+      "caseSlug": "tenant-rag"
+    },
+    {
+      "name": "TTSKit",
+      "repo": "TTSKit-multi-engine-tts",
+      "status": "published",
+      "version": "1.1.4",
+      "featured": 3,
+      "summary": {
+        "en": "Multilingual speech SDK with online engines and local Piper, including offline Persian.",
+        "fa": "SDK گفتار چندزبانه با موتورهای آنلاین و Piper محلی، شامل فارسی آفلاین."
+      },
+      "cv": "Published Python SDK/CLI; verified Persian Piper audio, model checksums, process-safe cache and optional HTTP/Telegram adapters.",
+      "primary": {
+        "en": "Install from PyPI",
+        "fa": "نصب از PyPI",
+        "url": "https://pypi.org/project/ttskit-multi-engine/"
+      },
+      "demo": {
+        "en": "Listen to real audio",
+        "fa": "شنیدن صدای واقعی",
+        "url": "/try/#speech"
+      },
+      "note": {
+        "en": "Online providers require network access; third-party service and voice-model terms apply.",
+        "fa": "موتورهای آنلاین به شبکه نیاز دارند؛ شرایط خدمات و مجوز مدل‌های صوتی ثالث جداگانه است."
+      },
+      "caseSlug": "ttskit"
+    },
+    {
+      "name": "Telegram Voice Streamer",
+      "repo": "telegram-voice-streamer",
+      "status": "alpha",
+      "version": "0.1.1",
+      "featured": 4,
+      "summary": {
+        "en": "Self-hosted Telegram audio/video with helper pools, persistent queues and multi-instance support.",
+        "fa": "پخش صوت و تصویر خودمیزبان تلگرام با استخر حساب کمکی، صف ماندگار و چند نمونه اجرایی."
+      },
+      "cv": "Transactional playback queues, helper-account coordination, PostgreSQL/Redis isolation and tested worker recovery; alpha on PyPI.",
+      "primary": {
+        "en": "PyPI alpha",
+        "fa": "بسته آلفای PyPI",
+        "url": "https://pypi.org/project/telegram-voice-streamer/"
+      },
+      "note": {
+        "en": "Live capacity and production uptime are not independently certified.",
+        "fa": "ظرفیت پخش زنده و پایداری تولید مستقلاً تأیید نشده‌اند."
+      },
+      "caseSlug": "telegram-voice-streamer"
+    },
+    {
+      "name": "Psychology Atlas",
+      "repo": "psychology-atlas",
+      "status": "public",
+      "featured": 5,
+      "summary": {
+        "en": "Persian-first psychology learning with connected concepts, references and spaced repetition.",
+        "fa": "یادگیری روان‌شناسی فارسی‌محور با مفاهیم مرتبط، منابع و مرور فاصله‌دار."
+      },
+      "cv": "Django/DRF and Next.js; knowledge graphs, neuroscience references and explicit scientific provenance and content rights.",
+      "primary": {
+        "en": "Visual tour",
+        "fa": "نمایش رابط",
+        "url": "https://github.com/dibbed/psychology-atlas#visual-tour"
+      },
+      "note": {
+        "en": "Educational, not clinical or diagnostic; public visibility is not an open-source license.",
+        "fa": "آموزشی و غیرتشخیصی؛ عمومی بودن ریپو به معنای مجوز متن‌باز نیست."
+      },
+      "caseSlug": "psychology-atlas"
+    },
+    {
+      "name": "CLI Orchestrator",
+      "repo": "cli-orchestrator",
+      "status": "public",
+      "summary": {
+        "en": "Structured delegation between AI coding CLIs.",
+        "fa": "واگذاری ساختاریافته وظایف بین CLIهای برنامه‌نویسی."
+      },
+      "cv": "JSON contracts, bounded subprocess output, offline mock and explicit failure stops."
+    },
+    {
+      "name": "Smart Periodic Table",
+      "repo": "smart-periodic-table-fullstack",
+      "status": "live",
+      "summary": {
+        "en": "Persian chemistry explorer with a live static browser demo.",
+        "fa": "کاوشگر شیمی فارسی با دموی آنلاین ایستا."
+      },
+      "cv": "React/Three.js educational interface; canonical 118-element data and browser verification.",
+      "demo": {
+        "en": "Open live demo",
+        "fa": "باز کردن دموی آنلاین",
+        "url": "https://dibbed.github.io/smart-periodic-table-fullstack/"
+      }
+    },
+    {
+      "name": "Redis & Mongo Backup Tool",
+      "repo": "redis-mongo-backup-tool",
+      "status": "public",
+      "summary": {
+        "en": "Streaming database backup and restore utilities.",
+        "fa": "ابزار پشتیبان‌گیری و بازیابی دیتابیس."
+      }
+    },
+    {
+      "name": "Nginx SSL Auto",
+      "repo": "nginx-ssl-auto",
+      "status": "public",
+      "summary": {
+        "en": "Staged reverse-proxy and SSL automation.",
+        "fa": "اتوماسیون مرحله‌ای پراکسی معکوس و SSL."
+      }
+    },
+    {
+      "name": "Rahvane",
+      "repo": "rahvane",
+      "status": "paused",
+      "summary": {
+        "en": "Paused alpha routing and travel-time evaluation backend.",
+        "fa": "بک‌اند آلفای مسیریابی و ارزیابی زمان سفر؛ متوقف‌شده."
+      },
+      "note": {
+        "en": "Development is on hold; comparative accuracy remains unestablished.",
+        "fa": "توسعه متوقف شده؛ دقت مقایسه‌ای هنوز مشخص نیست."
+      }
+    },
+    {
+      "name": "JobVision Auto-Apply",
+      "repo": "jobvision-auto-apply",
+      "status": "experiment",
+      "summary": {
+        "en": "Preview-first job listing review.",
+        "fa": "بررسی آگهی‌های شغلی با پیش‌نمایش."
+      }
+    },
+    {
+      "name": "IranConcert Scanner",
+      "repo": "iranconcert_scanner",
+      "status": "experiment",
+      "summary": {
+        "en": "Educational seating-map inspection; manual submission by default.",
+        "fa": "بررسی آموزشی نقشه صندلی؛ ارسال دستی به‌صورت پیش‌فرض."
+      }
+    },
+    {
+      "name": "RT Retest Transfer",
+      "repo": "rt-retest-transfer-research",
+      "status": "research",
+      "summary": {
+        "en": "Does reaction-time trimming improve test-retest agreement?",
+        "fa": "آیا حذف پاسخ‌های سریع و کند توافق آزمون و بازآزمون را بهتر می‌کند؟"
+      },
+      "cv": "Paired Stroop/Flanker analysis; all four simultaneous intervals include zero. Exploratory, not peer-reviewed.",
+      "finding": {
+        "en": "All four original contrasts favored Flanker in point estimates; all simultaneous intervals include zero. No general trimming benefit established.",
+        "fa": "برآورد نقطه‌ای هر چهار مقایسه به نفع فلنکر بود؛ اما همه فاصله‌های هم‌زمان شامل صفر هستند. مزیت عمومی حذف داده ثابت نشد."
+      },
+      "demo": {
+        "en": "Sensitivity report & figures",
+        "fa": "گزارش تحلیل حساسیت و نمودارها",
+        "url": "https://github.com/dibbed/rt-retest-transfer-research/blob/main/analysis/METHODS_EXTENSION_RESULTS.md"
+      }
+    },
+    {
+      "name": "ADHD Reaction-Time Clustering",
+      "repo": "adhd-rt-clustering-public",
+      "status": "research",
+      "summary": {
+        "en": "Do relatively slow correct responses cluster more in ADHD?",
+        "fa": "آیا پاسخ‌های صحیح نسبتاً کند در ADHD بیشتر خوشه می‌شوند؟"
+      },
+      "cv": "Two public stop-signal datasets; neither contrast establishes greater clustering in ADHD. Exploratory, non-diagnostic.",
+      "finding": {
+        "en": "Neither cohort contrast establishes greater clustering in ADHD; within-session agreement was low in Stanford. Not a diagnostic measure.",
+        "fa": "هیچ‌یک از دو مقایسه افزایش خوشه‌بندی در ADHD را ثابت نمی‌کند؛ توافق درون‌جلسه‌ای در استنفورد پایین بود. ابزار تشخیصی نیست."
+      }
+    },
+    {
+      "name": "Reaction-Time Clustering Utility",
+      "repo": "adhd-rt-clustering-code",
+      "status": "research",
+      "summary": {
+        "en": "MIT-licensed research software with synthetic examples.",
+        "fa": "نرم‌افزار پژوهشی MIT با مثال‌های مصنوعی."
+      },
+      "cv": "Context-conditioned adjacency statistic, synthetic examples and reproducible computation."
+    }
+  ],
+  "resumes": [
+    {
+      "key": "backend",
+      "file": "resume.pdf",
+      "title": {
+        "en": "Backend & automation",
+        "fa": "بک‌اند و اتوماسیون"
+      },
+      "projects": [
+        "TenantRAG",
+        "Telegram Voice Streamer",
+        "ComputerPilot MCP",
+        "TTSKit"
+      ],
+      "description": {
+        "en": "One-page engineering CV for backend, SaaS and automation roles.",
+        "fa": "رزومه یک‌صفحه‌ای برای بک‌اند، SaaS و اتوماسیون."
+      }
+    },
+    {
+      "key": "ai",
+      "file": "resume-ai.pdf",
+      "title": {
+        "en": "AI infrastructure",
+        "fa": "زیرساخت هوش مصنوعی"
+      },
+      "projects": [
+        "ComputerPilot MCP",
+        "TenantRAG",
+        "TTSKit",
+        "CLI Orchestrator"
+      ],
+      "description": {
+        "en": "MCP, RAG, speech SDKs and agent tooling.",
+        "fa": "MCP، RAG، SDK گفتار و ابزارهای ایجنت."
+      }
+    },
+    {
+      "key": "research",
+      "file": "resume-research.pdf",
+      "title": {
+        "en": "Computational research",
+        "fa": "پژوهش محاسباتی"
+      },
+      "projects": [
+        "RT Retest Transfer",
+        "ADHD Reaction-Time Clustering",
+        "Reaction-Time Clustering Utility",
+        "Psychology Atlas"
+      ],
+      "description": {
+        "en": "Exploratory psychology studies and research software, not peer-reviewed publications.",
+        "fa": "پژوهش‌های اکتشافی روان‌شناسی و نرم‌افزار پژوهشی؛ نه مقاله داوری‌شده."
+      }
+    },
+    {
+      "key": "fa",
+      "file": "resume-fa.pdf",
+      "title": {
+        "en": "Persian backend CV",
+        "fa": "رزومه فارسی بک‌اند"
+      },
+      "projects": [
+        "TenantRAG",
+        "Telegram Voice Streamer",
+        "ComputerPilot MCP",
+        "TTSKit"
+      ],
+      "description": {
+        "en": "Persian-language resume for local opportunities.",
+        "fa": "رزومه فارسی مناسب فرصت‌های داخلی."
+      }
+    }
+  ]
+}

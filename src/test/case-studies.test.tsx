@@ -1,4 +1,4 @@
-import { describe, expect, it, afterEach } from "vitest";
+import { describe, expect, it, afterEach, beforeEach } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -9,6 +9,7 @@ import { caseStudies, caseStudyForSlug, caseStudyUrl, evidenceUrl } from "@/data
 import CaseStudyPage from "@/pages/CaseStudy";
 import { HiringTrail } from "@/components/HiringTrail";
 
+beforeEach(() => { localStorage.clear(); window.history.replaceState({}, "", "/"); });
 afterEach(() => cleanup());
 
 function renderCase(slug: string) {
@@ -29,10 +30,10 @@ function renderCase(slug: string) {
 
 describe("source-backed flagship case studies", () => {
   it("keeps one complete, shareable case for each featured source project", () => {
-    expect(caseStudies.map((study) => study.projectName)).toEqual(
-      projects.filter((project) => project.featured).map((project) => project.name),
+    expect(caseStudies.map((study) => study.projectName).sort()).toEqual(
+      projects.filter((project) => project.featured).map((project) => project.name).sort(),
     );
-    expect(new Set(caseStudies.map((item) => item.slug)).size).toBe(3);
+    expect(new Set(caseStudies.map((item) => item.slug)).size).toBe(5);
     for (const study of caseStudies) {
       expect(study.challenge.en.length).toBeGreaterThan(100);
       expect(study.challenge.fa.length).toBeGreaterThan(100);
@@ -43,7 +44,7 @@ describe("source-backed flagship case studies", () => {
       expect(study.sourceCommit).toMatch(/^[a-f0-9]{40}$/);
       for (const entry of study.evidence) {
         expect(evidenceUrl(study, entry.path)).toMatch(
-          /^https:\/\/github\.com\/dibbed\/[a-z-]+\/blob\/[0-9a-f]{40}\/[\w./-]+$/,
+          /^https:\/\/github\.com\/dibbed\/[A-Za-z0-9_.-]+\/blob\/[0-9a-f]{40}\/[\w./-]+$/,
         );
       }
     }
@@ -97,6 +98,7 @@ describe("source-backed flagship case studies", () => {
         </MemoryRouter>
       </LanguageProvider>,
     );
+    fireEvent.click(screen.getByText("Evidence-first hiring trail"));
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).toContain("/case-studies/computerpilot-mcp/");
     expect(hrefs).toContain("/case-studies/tenant-rag/#case-evidence");

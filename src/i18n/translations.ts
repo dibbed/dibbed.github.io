@@ -35,10 +35,10 @@ export const translations = {
   hero: {
     badge: { en: "// PYTHON BACKEND / AUTOMATION / SYSTEMS", fa: "// بک‌اند پایتون / اتوماسیون / سیستم‌ها" },
     subtitle: {
-      en: "I build Python backends, local-first AI automation and educational software, with an interest in reproducible psychology research. Explore practical demos, engineering trade-offs and source-linked research methods.",
-      fa: "بک‌اند پایتون، ابزارهای اتوماسیون محلی هوش مصنوعی و نرم‌افزار آموزشی می‌سازم و به پژوهش بازتولیدپذیر روان‌شناسی علاقه دارم. دموهای عملی، تصمیم‌های مهندسی و روش‌های پژوهشی مستند را ببین.",
+      en: "I build asynchronous backend systems, AI infrastructure and practical automation. I also study psychology and explore cognition through computational research.",
+      fa: "سیستم‌های بک‌اند ناهمگام، زیرساخت هوش مصنوعی و اتوماسیون کاربردی می‌سازم. هم‌زمان دانشجوی روان‌شناسی هستم و شناخت انسان را با پژوهش محاسباتی بررسی می‌کنم.",
     },
-    exploreWork: { en: "Explore Case Studies", fa: "مشاهده نمونه‌کارهای اصلی" },
+    exploreWork: { en: "Explore Projects", fa: "مشاهده پروژه‌ها" },
     contactMe: { en: "Contact", fa: "ارتباط" },
     downloadCv: { en: "Download CV", fa: "دانلود رزومه" },
     scroll: { en: "Scroll", fa: "اسکرول" },
@@ -119,7 +119,7 @@ export const translations = {
     skip: { en: "Skip (Esc)", fa: "رد کردن (Esc)" },
   },
   contact: {
-    available: { en: "● Open to collaboration", fa: "● آماده همکاری و گفت‌وگوی فنی" },
+    available: { en: "Open to full-time and freelance work", fa: "آماده همکاری تمام‌وقت و فریلنسری" },
     languages: {
       en: "Persian (Native) · English (Technical)",
       fa: "فارسی (زبان مادری) · انگلیسی فنی",
@@ -164,6 +164,8 @@ export const translations = {
     backHome: { en: "Return to Home", fa: "بازگشت به صفحه اصلی" },
   },
   achievements: {
+    "Published PyPI Projects": { en: "PyPI projects", fa: "پروژه در PyPI" },
+    "Research Studies": { en: "Research studies", fa: "پژوهش" },
     "Project Showcases": { en: "Project Showcases", fa: "نمونه‌کار" },
     "Supported OS Targets": { en: "OS Targets", fa: "سیستم‌عامل" },
     "Chemistry Elements": { en: "Elements", fa: "عنصر شیمیایی" },

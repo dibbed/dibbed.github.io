@@ -1,72 +1,75 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BookOpen, FileCheck2, Mail } from "lucide-react";
-import { caseStudies, caseStudyUrl } from "@/data/case-studies";
-import { profile } from "@/data/resume-data";
+import { ArrowUpRight, BriefcaseBusiness, Code2, Mail, Server, Workflow } from "lucide-react";
+import content from "@/data/portfolio-content.json";
+import { caseStudyUrl } from "@/data/case-studies";
 import { useLanguage } from "@/i18n/use-language";
+import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
 
-/** A three-step, evidence-first path for a hiring manager. No fictional client claims. */
+const icons = [Server, Code2, BriefcaseBusiness, Workflow];
+const action = "inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+function jump(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault();
+  window.history.pushState({}, "", "#" + id);
+  navigateToPortfolioSection(id, "auto");
+}
+
 export function HiringTrail() {
   const { lang } = useLanguage();
   const fa = lang === "fa";
+  const email = content.profile.email;
+  const proposal = "mailto:" + email + "?subject=" + encodeURIComponent(fa ? "درخواست همکاری" : "Project inquiry") + "&body=" + encodeURIComponent(fa ? "سلام علی،\n\nموضوع پروژه:\nهدف و امکانات موردنیاز:\nزمان‌بندی تقریبی:\nراه ارتباط:" : "Hi Ali,\n\nProject goal:\nScope and existing stack:\nEstimated timeline:\nPreferred contact:");
   return (
-    <section id="for-teams" className="scroll-mt-24 px-4 pt-10 sm:pt-12" aria-label={fa ? "مسیر بررسی برای کارفرما" : "For engineering teams"}>
-      <div className="mx-auto max-w-5xl rounded-2xl border border-primary/30 bg-card/65 p-4 lg:hidden">
-        <p className="font-mono text-xs font-semibold text-primary">
-          {fa ? "برای تیم‌های فنی" : "FOR ENGINEERING TEAMS"}
-        </p>
-        <p className="mt-2 text-sm leading-7 text-foreground">
-          {fa ? "تصمیم‌های واقعی و تست‌ها را مستقیماً در سورس بررسی کن." : "Inspect real architecture and tests, not unsupported claims."}
-        </p>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <Link to={caseStudyUrl(caseStudies[0].slug)}
-            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-primary px-3 text-center text-xs font-bold text-primary-foreground">
-            {fa ? "شواهد فنی" : "View evidence"} <ArrowUpRight className="h-4 w-4" />
-          </Link>
-          <a href={"mailto:" + profile.email}
-            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-primary/40 px-3 text-center text-xs font-bold text-primary">
-            <Mail className="h-4 w-4" />{fa ? "تماس" : "Contact"}
-          </a>
-        </div>
-      </div>
-      <div className="mx-auto hidden max-w-5xl rounded-2xl border border-primary/25 bg-card/60 p-5 shadow-[0_12px_55px_-42px_hsl(var(--primary)/0.5)] backdrop-blur-sm sm:p-7 lg:block">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-medium text-primary">{fa ? "// برای تیم‌های فنی" : "// FOR ENGINEERING TEAMS"}</p>
-            <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
-              {fa ? "به‌جای فهرست مهارت‌ها، کیفیت کد و تصمیم‌ها را بررسی کن." : "Go beyond a skills list. Inspect the engineering."}
-            </h2>
+    <section id="for-teams" className="scroll-mt-24 px-4 py-10 sm:py-14" aria-labelledby="work-heading">
+      <div className="mx-auto max-w-5xl">
+        <p className="font-mono text-xs font-semibold tracking-widest text-primary">{fa ? "آماده همکاری" : "// AVAILABLE FOR WORK"}</p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2 id="work-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">{fa ? "همکاری با من" : "Work with me"}</h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">{content.profile.availability[lang]}</p>
           </div>
-          <a href={"mailto:" + profile.email} className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-lg border border-primary/35 bg-primary/10 px-4 font-mono text-xs font-semibold text-primary hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {fa ? "گفت‌وگو درباره همکاری" : "Discuss a project"}
-          </a>
+          <a className={action + " bg-primary text-primary-foreground"} href={proposal}><Mail className="h-4 w-4" aria-hidden="true"/>{fa ? "گفت‌وگو درباره پروژه" : "Discuss a project"}</a>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <Link to={caseStudyUrl(caseStudies[0].slug)} className="group flex min-w-0 gap-3 rounded-xl border border-border/65 bg-background/55 p-4 transition-colors hover:border-primary/45 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              <span className="block text-sm font-semibold">{fa ? "۱. مسئله و معماری" : "1. Architecture"}</span>
-              <span className="mt-1 block text-xs leading-6 text-muted-foreground">{fa ? "چالش‌ها و تصمیم‌های واقعی در ComputerPilot" : "Read real design choices in ComputerPilot"}</span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-primary opacity-70" aria-hidden="true" />
-          </Link>
-          <Link to={caseStudyUrl(caseStudies[1].slug) + "#case-evidence"} className="group flex min-w-0 gap-3 rounded-xl border border-border/65 bg-background/55 p-4 transition-colors hover:border-primary/45 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              <span className="block text-sm font-semibold">{fa ? "۲. شواهد قابل بررسی" : "2. Verify the work"}</span>
-              <span className="mt-1 block text-xs leading-6 text-muted-foreground">{fa ? "تست‌های امنیتی، CI و سورس TenantRAG" : "Inspect TenantRAG security tests and CI"}</span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-primary opacity-70" aria-hidden="true" />
-          </Link>
-          <Link to={caseStudyUrl(caseStudies[2].slug)} className="group flex min-w-0 gap-3 rounded-xl border border-border/65 bg-background/55 p-4 transition-colors hover:border-primary/45 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              <span className="block text-sm font-semibold">{fa ? "۳. دقت و محدودیت‌ها" : "3. Inspect the limits"}</span>
-              <span className="mt-1 block text-xs leading-6 text-muted-foreground">{fa ? "منشأ علمی و مرزهای داده در Psychology Atlas" : "Scientific provenance and rights in Psychology Atlas"}</span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-primary opacity-70" aria-hidden="true" />
-          </Link>
+        <div className="mt-6 grid gap-3 min-[375px]:grid-cols-2 lg:grid-cols-4">
+          {content.services.map((service, i) => {const Icon=icons[i];return <article key={service.title.en} className="min-w-0 rounded-xl border border-border/70 bg-card/60 p-3 sm:p-4">
+            <Icon className="mb-3 h-5 w-5 text-primary" aria-hidden="true"/>
+            <h3 className="font-semibold">{service.title[lang]}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.description[lang]}</p>
+          </article>})}
         </div>
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+            <h3 className="font-bold">{fa ? "استخدام" : "Hire me"}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{fa ? "رزومه‌های متناسب با موقعیت و تجربه فنی." : "Role-specific resumes and source-backed engineering experience."}</p>
+            <a href="#resumes" className={action + " mt-2 border border-border"}>{fa ? "انتخاب رزومه" : "Choose a CV"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+          </article>
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+            <h3 className="font-bold">{fa ? "سفارش پروژه" : "Start a project"}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{fa ? "درباره هدف، محدوده، زمان‌بندی و زیرساخت گفتگو کنیم." : "Discuss the problem, scope, timeline and existing infrastructure."}</p>
+            <a href={"https://" + content.profile.telegram} target="_blank" rel="noopener noreferrer" className={action + " mt-2 border border-border"}>Telegram <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+          </article>
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+            <h3 className="font-bold">{fa ? "استفاده از پروژه‌ها" : "Use my projects"}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{fa ? "محصولات عمومی، دموهای واقعی و راهنماهای شروع." : "Public software, real samples and first-use documentation."}</p>
+            <a href="#projects" onClick={e=>jump(e,"projects")} className={action + " mt-2 border border-border"}>{fa ? "مشاهده پروژه‌ها" : "Explore projects"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+          </article>
+        </div>
+        <div id="resumes" className="mt-6 scroll-mt-24 rounded-xl border border-border/70 bg-card/40 p-4 sm:p-5">
+          <h3 className="font-semibold">{fa ? "رزومه‌ها" : "Download a role-specific CV"}</h3>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {content.resumes.map(cv=><a key={cv.key} href={"/"+cv.file} download={"Ali_Khalili_"+cv.key+"_CV.pdf"} className="rounded-lg border border-border px-3 py-3 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <span className="block text-sm font-semibold text-primary">{cv.title[lang]}</span>
+              <span className="mt-1 block text-xs leading-5 text-muted-foreground">{cv.description[lang]}</span>
+            </a>)}
+          </div>
+        </div>
+        <details className="mt-4 rounded-lg border border-border/60 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-semibold">{fa ? "مسیر بررسی فنی برای کارفرما" : "Evidence-first hiring trail"}</summary>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm text-primary">
+            <Link to={caseStudyUrl("computerpilot-mcp",lang)}>{fa ? "معماری ComputerPilot" : "ComputerPilot architecture"}</Link>
+            <Link to={caseStudyUrl("tenant-rag",lang)+"#case-evidence"}>{fa ? "شواهد TenantRAG" : "TenantRAG evidence"}</Link>
+            <Link to={caseStudyUrl("psychology-atlas",lang)}>{fa ? "حدود علمی اطلس" : "Psychology Atlas scope"}</Link>
+          </div>
+        </details>
       </div>
     </section>
   );

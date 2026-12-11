@@ -18,7 +18,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
   const { isLightweight, manualLightweight, prefersReducedMotion, toggleLightweight } = useLightweightMode();
 
   const navLinks = [
-    { label: t(translations.nav.home), href: "#hero" },
+    { label: lang === "fa" ? "همکاری" : "Work with me", href: "#for-teams" },
     { label: t(translations.nav.projects), href: "#projects" },
     { label: t(translations.nav.skills), href: "#skills" },
     { label: t(translations.nav.experience), href: "#experience" },
@@ -31,6 +31,14 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
   };
 
   const openCommandPalette = onOpenCommandPalette;
+
+  const switchLanguage = () => {
+    toggleLang();
+    const next = lang === "en" ? "/fa/" : "/";
+    if (window.location.pathname === "/" || window.location.pathname === "/fa/" || window.location.pathname === "/fa") {
+      window.history.replaceState({}, "", next + window.location.search + window.location.hash);
+    }
+  };
 
   const toggleColorTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -89,7 +97,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
 
             <Button variant="ghost" size="icon" asChild>
               <a
-                href={getResumeUrl()}
+                href={lang==="fa"?"/resume-fa.pdf":getResumeUrl()}
                 download="Ali_Khalili_CV.pdf"
                 title={t(translations.nav.downloadCvLabel)}
                 aria-label={t(translations.nav.downloadCvLabel)}
@@ -122,7 +130,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleLang}
+              onClick={switchLanguage}
               title={lang === "en" ? "فارسی" : "English"}
               aria-label={t(translations.nav.switchLangLabel)}
               className="relative"
@@ -161,7 +169,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
           <Button
             variant="ghost"
             size="icon"
-            onClick={toggleLang}
+            onClick={switchLanguage}
             aria-label={t(translations.nav.switchLangLabel)}
             className="relative h-[44px] w-[44px]"
           >

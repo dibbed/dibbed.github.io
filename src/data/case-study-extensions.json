@@ -1,0 +1,485 @@
+[
+  {
+    "slug": "ttskit",
+    "projectName": "TTSKit",
+    "repo": "TTSKit-multi-engine-tts",
+    "sourceCommit": "bb85520d8515292cab3d67076c849fb24ff32239",
+    "category": {
+      "en": "Speech infrastructure / SDK",
+      "fa": "زیرساخت گفتار / SDK"
+    },
+    "headline": {
+      "en": "One speech API, with an explicit offline path.",
+      "fa": "یک API گفتار، با مسیر آفلاین مشخص."
+    },
+    "deck": {
+      "en": "A published Python SDK and CLI for online and local speech synthesis, with Persian Piper audio and optional service integrations.",
+      "fa": "SDK و CLI پایتون برای تولید گفتار آنلاین و محلی، با Piper فارسی و اتصال اختیاری سرویس‌ها."
+    },
+    "challenge": {
+      "en": "Different speech engines have different network, model and voice constraints. A local-first workflow must not silently send private text to an online service when a local model is missing or fails.",
+      "fa": "موتورهای گفتار محدودیت‌های متفاوت شبکه، مدل و صدا دارند. گردش‌کار محلی نباید هنگام نبود یا خطای مدل، متن خصوصی را ناخواسته به سرویس آنلاین بفرستد."
+    },
+    "implementation": {
+      "en": "A common SDK and CLI route requests to Edge TTS, gTTS or Piper. Piper model downloads use pinned revisions and SHA-256 verification; explicit local requests do not fall back online. Optional HTTP and Telegram adapters are separate from the core package.",
+      "fa": "SDK و CLI مشترک درخواست‌ها را به Edge TTS، gTTS یا Piper هدایت می‌کنند. دانلود مدل Piper با نسخه ثابت و SHA-256 بررسی می‌شود؛ درخواست صریح محلی به سرویس آنلاین برنمی‌گردد. اتصال HTTP و تلگرام از هسته جداست."
+    },
+    "outcome": {
+      "en": "The published 1.1.4 SDK includes a reproducible offline Persian recording generated on CPU. The repository provides setup, benchmark conditions and engine-specific limitations.",
+      "fa": "نسخه منتشرشده 1.1.4 شامل نمونه گفتار فارسی آفلاین بازتولیدپذیر روی CPU است. راه‌اندازی، شرایط بنچمارک و محدودیت هر موتور مستند هستند."
+    },
+    "honestLimit": {
+      "en": "The recording is not a blind listening test or a universal quality score. Online providers require network access and have separate service terms; each model has its own license. No production throughput guarantee.",
+      "fa": "نمونه صوتی آزمون شنیداری کور یا امتیاز کیفیت عمومی نیست. موتورهای آنلاین به شبکه نیاز دارند و شرایط خدمات جداگانه دارند؛ هر مدل مجوز خودش را دارد. توان عملیاتی تولید تضمین نمی‌شود."
+    },
+    "stats": [
+      {
+        "value": "1.1.4",
+        "label": {
+          "en": "Published SDK",
+          "fa": "نسخه منتشرشده"
+        },
+        "detail": {
+          "en": "PyPI release",
+          "fa": "انتشار PyPI"
+        }
+      },
+      {
+        "value": "3",
+        "label": {
+          "en": "Engine adapters",
+          "fa": "رابط موتور"
+        },
+        "detail": {
+          "en": "Edge, gTTS, Piper",
+          "fa": "سه موتور"
+        }
+      },
+      {
+        "value": "7.198 s",
+        "label": {
+          "en": "Recorded sample",
+          "fa": "نمونه ضبط‌شده"
+        },
+        "detail": {
+          "en": "CPU-generated Persian Piper, before MP3 conversion",
+          "fa": "Piper فارسی روی CPU پیش از تبدیل MP3"
+        }
+      }
+    ],
+    "tech": [
+      "Python",
+      "Piper",
+      "FastAPI",
+      "FFmpeg",
+      "PyPI"
+    ],
+    "flow": [
+      {
+        "name": {
+          "en": "Text",
+          "fa": "متن"
+        },
+        "role": {
+          "en": "SDK / CLI",
+          "fa": "SDK یا CLI"
+        }
+      },
+      {
+        "name": {
+          "en": "Engine selection",
+          "fa": "انتخاب موتور"
+        },
+        "role": {
+          "en": "Explicit routing",
+          "fa": "مسیریابی صریح"
+        }
+      },
+      {
+        "name": {
+          "en": "Model / provider",
+          "fa": "مدل یا سرویس"
+        },
+        "role": {
+          "en": "Local checksum or online provider",
+          "fa": "اعتبارسنجی محلی یا سرویس آنلاین"
+        }
+      },
+      {
+        "name": {
+          "en": "Synthesis",
+          "fa": "تولید گفتار"
+        },
+        "role": {
+          "en": "Engine output",
+          "fa": "خروجی موتور"
+        }
+      },
+      {
+        "name": {
+          "en": "Audio",
+          "fa": "صوت"
+        },
+        "role": {
+          "en": "File or optional adapter",
+          "fa": "فایل یا رابط اختیاری"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "en": "Explicit offline selection",
+          "fa": "انتخاب آفلاین صریح"
+        },
+        "choice": {
+          "en": "Local Piper requests never silently fall back online.",
+          "fa": "درخواست Piper محلی به آنلاین برنمی‌گردد."
+        },
+        "tradeoff": {
+          "en": "Requires the local runtime and a verified voice.",
+          "fa": "به محیط محلی و صدای معتبر نیاز دارد."
+        },
+        "source": "docs/piper_setup.md"
+      },
+      {
+        "title": {
+          "en": "Separate engine adapters",
+          "fa": "تفکیک موتور‌ها"
+        },
+        "choice": {
+          "en": "Expose different engines through a shared SDK/CLI.",
+          "fa": "موتورهای مختلف از طریق SDK و CLI مشترک ارائه می‌شوند."
+        },
+        "tradeoff": {
+          "en": "Voice support and network availability still differ.",
+          "fa": "پشتیبانی صدا و شبکه همچنان متفاوت است."
+        },
+        "source": "docs/architecture.md"
+      },
+      {
+        "title": {
+          "en": "Evidence over quality claims",
+          "fa": "شواهد به‌جای ادعای کیفیت"
+        },
+        "choice": {
+          "en": "Publish recorded samples and measured conditions.",
+          "fa": "انتشار نمونه واقعی و شرایط اندازه‌گیری."
+        },
+        "tradeoff": {
+          "en": "No independent listening-quality conclusion.",
+          "fa": "نتیجه کیفیت شنیداری مستقل وجود ندارد."
+        },
+        "source": "docs/benchmark-persian.md"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "architecture",
+        "path": "docs/architecture.md",
+        "label": {
+          "en": "SDK architecture",
+          "fa": "معماری SDK"
+        },
+        "description": {
+          "en": "Engine boundaries and integrations",
+          "fa": "مرز موتورها و اتصال‌ها"
+        }
+      },
+      {
+        "kind": "test",
+        "path": "tests/test_piper_engine.py",
+        "label": {
+          "en": "Piper regression tests",
+          "fa": "تست‌های Piper"
+        },
+        "description": {
+          "en": "Local model and engine behavior",
+          "fa": "رفتار مدل و موتور محلی"
+        }
+      },
+      {
+        "kind": "audit",
+        "path": "docs/benchmark-persian.md",
+        "label": {
+          "en": "Persian benchmark",
+          "fa": "بنچمارک فارسی"
+        },
+        "description": {
+          "en": "Measured conditions and limitations",
+          "fa": "شرایط و محدودیت اندازه‌گیری"
+        }
+      },
+      {
+        "kind": "rights",
+        "path": "docs/voice-rights.md",
+        "label": {
+          "en": "Voice rights",
+          "fa": "حقوق صدا"
+        },
+        "description": {
+          "en": "Separate voice and provider terms",
+          "fa": "شرایط صدا و سرویس ثالث"
+        }
+      },
+      {
+        "kind": "workflow",
+        "path": ".github/workflows/ci.yml",
+        "label": {
+          "en": "CI",
+          "fa": "CI"
+        },
+        "description": {
+          "en": "Automated package checks",
+          "fa": "بررسی خودکار بسته"
+        }
+      }
+    ],
+    "scopeNote": {
+      "en": "Evidence pinned to the reviewed public source. The offline sample is a real pre-generated recording, not live browser synthesis.",
+      "fa": "شواهد به نسخه بررسی‌شده متصل‌اند. نمونه آفلاین ضبط واقعی از پیش تولیدشده است، نه تولید زنده در مرورگر."
+    }
+  },
+  {
+    "slug": "telegram-voice-streamer",
+    "projectName": "Telegram Voice Streamer",
+    "repo": "telegram-voice-streamer",
+    "sourceCommit": "bc73a3e08c22ed6fda3337c7c284a27a6397b8af",
+    "category": {
+      "en": "Asynchronous backend / media",
+      "fa": "بک‌اند ناهمگام / رسانه"
+    },
+    "headline": {
+      "en": "Reliable playback needs more than an audio queue.",
+      "fa": "پخش پایدار به چیزی بیش از صف صوتی نیاز دارد."
+    },
+    "deck": {
+      "en": "Self-hosted Telegram audio/video streaming with helper-account pools, transactional playback queues, database and Redis isolation, and worker recovery.",
+      "fa": "پخش خودمیزبان صوت و تصویر تلگرام با استخر حساب کمکی، صف تراکنشی، جداسازی دیتابیس و Redis و بازیابی Worker."
+    },
+    "challenge": {
+      "en": "Concurrent group requests, helper-account availability, interrupted media processing and separate bot instances can interfere with each other. Recovery must avoid presenting an uncertain playback operation as a verified success.",
+      "fa": "درخواست هم‌زمان گروه‌ها، ظرفیت حساب کمکی، قطع پردازش رسانه و نمونه‌های مستقل ربات می‌توانند با هم تداخل کنند. بازیابی نباید نتیجه نامطمئن پخش را موفق فرض کند."
+    },
+    "implementation": {
+      "en": "Instance-scoped PostgreSQL databases and Redis namespaces coordinate state, transactional queues and helper allocation. FFmpeg handles media; authorization and recovery paths are checked through isolated integration tests and deployment validation.",
+      "fa": "دیتابیس PostgreSQL و فضای نام Redis مستقل هر نمونه، وضعیت، صف تراکنشی و تخصیص حساب کمکی را هماهنگ می‌کنند. FFmpeg رسانه را پردازش می‌کند و مسیرهای مجوز و بازیابی با تست‌های یکپارچه و اعتبارسنجی استقرار بررسی می‌شوند."
+    },
+    "outcome": {
+      "en": "A self-hosted alpha package is published on PyPI. The source documents multi-instance deployment, backup/restore and recovery; CI covers isolation, restart and synthetic media checks.",
+      "fa": "نسخه آلفای خودمیزبان در PyPI منتشر شده است. سورس استقرار چندنمونه‌ای، پشتیبان‌گیری و بازیابی را مستند می‌کند؛ CI جداسازی، راه‌اندازی مجدد و رسانه مصنوعی را پوشش می‌دهد."
+    },
+    "honestLimit": {
+      "en": "Live Telegram capacity, sustained production uptime and all upstream media-source behavior are not independently certified. The alpha requires authorized Telegram credentials, Linux and configured dependencies.",
+      "fa": "ظرفیت زنده تلگرام، پایداری تولید و رفتار همه منابع رسانه مستقل تأیید نشده است. آلفا به اطلاعات مجاز تلگرام، لینوکس و وابستگی‌های پیکربندی‌شده نیاز دارد."
+    },
+    "stats": [
+      {
+        "value": "0.1.1",
+        "label": {
+          "en": "PyPI alpha",
+          "fa": "آلفای PyPI"
+        },
+        "detail": {
+          "en": "Self-hosted evaluation",
+          "fa": "ارزیابی خودمیزبان"
+        }
+      },
+      {
+        "value": "Redis",
+        "label": {
+          "en": "Coordination",
+          "fa": "هماهنگی"
+        },
+        "detail": {
+          "en": "Instance-scoped locks and state",
+          "fa": "قفل و وضعیت مستقل"
+        }
+      },
+      {
+        "value": "PostgreSQL",
+        "label": {
+          "en": "Persistent state",
+          "fa": "وضعیت ماندگار"
+        },
+        "detail": {
+          "en": "Transactional queue and data",
+          "fa": "صف و داده تراکنشی"
+        }
+      }
+    ],
+    "tech": [
+      "Python",
+      "Kurigram",
+      "PyTgCalls",
+      "FFmpeg",
+      "Redis",
+      "PostgreSQL"
+    ],
+    "flow": [
+      {
+        "name": {
+          "en": "Group request",
+          "fa": "درخواست گروه"
+        },
+        "role": {
+          "en": "Telegram event",
+          "fa": "رویداد تلگرام"
+        }
+      },
+      {
+        "name": {
+          "en": "Permissions",
+          "fa": "دسترسی"
+        },
+        "role": {
+          "en": "Group and instance checks",
+          "fa": "بررسی گروه و نمونه"
+        }
+      },
+      {
+        "name": {
+          "en": "Queue",
+          "fa": "صف"
+        },
+        "role": {
+          "en": "Transactional state",
+          "fa": "وضعیت تراکنشی"
+        }
+      },
+      {
+        "name": {
+          "en": "Helper & media",
+          "fa": "حساب کمکی و رسانه"
+        },
+        "role": {
+          "en": "Allocate session, process media",
+          "fa": "تخصیص نشست و پردازش"
+        }
+      },
+      {
+        "name": {
+          "en": "Playback / recovery",
+          "fa": "پخش و بازیابی"
+        },
+        "role": {
+          "en": "Persist and reconcile",
+          "fa": "ذخیره و تطبیق"
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "en": "Isolate instances",
+          "fa": "جداسازی نمونه‌ها"
+        },
+        "choice": {
+          "en": "Use dedicated database, Redis namespace and runtime directories.",
+          "fa": "دیتابیس، فضای نام Redis و دایرکتوری اجرا مستقل هستند."
+        },
+        "tradeoff": {
+          "en": "More configuration, fewer accidental cross-instance effects.",
+          "fa": "پیکربندی بیشتر و کاهش اثر ناخواسته بین نمونه‌ها."
+        },
+        "source": "docs/MULTI_INSTANCE_DEPLOYMENT.md"
+      },
+      {
+        "title": {
+          "en": "Persist queue state",
+          "fa": "ذخیره وضعیت صف"
+        },
+        "choice": {
+          "en": "Use persistent transactional state for playback coordination.",
+          "fa": "وضعیت تراکنشی ماندگار برای هماهنگی پخش استفاده می‌شود."
+        },
+        "tradeoff": {
+          "en": "External voice state remains distinct from database state.",
+          "fa": "وضعیت تماس خارجی با دیتابیس متفاوت است."
+        },
+        "source": "docs/DATABASE_AND_SCHEMA.md"
+      },
+      {
+        "title": {
+          "en": "Verify recovery",
+          "fa": "بررسی بازیابی"
+        },
+        "choice": {
+          "en": "Exercise restart/recovery and queue regressions with controlled tests.",
+          "fa": "تست کنترل‌شده برای راه‌اندازی مجدد، بازیابی و صف."
+        },
+        "tradeoff": {
+          "en": "Synthetic checks cannot certify live streaming capacity.",
+          "fa": "آزمون مصنوعی ظرفیت پخش زنده را تضمین نمی‌کند."
+        },
+        "source": "tests/integration/test_recovery_resume_seek.py"
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "architecture",
+        "path": "docs/MULTI_INSTANCE_DEPLOYMENT.md",
+        "label": {
+          "en": "Multi-instance deployment",
+          "fa": "استقرار چندنمونه‌ای"
+        },
+        "description": {
+          "en": "Configuration and separation",
+          "fa": "پیکربندی و جداسازی"
+        }
+      },
+      {
+        "kind": "architecture",
+        "path": "docs/DATABASE_AND_SCHEMA.md",
+        "label": {
+          "en": "Database schema",
+          "fa": "ساختار دیتابیس"
+        },
+        "description": {
+          "en": "Persisted domain state",
+          "fa": "وضعیت دامنه ماندگار"
+        }
+      },
+      {
+        "kind": "test",
+        "path": "tests/integration/test_multi_instance_isolation.py",
+        "label": {
+          "en": "Instance isolation tests",
+          "fa": "آزمون جداسازی"
+        },
+        "description": {
+          "en": "Isolation regression checks",
+          "fa": "بررسی رگرسیون جداسازی"
+        }
+      },
+      {
+        "kind": "test",
+        "path": "tests/integration/test_recovery_resume_seek.py",
+        "label": {
+          "en": "Playback recovery tests",
+          "fa": "آزمون بازیابی پخش"
+        },
+        "description": {
+          "en": "Recovery and seek behavior",
+          "fa": "رفتار بازیابی و seek"
+        }
+      },
+      {
+        "kind": "workflow",
+        "path": ".github/workflows/test.yml",
+        "label": {
+          "en": "CI workflow",
+          "fa": "گردش‌کار CI"
+        },
+        "description": {
+          "en": "Automated verification",
+          "fa": "اعتبارسنجی خودکار"
+        }
+      }
+    ],
+    "scopeNote": {
+      "en": "Source-backed architecture and documented test scope; not proof of independently measured production usage.",
+      "fa": "معماری و محدوده آزمون مستند به سورس است؛ نه اثبات استفاده تولیدی مستقل."
+    }
+  }
+]

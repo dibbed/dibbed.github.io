@@ -9,6 +9,7 @@ import { useLanguage } from "@/i18n/use-language";
 import { useCinematicMotion } from "@/hooks/use-cinematic-motion";
 import { ScrollStage } from "@/components/ScrollStage";
 
+const cinematicStudies = caseStudies.slice(0, 3);
 const ICONS = [TerminalSquare, ShieldCheck, BrainCircuit];
 
 function StoryCard({
@@ -68,7 +69,7 @@ function StoryCard({
             ))}
           </div>
           <Link
-            to={caseStudyUrl(study.slug)}
+            to={caseStudyUrl(study.slug,lang)}
             tabIndex={active ? 0 : -1}
             onClick={(event) => {
               if (!active) {
@@ -103,7 +104,7 @@ function AccessibleCard({ study, index }: { study: CaseStudy; index: number }) {
         <h3 className="relative mt-5 break-words font-mono text-xl font-bold [overflow-wrap:anywhere]" dir="ltr">{study.projectName}</h3>
         <p className="relative mt-3 text-sm font-medium leading-7">{study.headline[lang]}</p>
         <p className="relative mt-2 line-clamp-3 text-sm leading-7 text-muted-foreground">{study.deck[lang]}</p>
-        <Link to={caseStudyUrl(study.slug)} className="relative mt-5 inline-flex min-h-11 w-full items-center justify-between rounded-lg bg-primary/10 px-4 font-mono text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link to={caseStudyUrl(study.slug,lang)} className="relative mt-5 inline-flex min-h-11 w-full items-center justify-between rounded-lg bg-primary/10 px-4 font-mono text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           {lang === "fa" ? "بررسی نمونه‌کار" : "Open case study"}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
@@ -153,7 +154,7 @@ export function CinematicShowcase() {
       id="depth-showcase"
       data-cinematic-mode={depthEnabled ? "3d" : "accessible"}
       aria-label={lang === "fa" ? "نمایش پروژه‌های سه‌بعدی" : "Immersive project showcase"}
-      className={depthEnabled ? "relative h-[225vh]" : "relative px-4 py-16 sm:py-20"}
+      className={depthEnabled ? "relative h-[170vh]" : "relative px-4 py-16 sm:py-20"}
     >
       {depthEnabled ? (
         <div className="sticky top-16 flex h-[calc(100dvh-4rem)] min-h-[540px] w-full flex-col overflow-hidden">
@@ -178,13 +179,13 @@ export function CinematicShowcase() {
           </div>
 
           <div className="pointer-events-none relative min-h-0 flex-1 overflow-hidden" style={{ perspective: "1200px", perspectiveOrigin: "50% 47%" }}>
-            {caseStudies.map((study, index) => (
+            {cinematicStudies.map((study, index) => (
               <StoryCard key={study.slug} study={study} index={index} progress={progress} active={active === index} onSelect={jumpTo} />
             ))}
           </div>
 
           <div className="relative z-20 mx-auto mb-6 flex max-w-full items-center gap-3 rounded-full [@media(max-height:840px)]:mb-4 border border-border/60 bg-background/85 px-5 py-3 shadow-lg backdrop-blur-xl" role="group" aria-label={lang === "fa" ? "انتخاب فصل پروژه" : "Select a project chapter"}>
-            {caseStudies.map((study, index) => (
+            {cinematicStudies.map((study, index) => (
               <button
                 key={study.slug}
                 type="button"
@@ -209,7 +210,7 @@ export function CinematicShowcase() {
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{stageHeading}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">{stageSubline}</p>
           <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
-            {caseStudies.map((study, index) => <AccessibleCard key={study.slug} study={study} index={index} />)}
+            {cinematicStudies.map((study, index) => <AccessibleCard key={study.slug} study={study} index={index} />)}
           </div>
         </div>
       )}

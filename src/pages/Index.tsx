@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNavigation } from "@/components/MobileBottomNavigation";
 import { Hero } from "@/components/Hero";
+import { Research } from "@/components/Research";
 import { HiringTrail } from "@/components/HiringTrail";
 import { DeferredSection } from "@/components/DeferredSection";
 import { CinematicShowcase } from "@/components/CinematicShowcase";
@@ -45,7 +46,7 @@ const Index = () => {
   const { isLightweight } = useLightweightMode();
   const { t } = useLanguage();
   const [matrixActive, setMatrixActive] = useState(false);
-  const [booted, setBooted] = useState<boolean>(() => shouldSkipIntro(isLightweight, hasSeenBoot()));
+  const [booted, setBooted] = useState<boolean>(() => typeof window === "undefined" || !new URLSearchParams(window.location.search).has("intro") || shouldSkipIntro(isLightweight, hasSeenBoot()));
   const [projectFilter, setProjectFilter] = useState<string>("All");
   const [projectSearch, setProjectSearch] = useState<string>("");
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -82,7 +83,7 @@ const Index = () => {
     const scrollToHash = () => {
       if (!window.location.hash.startsWith("#")) return;
       const anchor = decodeURIComponent(window.location.hash.slice(1));
-      const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact"];
+      const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact", "research", "resumes"];
       const sharedProject = projects.some((project) => projectAnchor(project.name) === anchor);
       if (!sections.includes(anchor) && !sharedProject) return;
       navigateToPortfolioSection(anchor, "auto");
@@ -180,8 +181,7 @@ const Index = () => {
         <MatrixRain active={matrixActive} />
         <main id="main-content" tabIndex={-1} className="relative">
           <Hero />
-          <CinematicShowcase />
-          <ScrollStage><HiringTrail /></ScrollStage>
+          <HiringTrail />
           <DeferredSection id="projects" label="Projects" minHeight={1700} rootMargin="1800px 0px">
             <ScrollStage>
               <Projects
@@ -192,11 +192,15 @@ const Index = () => {
               />
             </ScrollStage>
           </DeferredSection>
-          <DeferredSection id="skills" label="Technical Skills" minHeight={1100}>
-            <ScrollStage><Skills onFilterProjects={handleFilterProjectsFromMap} /></ScrollStage>
-          </DeferredSection>
           <DeferredSection id="experience" label="Experience" minHeight={800}>
             <ScrollStage><Experience /></ScrollStage>
+          </DeferredSection>
+          <CinematicShowcase />
+          <DeferredSection id="research" label="Research" minHeight={480}>
+            <Research />
+          </DeferredSection>
+          <DeferredSection id="skills" label="Technical Skills" minHeight={900}>
+            <ScrollStage><Skills onFilterProjects={handleFilterProjectsFromMap} /></ScrollStage>
           </DeferredSection>
           <DeferredSection id="github-activity" label="GitHub activity" minHeight={500}>
             <ScrollStage><GitHubActivity /></ScrollStage>

@@ -1,12 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dibbed.github.io/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/</loc></url>
   <url><loc>https://dibbed.github.io/case-studies/computerpilot-mcp/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/case-studies/computerpilot-mcp/</loc></url>
   <url><loc>https://dibbed.github.io/case-studies/tenant-rag/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/case-studies/tenant-rag/</loc></url>
+  <url><loc>https://dibbed.github.io/case-studies/ttskit/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/case-studies/ttskit/</loc></url>
+  <url><loc>https://dibbed.github.io/case-studies/telegram-voice-streamer/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/case-studies/telegram-voice-streamer/</loc></url>
   <url><loc>https://dibbed.github.io/case-studies/psychology-atlas/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/case-studies/psychology-atlas/</loc></url>
+  <url><loc>https://dibbed.github.io/research/rt-retest-transfer-research/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/research/rt-retest-transfer-research/</loc></url>
+  <url><loc>https://dibbed.github.io/research/adhd-rt-clustering-public/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/research/adhd-rt-clustering-public/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/guides/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/try/</loc></url>
   <url><loc>https://dibbed.github.io/try/</loc></url>
   <url><loc>https://dibbed.github.io/guides/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/computerpilot-mcp/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/tenant-rag/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/ttskit/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/telegram-voice-streamer/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/psychology-atlas/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/cli-orchestrator/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/smart-periodic-table-fullstack/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/redis-mongo-backup-tool/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/nginx-ssl-auto/</loc></url>
   <url><loc>https://dibbed.github.io/guides/rahvane/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/jobvision-auto-apply/</loc></url>
+  <url><loc>https://dibbed.github.io/guides/iranconcert_scanner/</loc></url>
   <url><loc>https://dibbed.github.io/guides/rt-retest-transfer-research/</loc></url>
   <url><loc>https://dibbed.github.io/guides/adhd-rt-clustering-public/</loc></url>
   <url><loc>https://dibbed.github.io/guides/adhd-rt-clustering-code/</loc></url>

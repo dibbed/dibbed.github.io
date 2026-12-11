@@ -1,0 +1,10 @@
+{
+  "reviewed": "2026-12-11",
+  "source_sha256": "eda6c15a818da70dcefe4242844f1f6a0f2c7a3ab26288f086205656123e77aa",
+  "files": {
+    "resume.pdf": "bb0d0ab64a014794de7243988d4d716e6dad1a2a62db2eaac201f45c135d138b",
+    "resume-ai.pdf": "264eef2add3a1131ec2b73e8d90e1d2ddd0ff5328de054f658673d1825abc602",
+    "resume-research.pdf": "2eb92973ccb1a646a3eb708b34499bba46eeb65d92fe96c28df3d8bd80b623c8",
+    "resume-fa.pdf": "217e17a1f966c21e8903ee04df4d33561f82313601ee33724d4d38774cb838a0"
+  }
+}

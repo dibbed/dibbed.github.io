@@ -87,13 +87,17 @@ describe("routing and evidence links", () => {
 
   it("links each flagship engineering note to actual repository file paths", () => {
     const featured = projects.filter((project) => project.featured);
-    expect(featured).toHaveLength(3);
+    expect(featured).toHaveLength(5);
     for (const project of featured) {
       expect(project.caseStudy?.problem).toBeTruthy();
       expect(project.caseStudy?.problemFa).toBeTruthy();
       expect(project.caseStudy?.evidence.length).toBeGreaterThanOrEqual(2);
       for (const evidence of project.caseStudy!.evidence) {
-        expect(evidence.url).toMatch(/^https:\/\/github\.com\/dibbed\/[\w.-]+\/blob\/main\/.+$/);
+        if (evidence.url === project.packageUrl) {
+          expect(evidence.url).toMatch(/^https:\/\/pypi\.org\/project\//);
+        } else {
+          expect(evidence.url).toMatch(/^https:\/\/github\.com\/dibbed\/[\w.-]+\/blob\/main\/.+$/);
+        }
       }
     }
   });

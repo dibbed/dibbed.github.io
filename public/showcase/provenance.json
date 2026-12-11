@@ -1,0 +1,38 @@
+[
+  {
+    "repo": "computerpilot-mcp",
+    "commit": "b0eafd880092408c9f9cdb07521217e9e6c20d82",
+    "path": "docs/media/browser-verified-v0.11.0.png",
+    "name": "computerpilot-browser.png",
+    "sha": "6fe7e4912b9472af799ab29bb61e069e7c3c8285",
+    "size": 27464,
+    "sha256": "e0623aa54aad9f40ff63bdd627d763b8b71d6a66859f9635a7e3d0a54a84aa8d"
+  },
+  {
+    "repo": "psychology-atlas",
+    "commit": "989a29a95ba5bb56d851e61d5e4b012434c82bba",
+    "path": "docs/images/home.png",
+    "name": "atlas-home.png",
+    "sha": "8997e421f625a1eb46a4df5310cc5c6b62221d9f",
+    "size": 217473,
+    "sha256": "be06fe335ea13be8d87dc44673a55153e43eeb1dc7dbb1c8c124323ff83b5ff0"
+  },
+  {
+    "repo": "smart-periodic-table-fullstack",
+    "commit": "b333a69234e1e7786deab31a8f2b064f39aac14c",
+    "path": "docs/media/live-desktop.png",
+    "name": "periodic-live.png",
+    "sha": "441950dac6a8e8a2cbb877e4022bd61b1a0157f4",
+    "size": 241757,
+    "sha256": "00b78bc7120b9c5e30fb1e75943ddd27b37690785c18619d232ce894630066da"
+  },
+  {
+    "repo": "rt-retest-transfer-research",
+    "commit": "33e108a7d795261a6e800b7683527b9a8c735f69",
+    "path": "figures/methods-extension/trim-grid.png",
+    "name": "rt-trim-grid.png",
+    "sha": "4619370e71214997f0158adc01a28d72d4fd0ca9",
+    "size": 130067,
+    "sha256": "2452dd7833be287d097ad4591d1ab285d0576f4d6d6f6830b31756531fce192a"
+  }
+]

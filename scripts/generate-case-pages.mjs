@@ -1,71 +1,69 @@
-/**
- * GitHub Pages has no server-side SPA fallback with an HTTP 200 status.
- * Pre-render route-specific entry HTML using the Vite-generated root document
- * so public case study links resolve with 200 and source-specific social tags.
- * The React app still renders the actual case study on the client.
+/** Generate indexable, route-specific static entrypoints from reviewed content.
+ * React replaces the HTML root at runtime; static fallback remains useful without JS.
  */
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-
-const root = resolve(import.meta.dirname, "..");
-const dist = join(root, "dist");
-const index = await readFile(join(dist, "index.html"), "utf8");
-
-if (!index.includes('src="/assets/') || !index.includes('href="/assets/')) {
-  throw new Error("Case study entrypoints require absolute root asset URLs in the Vite build.");
+const root=resolve(import.meta.dirname,"..");
+const dist=join(root,"dist");
+const registry=JSON.parse(await readFile(join(root,"src/data/portfolio-content.json"),"utf8"));
+const template=await readFile(join(dist,"index.html"),"utf8");
+const origin=registry.profile.site.replace(/\/$/,"");
+const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const repo=p=>"https://github.com/dibbed/"+p.repo;
+const featured=registry.projects.filter(p=>p.featured);
+const routes=[];
+const href=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
+const page=async ({path,lang="en",title,description,body,image="og-card.png",alternate})=>{
+  const canonical=origin+path;
+  const fa=lang==="fa";
+  let html=template.replace(/<html lang="en">/,'<html lang="'+lang+'" dir="'+(fa?"rtl":"ltr")+'">');
+  const field=(pattern,value)=>{if(!pattern.test(html))throw Error("Missing metadata field "+pattern);html=html.replace(pattern,()=>value)};
+  field(/<title>[^<]*<\/title>/,"<title>"+esc(title)+"</title>");
+  field(/<link rel="canonical" href="[^"]+"\s*\/>/,'<link rel="canonical" href="'+canonical+'" />'+(alternate?'<link rel="alternate" hreflang="en" href="'+origin+alternate.en+'" /><link rel="alternate" hreflang="fa" href="'+origin+alternate.fa+'" />':''));
+  for(const [key,value] of [["description",description],["twitter:title",title],["twitter:description",description],["twitter:image",origin+"/"+image]]){
+    field(new RegExp('<meta name="'+key+'" content="[^"]*"\\s*/>'),'<meta name="'+key+'" content="'+esc(value)+'" />');
+  }
+  for(const [key,value] of [["og:title",title],["og:description",description],["og:url",canonical],["og:image",origin+"/"+image],["og:image:alt",title]]){
+    field(new RegExp('<meta property="'+key+'" content="[^"]*"\\s*/>'),'<meta property="'+key+'" content="'+esc(value)+'" />');
+  }
+  field(/<div id="root"><\/div>/,'<div id="root"><main style="max-width:760px;margin:3rem auto;padding:1.5rem;font-family:system-ui;line-height:1.7">'+body+'</main></div>');
+  const dir=join(dist,path.slice(1));await mkdir(dir,{recursive:true});await writeFile(join(dir,"index.html"),html,"utf8");
+  routes.push(path);
+};
+const homeBody=lang=>{
+  const fa=lang==="fa";
+  return '<h1>'+esc(fa?"علی خلیلی":"Ali Khalili")+'</h1><p>'+esc(fa?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":registry.profile.title)+'</p><p>'+esc(registry.profile.summary[lang])+'</p><h2>'+esc(fa?"همکاری با من":"Work with me")+'</h2><p>'+esc(registry.profile.availability[lang])+'</p><p>'+href("mailto:"+registry.profile.email,fa?"ایمیل":"Email")+' · '+href("https://"+registry.profile.telegram,"Telegram")+' · '+href("https://"+registry.profile.github,"GitHub")+'</p><h2>'+esc(fa?"رزومه‌ها":"Resumes")+'</h2><ul>'+registry.resumes.map(c=>"<li>"+href("/"+c.file,c.title[lang])+"</li>").join("")+'</ul><h2>'+esc(fa?"پروژه‌های منتخب":"Featured projects")+'</h2><ul>'+featured.map(p=>"<li>"+href("/case-studies/"+p.caseSlug+"/",p.name)+" — "+esc(p.summary[lang])+"</li>").join("")+'</ul><p>'+href("/try/",fa?"نمونه‌های واقعی":"Try real samples")+' · '+href("/guides/",fa?"راهنمای پروژه‌ها":"Project guides")+' · '+href(fa?"/":"/fa/",fa?"English":"فارسی")+'</p><h2>'+esc(fa?"پژوهش":"Research")+'</h2><ul>'+registry.projects.filter(p=>p.finding).map(p=>"<li>"+href("/research/"+p.repo+"/",p.name)+" — "+esc(p.finding[lang])+"</li>").join("")+'</ul>';
+};
+for(const lang of ["en","fa"])await page({path:lang==="fa"?"/fa/":"/",lang,title:lang==="fa"?"علی خلیلی | توسعه‌دهنده بک‌اند و اتوماسیون":"Ali Khalili | Python Backend Engineer & AI Automation",description:registry.profile.summary[lang],body:homeBody(lang),alternate:{en:"/",fa:"/fa/"}});
+for(const p of featured){
+  const slug=p.caseSlug;
+  const body=lang=>'<h1>'+esc(p.name)+'</h1><p>'+esc(p.summary[lang])+'</p><p>'+esc(p.note?.[lang]??"")+'</p><p>'+href(repo(p),"GitHub")+' · '+href(p.primary?.url??repo(p),p.primary?.[lang]??"Source")+' · '+href(lang==="fa"?"/fa/":"/",lang==="fa"?"بازگشت":"Portfolio")+'</p>';
+  const image=["computerpilot-mcp","tenant-rag","psychology-atlas"].includes(slug)?"og-"+slug+".png":"og-card.png";
+  const alternate={en:"/case-studies/"+slug+"/",fa:"/fa/case-studies/"+slug+"/"};
+  for(const lang of ["en","fa"])await page({path:alternate[lang],lang,title:p.name+" | "+(lang==="fa"?"مطالعه موردی":"Engineering Case Study")+" | Ali Khalili",description:p.summary[lang],body:body(lang),image,alternate});
 }
-
-const pages = [
-  {
-    slug: "computerpilot-mcp",
-    title: "ComputerPilot MCP | Durable Automation Case Study | Ali Khalili",
-    description:
-      "How ComputerPilot MCP handles computer use, typed automation tools, uncertain side effects, durable jobs, crash recovery and platform-specific capabilities. Source-backed architecture and tests.",
-  },
-  {
-    slug: "tenant-rag",
-    title: "TenantRAG | Multi-Tenant RAG Security Case Study | Ali Khalili",
-    description:
-      "Engineering a FastAPI retrieval service with tenant-scoped vector search, API-key hashing, semantic cache isolation and security tests. Inspect the real source.",
-  },
-  {
-    slug: "psychology-atlas",
-    title: "Psychology Atlas | Scientific Provenance Case Study | Ali Khalili",
-    description:
-      "Building a Persian-first educational psychology atlas with reviewed brain data, assessment metadata, source attribution and clearly bounded, non-diagnostic claims.",
-  },
-];
-
-const escapeHtml = (value) =>
-  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-function setField(html, pattern, value, label) {
-  if (!pattern.test(html)) throw new Error("Missing expected HTML metadata: " + label);
-  return html.replace(pattern, value);
+// Static standalone research pages are intentionally plain, evidence-first documents.
+for(const p of registry.projects.filter(p=>p.finding)){
+  for(const lang of ["en","fa"]){
+    const fa=lang==="fa";
+    const path=(fa?"/fa":"")+"/research/"+p.repo+"/";
+    const title=p.name+" | Ali Khalili";
+    const img=p.repo==="rt-retest-transfer-research"?'<figure><img src="/showcase/rt-trim-grid.png" alt="Reaction-time trimming sensitivity analysis" style="max-width:100%"><figcaption>'+esc(fa?"نمودار گزارش تحلیل حساسیت":"Source-linked sensitivity figure")+'</figcaption></figure>':"";
+    const detail=p.repo==="rt-retest-transfer-research"?(fa?"تحلیل زوجی استروپ و فلنکر؛ حذف ۱۰٪ از هر انتهای توزیع در هر شرایط، مقایسه توافق ICC(A,1).":"Paired Stroop and Flanker analyses compare 10% trimming at each tail against ordinary means using ICC(A,1)."):(fa?"تحلیل ثانویه دو مجموعه داده عمومی تکلیف توقف پاسخ، با شرط‌گذاری بر بافت تکلیف و فراوانی پاسخ‌های کند.":"Secondary analysis of two public stop-signal task datasets, conditioning adjacency on task context and slow-response frequency.");
+    const body='<nav>'+href(fa?"/fa/":"/","Ali Khalili")+' · '+href(repo(p),"GitHub")+' · '+href((fa?"":"/fa")+"/research/"+p.repo+"/",fa?"English":"فارسی")+'</nav><h1>'+esc(p.name)+'</h1><p>'+esc(p.summary[lang])+'</p><h2>'+esc(fa?"روش":"Method")+'</h2><p>'+esc(detail)+'</p><h2>'+esc(fa?"یافته":"Finding")+'</h2><p>'+esc(p.finding[lang])+'</p>'+img+'<p>'+esc(fa?"پژوهش اکتشافی، داوری‌نشده و غیرتشخیصی.":"Exploratory, not peer-reviewed or validated for clinical diagnosis.")+'</p><p>'+href(repo(p),fa?"روش و نتایج کامل":"Full methods and results")+(p.demo?' · '+href(p.demo.url,p.demo[lang]):'')+(p.repo==="adhd-rt-clustering-public"?' · '+href("https://github.com/dibbed/adhd-rt-clustering-code",fa?"نرم‌افزار پژوهشی":"Research software"):'')+'</p>';
+    const html='<!doctype html><html lang="'+lang+'" dir="'+(fa?"rtl":"ltr")+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(p.summary[lang])+'"><link rel="canonical" href="'+origin+path+'"><link rel="alternate" hreflang="en" href="'+origin+'/research/'+p.repo+'/"><link rel="alternate" hreflang="fa" href="'+origin+'/fa/research/'+p.repo+'/"><link rel="stylesheet" href="/try/style.css"><body><main>'+body+'</main></body></html>';
+    const dir=join(dist,path.slice(1));await mkdir(dir,{recursive:true});await writeFile(join(dir,"index.html"),html,"utf8");routes.push(path);
+  }
 }
-
-for (const page of pages) {
-  const url = "https://dibbed.github.io/case-studies/" + page.slug + "/";
-  const title = escapeHtml(page.title);
-  const desc = escapeHtml(page.description);
-  const image = "https://dibbed.github.io/og-" + page.slug + ".png";
-  let html = index;
-  html = setField(html, /<title>[^<]*<\/title>/, "<title>" + title + "</title>", "title");
-  html = setField(html, /<link rel="canonical" href="[^"]+" \/>/, '<link rel="canonical" href="' + url + '" />', "canonical");
-  html = setField(html, /<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="' + desc + '" />', "description");
-  html = setField(html, /<meta property="og:url" content="[^"]*" \/>/, '<meta property="og:url" content="' + url + '" />', "og:url");
-  html = setField(html, /<meta property="og:title" content="[^"]*" \/>/, '<meta property="og:title" content="' + title + '" />', "og:title");
-  html = setField(html, /<meta property="og:description" content="[^"]*" \/>/, '<meta property="og:description" content="' + desc + '" />', "og:description");
-  html = setField(html, /<meta property="og:image" content="[^"]*" \/>/,
-    '<meta property="og:image" content="' + image + '" />', "og:image");
-  html = setField(html, /<meta property="og:image:alt" content="[^"]*" \/>/,
-    '<meta property="og:image:alt" content="' + title + '" />', "og:image:alt");
-  html = setField(html, /<meta name="twitter:image" content="[^"]*" \/>/,
-    '<meta name="twitter:image" content="' + image + '" />', "twitter:image");
-  html = setField(html, /<meta name="twitter:title" content="[^"]*" \/>/, '<meta name="twitter:title" content="' + title + '" />', "twitter:title");
-  html = setField(html, /<meta name="twitter:description" content="[^"]*" \/>/, '<meta name="twitter:description" content="' + desc + '" />', "twitter:description");
-  const directory = join(dist, "case-studies", page.slug);
-  await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, "index.html"), html, "utf8");
-  console.log("Case study entrypoint:", url);
+const guideSlugs=registry.projects.map(p=>p.repo==="TTSKit-multi-engine-tts"?"ttskit":p.repo);
+const faGuide='<h1>راهنمای پروژه‌ها</h1><p>خلاصه فارسی و لینک مستندات اصلی هر پروژه.</p><ul>'+registry.projects.map((p,i)=>'<li>'+href("/guides/"+guideSlugs[i]+"/",p.name)+' — '+esc(p.summary.fa)+'</li>').join("")+'</ul>';
+const faTry='<h1>نمونه‌های واقعی پروژه‌ها</h1><p>صوت ذخیره‌شده Piper، داده مرجع بازیابی (نه اجرای زنده) و دموی ایستای جدول تناوبی.</p><ul><li>'+href("/try/#speech","نمونه صدای فارسی")+'</li><li>'+href("/try/#retrieval","نمونه‌های مرجع فارسی و انگلیسی")+'</li><li>'+href("/smart-periodic-table-fullstack/","دموی آنلاین شیمی")+'</li></ul>';
+for(const [path,body,title] of [["/fa/guides/",faGuide,"راهنمای پروژه‌ها"],["/fa/try/",faTry,"نمونه‌های پروژه‌ها"]]){
+  const dir=join(dist,path.slice(1));await mkdir(dir,{recursive:true});
+  await writeFile(join(dir,"index.html"),'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><link rel="canonical" href="'+origin+path+'"><link rel="stylesheet" href="/try/style.css"><body><main><nav>'+href("/fa/","علی خلیلی")+' · '+href(path.includes("guides")?"/guides/":"/try/","English")+'</nav>'+body+'</main></body></html>',"utf8");
+  routes.push(path);
 }
+routes.push("/try/","/guides/",...guideSlugs.map(s=>"/guides/"+s+"/"));
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...new Set(routes)].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join("\n")+'\n</urlset>\n';
+await writeFile(join(dist,"sitemap.xml"),sitemap,"utf8");
+console.log("Generated "+routes.length+" public routes in sitemap, including five bilingual case studies, research pages and locale entrypoints.");

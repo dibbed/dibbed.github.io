@@ -28,7 +28,7 @@ function ProjectHarness() {
 }
 
 describe("project portfolio interactions", () => {
-  it("shows three flagship systems alongside all twelve other projects", () => {
+  it("shows five flagship systems alongside ten additional projects", () => {
     const { container } = render(<ProjectHarness />);
     expect(container.querySelectorAll('#projects [id^="project-"]')).toHaveLength(15);
     expect(screen.getAllByText("ComputerPilot MCP").length).toBeGreaterThan(0);

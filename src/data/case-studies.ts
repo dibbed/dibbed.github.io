@@ -1,3 +1,5 @@
+import extraStudies from "./case-study-extensions.json";
+
 /**
  * Editorial portfolio case studies, grounded in public repository files.
  * These explain design decisions and repository-documented validation;
@@ -150,8 +152,8 @@ export const caseStudies: CaseStudy[] = [
       "یک سرویس FastAPI قابل ممیزی همراه با ارزیابی دوزبانه فارسی/انگلیسی آفلاین (۱۶۰ پرسش)، تله‌متری همسان عملکرد، پوشش شاخه‌ای بدون استثنا، تولید SBOM و راهنمای کامل راه‌اندازی دوزبانه."
     ),
     honestLimit: L(
-      "Local per-tenant FAISS directories are not encryption at rest and require shared storage or Qdrant for horizontal multi-pod scaling; independent human review is still pending. Version 1.0.0 is published on PyPI, not a production deployment certification.",
-      "جداسازی پوشه‌های FAISS محلی جایگزین رمزنگاری دیسک نیست و مقیاس‌پذیری افقی چندپادی به ذخیره‌ساز مشترک یا Qdrant نیاز دارد؛ بازبینی مستقل انسانی هنوز انجام نشده است. نسخه 1.0.0 در PyPI منتشر شده، اما این انتشار گواهی آمادگی تولید نیست."
+      "This case study describes the pinned 1.0.0 release, not the new 2.0.0b1 beta. The beta is core-only local evaluation, one worker and one dataset owner, with unresolved optional dependency advisories. Local FAISS is not encryption at rest; independent human review is pending.",
+      "این نمونه‌کار درباره نسخه ثابت 1.0.0 است، نه بتای 2.0.0b1. بتا فقط برای ارزیابی محلی هسته با یک Worker و یک مالک داده است؛ وابستگی‌های اختیاری هشدارهای حل‌نشده دارند. FAISS محلی رمزنگاری دیسک نیست و بازبینی مستقل انسانی باقی است."
     ),
     stats: [
       { value: "RLS", label: L("Metadata isolation", "جداسازی متادیتا"), detail: L("PostgreSQL 17 forced RLS + NOBYPASSRLS", "PostgreSQL 17 RLS اجباری و نقش غیرمالک") },
@@ -275,14 +277,15 @@ export const caseStudies: CaseStudy[] = [
       "اعداد مربوط به ممیزی ۹ اکتبر ۲۰۲۶ هستند و از پایگاه داده زنده استخراج نشده‌اند. عمومی بودن ریپازیتوری مجوز متن‌باز نیست؛ محصول آموزشی و غیرتشخیصی است."
     ),
   },
+  ...extraStudies as CaseStudy[],
 ];
 
 export function caseStudyForSlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((item) => item.slug === slug);
 }
 
-export function caseStudyUrl(slug: string): string {
-  return "/case-studies/" + slug + "/";
+export function caseStudyUrl(slug: string, lang: "en" | "fa" = "en"): string {
+  return (lang === "fa" ? "/fa" : "") + "/case-studies/" + slug + "/";
 }
 
 export function evidenceUrl(study: CaseStudy, path: string): string {

@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Real Chromium smoke for built portfolio, including offline dependency fallback."""
+import argparse, functools, http.server, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+parser=argparse.ArgumentParser()
+parser.add_argument("--screenshots",default="")
+args=parser.parse_args()
+root=Path(__file__).resolve().parents[1]
+shots=Path(args.screenshots) if args.screenshots else None
+if shots: shots.mkdir(parents=True,exist_ok=True)
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(root/"dist")))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+def assert_width(page,label):
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+1"), label
+def shot(page,name):
+    if shots: page.screenshot(path=str(shots/(name+".png")),animations="disabled")
+def block_external(route):
+    if route.request.url.startswith(base+"/"):route.continue_()
+    else:route.abort()
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        for width,height,lang in [(1440,900,"en"),(390,844,"en"),(320,800,"fa"),(390,844,"fa")]:
+            ctx=browser.new_context(viewport={"width":width,"height":height},is_mobile=width<500,has_touch=width<500,reduced_motion="reduce")
+            ctx.route("**/*",block_external)
+            page=ctx.new_page();errors=[]
+            page.on("pageerror",lambda e: errors.append(str(e)))
+            prefix="/fa" if lang=="fa" else ""
+            url=base+prefix+"/"
+            assert page.goto(url,wait_until="domcontentloaded").status==200
+            page.locator("#hero h1").wait_for(state="visible")
+            page.wait_for_function("document.querySelector('#hero') && document.querySelector('#for-teams')")
+            assert page.locator("#hero h1").get_attribute("aria-label")=="ALI KHALILI"
+            assert page.evaluate("document.documentElement.dir")==("rtl" if lang=="fa" else "ltr")
+            assert not page.locator('[aria-label="Portfolio boot sequence"]').count()
+            assert_width(page,(width,lang,"hero"))
+            shot(page,f"hero-{width}-{lang}")
+            page.locator("#hero a[href='#for-teams']").click()
+            page.wait_for_function("document.getElementById('for-teams').getBoundingClientRect().top < 170")
+            assert_width(page,(width,lang,"work"))
+            shot(page,f"work-{width}-{lang}")
+            for pdf in ["resume.pdf","resume-ai.pdf","resume-research.pdf","resume-fa.pdf"]:
+                assert page.request.get(base+"/"+pdf).body().startswith(b"%PDF-")
+            assert page.locator("#resumes a[download]").count()==4
+            page.locator("#for-teams a[href='#projects']").click()
+            page.locator("#projects h3").first.wait_for(state="visible",timeout=12000)
+            page.wait_for_function("document.getElementById('projects').getBoundingClientRect().top >= 0 && document.getElementById('projects').getBoundingClientRect().top < 170",timeout=12000)
+            assert page.locator("#projects [id^='project-']").count()==15
+            assert not page.locator("#projects details").first.evaluate("(el)=>el.open")
+            assert_width(page,(width,lang,"projects"))
+            page.locator("#projects h3").first.scroll_into_view_if_needed()
+            shot(page,f"projects-{width}-{lang}")
+            search=page.get_by_role("searchbox")
+            search.fill("Rahvane")
+            page.wait_for_function("document.querySelectorAll('#projects h3').length===1")
+            assert page.locator("#projects details").first.evaluate("(el)=>el.open")
+            assert page.locator("#projects").inner_text().lower().find("rahvane")>=0
+            search.fill("")
+            page.locator("#projects details summary").click()
+            assert page.locator("#projects details").first.evaluate("(el)=>el.open")
+            assert_width(page,(width,lang,"expanded projects"))
+            assert not errors,errors
+            print(f"PASS {width}x{height} {lang}: work CTA, 4 CVs, 15 projects, filter/disclosure, width and runtime")
+            ctx.close()
+        for lang in ["en","fa"]:
+            ctx=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce")
+            ctx.route("**/*",block_external)
+            page=ctx.new_page();errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            prefix="/fa" if lang=="fa" else ""
+            for slug in ["computerpilot-mcp","tenant-rag","ttskit","telegram-voice-streamer","psychology-atlas"]:
+                assert page.goto(base+prefix+"/case-studies/"+slug+"/",wait_until="domcontentloaded").status==200
+                page.locator("#case-content h1").wait_for(state="visible")
+                assert page.locator("#case-evidence").count()==1
+                assert_width(page,(lang,slug))
+            for slug in ["rt-retest-transfer-research","adhd-rt-clustering-public"]:
+                assert page.goto(base+prefix+"/research/"+slug+"/",wait_until="domcontentloaded").status==200
+                assert page.locator("main h1").count()==1
+                assert_width(page,(lang,slug))
+            assert not errors,errors
+            print(f"PASS {lang}: 5 case studies and 2 research routes")
+            ctx.close()
+        # Real gallery interaction and JS-independent public content.
+        ctx=browser.new_context(viewport={"width":390,"height":844})
+        ctx.route("**/*",block_external)
+        page=ctx.new_page()
+        assert page.goto(base+"/try/",wait_until="domcontentloaded").status==200
+        page.locator("#language").select_option("fa")
+        page.locator("#question option").first.wait_for(state="attached")
+        assert page.locator("#question option").count()==3
+        assert page.locator("#answer").inner_text()
+        assert page.request.get(base+"/try/persian-offline-demo.mp3").status==200
+        ctx.close()
+        ctx=browser.new_context(java_script_enabled=False)
+        page=ctx.new_page()
+        assert page.goto(base+"/").status==200
+        assert page.locator("main").inner_text().find("Work with me")>=0
+        assert page.locator("main a[href='/resume.pdf']").count()==1
+        ctx.close()
+        browser.close()
+        print("PASS real reference gallery, audio asset, no-JS fallback")
+finally:
+    server.shutdown()

@@ -1,3 +1,5 @@
+import content from "./portfolio-content.json";
+
 export interface Profile {
   name: string;
   title: string;
@@ -78,6 +80,7 @@ export interface Project {
   packageName?: string;
   focus?: string[];
   featured?: boolean;
+  portfolio?: (typeof content.projects)[number];
   highlights?: string[];
   highlightsFa?: string[];
   terminalPreview?: TerminalPreviewData;
@@ -96,17 +99,16 @@ export interface Education {
 }
 
 export const profile: Profile = {
-  name: "ALI KHALILI",
-  title: "Python Backend & Systems Automation Engineer",
-  location: "Gorgan, Iran",
+  name: content.profile.name,
+  title: content.profile.title,
+  location: content.profile.location,
   locationFa: "گرگان، ایران",
   phone: "",
-  email: "ali0.0kh1380@gmail.com",
-  telegram: "t.me/dibbed",
-  github: "github.com/dibbed",
-  summary:
-    "Python backend and automation developer building local-first AI tools, tenant-scoped retrieval, Telegram services and educational software. My psychology studies also inform reproducible computational research on reaction-time measurement.",
-  availability: "Open to collaboration and technical conversations",
+  email: content.profile.email,
+  telegram: content.profile.telegram,
+  github: content.profile.github,
+  summary: content.profile.summary.en,
+  availability: content.profile.availability.en,
   languages: [
     {
       language: "Persian",
@@ -143,6 +145,7 @@ export const skills: Skill[] = [
       { name: "React" },
       { name: "Express" },
       { name: "asyncio" },
+      { name: "pytest" },
     ],
   },
   {
@@ -177,6 +180,8 @@ export const skills: Skill[] = [
       { name: "Redis" },
       { name: "SQLite" },
       { name: "MongoDB" },
+      { name: "SQLAlchemy" },
+      { name: "Alembic" },
     ],
   },
   {
@@ -216,90 +221,20 @@ export const skills: Skill[] = [
   },
 ];
 
-export const experiences: Experience[] = [
-  {
-    title: "Backend & Automation Engineering",
-    titleFa: "توسعه بک‌اند و اتوماسیون",
-    company: "Independent / Freelance",
-    role: "Python Developer",
-    roleFa: "توسعه‌دهنده پایتون",
-    period: "Ongoing",
-    periodFa: "در حال انجام",
-    bullets: [
-      "Build asynchronous Python services and Telegram automation workflows.",
-      "Work with relational databases, Redis-backed state, task scheduling, and external API integrations.",
-      "Design maintainable tools for browser automation, process management, and operational tasks.",
-    ],
-    bulletsFa: [
-      "توسعه سرویس‌های ناهمزمان پایتون و ابزارهای اتوماسیون تلگرام.",
-      "کار با پایگاه داده، مدیریت وضعیت با Redis، زمان‌بندی وظایف و اتصال به APIها.",
-      "ساخت ابزارهای قابل نگهداری برای اتوماسیون مرورگر و مدیریت پردازه‌ها.",
-    ],
-    tech: ["Python", "asyncio", "Telegram MTProto", "Redis", "SQL"],
-  },
-  {
-    title: "ComputerPilot MCP",
-    titleFa: "پروژه ComputerPilot MCP",
-    company: "Public GitHub Repository",
-    role: "Developer & Maintainer",
-    roleFa: "توسعه‌دهنده و نگهدارنده",
-    period: "2026",
-    periodFa: "۲۰۲۶",
-    bullets: [
-      "Develop a local-first MCP runtime for computer use: files, terminal, Git, code, browser, documents and native Windows desktop tasks.",
-      "Implement durable jobs and workflows with restart recovery and mutation safeguards.",
-      "Validate Windows and Linux release targets; native Windows desktop tools are platform-gated and macOS source execution is experimental.",
-    ],
-    bulletsFa: [
-      "توسعه محیط MCP محلی برای فایل، ترمینال، Git، تحلیل کد، مرورگر، اسناد و دسکتاپ بومی ویندوز.",
-      "پیاده‌سازی کارهای ماندگار و گردش‌کارهای قابل بازیابی با محافظت از تغییرات.",
-      "اعتبارسنجی نسخه‌های ویندوز و لینوکس؛ ابزارهای بومی دسکتاپ مختص ویندوز و اجرای سورس در مک آزمایشی است.",
-    ],
-    tech: ["Python", "MCP", "SQLite", "Playwright", "GitHub Actions"],
-  },
-  {
-    title: "Multi-Tenant Retrieval Systems",
-    titleFa: "سیستم‌های بازیابی چندمستاجری",
-    company: "TenantRAG (Public Repository)",
-    role: "Backend Developer",
-    roleFa: "توسعه‌دهنده بک‌اند",
-    period: "2026",
-    periodFa: "۲۰۲۶",
-    bullets: [
-      "Build a FastAPI-based RAG framework with authenticated tenant-scoped retrieval.",
-      "Separate vector storage and semantic caching per tenant; use hashed API keys and request validation.",
-      "Document security boundaries and verify isolation through automated tests.",
-    ],
-    bulletsFa: [
-      "ساخت فریمورک RAG با FastAPI و بازیابی اطلاعات محدود به هر مستاجر.",
-      "جداسازی فضای برداری و کش معنایی هر مستاجر همراه با کلیدهای API هش‌شده.",
-      "مستندسازی مرزهای امنیتی و آزمون خودکار جداسازی داده‌ها.",
-    ],
-    tech: ["FastAPI", "Python", "Vector Search", "API Security", "pytest"],
-  },
-  {
-    title: "Psychology Learning Tools",
-    titleFa: "ابزارهای یادگیری روانشناسی",
-    company: "Psychology Atlas (Public Repository)",
-    role: "Full-Stack Developer",
-    roleFa: "توسعه‌دهنده فول‌استک",
-    period: "2026",
-    periodFa: "۲۰۲۶",
-    bullets: [
-      "Develop a Persian-first psychology learning application with Django and Next.js.",
-      "Build educational knowledge graphs and source-aware Brain and Assessment reference sections.",
-      "Keep scientific source attribution, content rights, and non-diagnostic boundaries explicit.",
-    ],
-    bulletsFa: [
-      "توسعه وب‌اپ آموزشی فارسی‌محور روانشناسی با Django و Next.js.",
-      "ساخت گراف دانش و بخش‌های مرجع اطلس مغز و ابزارهای سنجش بر اساس منابع.",
-      "رعایت ارجاع علمی، حقوق محتوا و مرز روشن بین آموزش و تشخیص بالینی.",
-    ],
-    tech: ["Python", "Django", "Next.js", "PostgreSQL", "Scientific Sources"],
-  },
-];
+export const experiences: Experience[] = content.experience.map((entry) => ({
+  title: entry.title.en,
+  titleFa: entry.title.fa,
+  company: "Independent / freelance work (private source)",
+  role: "Python Backend & Automation Developer",
+  roleFa: "توسعه‌دهنده بک‌اند و اتوماسیون",
+  period: "Selected work",
+  periodFa: "نمونه کار منتخب",
+  bullets: [entry.description.en],
+  bulletsFa: [entry.description.fa],
+  tech: entry.tech,
+}));
 
-export const projects: Project[] = [
+const projectDetails: Project[] = [
   {
     name: "ComputerPilot MCP",
     description:
@@ -554,6 +489,17 @@ export const projects: Project[] = [
       packageName: "telegram-voice-streamer",
       packageUrl: "https://pypi.org/project/telegram-voice-streamer/",
     focus: ["Backend", "DevOps", "Automation"],
+    caseStudy: {
+      problem: "Concurrent playback and multiple instances must avoid queue corruption and cross-instance effects.",
+      problemFa: "پخش هم‌زمان و چند نمونه باید از خرابی صف و تداخل داده جلوگیری کنند.",
+      approach: "Use transactional queues, dedicated database and Redis scope, helper allocation and tested recovery paths.",
+      approachFa: "صف تراکنشی، دیتابیس و فضای Redis مستقل، تخصیص حساب کمکی و مسیر بازیابی آزموده‌شده.",
+      evidence: [
+        { label: "Multi-instance deployment", url: "https://github.com/dibbed/telegram-voice-streamer/blob/main/docs/MULTI_INSTANCE_DEPLOYMENT.md" },
+        { label: "Isolation tests", url: "https://github.com/dibbed/telegram-voice-streamer/blob/main/tests/integration/test_multi_instance_isolation.py" },
+        { label: "Recovery tests", url: "https://github.com/dibbed/telegram-voice-streamer/blob/main/tests/integration/test_recovery_resume_seek.py" },
+      ],
+    },
     architecture: {
       mermaid:
         "flowchart LR\n Telegram[Telegram Group] --> Pool[Helper Pool]\n Pool --> Media[FFmpeg Pipeline]\n Pool --> Redis[(Redis Coordination)]\n Pool --> DB[(PostgreSQL State)]\n Media --> Call[Voice Stream]",
@@ -630,8 +576,8 @@ export const projects: Project[] = [
       evidence: [
         { label: "PyPI package", url: "https://pypi.org/project/ttskit-multi-engine/" },
         { label: "Persian benchmark and audio", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/blob/main/docs/benchmark-persian.md" },
-        { label: "Regression tests and CI", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/actions" },
-        { label: "GitHub releases", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/releases" },
+        { label: "Regression tests and CI", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/blob/main/.github/workflows/ci.yml" },
+        { label: "Release process", url: "https://github.com/dibbed/TTSKit-multi-engine-tts/blob/main/docs/releasing.md" },
       ],
     },
   },
@@ -732,7 +678,7 @@ export const projects: Project[] = [
   },
   {
     "name": "Rahvane",
-    "description": "Alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing. External-provider clearance and comparative accuracy are not established.",
+    "description": "Paused alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing. External-provider clearance and comparative accuracy are not established.",
     "descriptionFa": "بک‌اند آزمایشی مسیریابی و ارزیابی زمان سفر با Valhalla، برنامه‌ریز فارسی وب و اندروید، مقایسه مسیر و ثبت زمان سفر با رضایت کاربر. مجوز ارائه‌دهندگان بیرونی و برتری دقت هنوز تأیید نشده‌اند.",
     "tech": [
       "Python",
@@ -824,7 +770,16 @@ export const projects: Project[] = [
   },
 ];
 
+// Shared editorial registry controls current status, ranking and CV selection.
+export const projects: Project[] = content.projects.map((entry) => {
+  const detail = projectDetails.find((project) => project.name === entry.name);
+  if (!detail) throw new Error("Missing project details: " + entry.name);
+  return { ...detail, featured: Boolean(entry.featured), portfolio: entry };
+});
+
 export const achievements: Achievement[] = [
+  { label: "Published PyPI Projects", value: String(content.projects.filter((p) => p.status === "published" || p.status === "alpha").length) },
+  { label: "Research Studies", value: String(content.projects.filter((p) => p.finding).length) },
   {
     label: "Project Showcases",
     value: String(projects.length),
@@ -839,7 +794,7 @@ export const achievements: Achievement[] = [
   },
   {
     label: "Case Studies",
-    value: "3",
+    value: "5",
   },
 ];
 

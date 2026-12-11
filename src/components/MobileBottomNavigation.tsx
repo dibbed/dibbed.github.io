@@ -13,7 +13,7 @@ import { getResumeUrl } from "@/lib/utils";
 import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
 
 type SectionId = "hero" | "skills" | "experience" | "projects" | "education" | "contact";
-const SECTION_IDS: SectionId[] = ["hero", "projects", "skills", "experience", "education", "contact"];
+const SECTION_IDS: SectionId[] = ["hero", "projects", "experience", "skills", "education", "contact"];
 
 interface MobileBottomNavigationProps {
   onOpenTerminal: () => void;
@@ -191,7 +191,7 @@ export function MobileBottomNavigation({ onOpenTerminal, onOpenSearch }: MobileB
               <Terminal aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-primary" />
               {t(translations.nav.terminalShort)}
             </button>
-            <a href={getResumeUrl()} download="Ali_Khalili_CV.pdf" onClick={() => setMoreOpen(false)} className={actionClass}>
+            <a href={lang==="fa"?"/resume-fa.pdf":getResumeUrl()} download="Ali_Khalili_CV.pdf" onClick={() => setMoreOpen(false)} className={actionClass}>
               <FileDown aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-primary" />
               {t(translations.hero.downloadCv)}
             </a>

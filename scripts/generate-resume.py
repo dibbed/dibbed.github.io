@@ -1,185 +1,156 @@
 #!/usr/bin/env python3
-"""Regenerate public/resume.pdf from portfolio-supported claims.
+"""Generate role-specific CVs from the shared, reviewed portfolio registry.
 
-Requires PyMuPDF: python -m pip install pymupdf
-No invented employers, dates, performance figures, certifications, or degrees.
+English PDFs: PyMuPDF. Persian PDF: Playwright Chromium with an RTL-capable font.
+Install: pip install pymupdf playwright; python -m playwright install chromium.
+No employer names, client identities, employment dates or metrics are invented.
 """
 from pathlib import Path
+import argparse, hashlib, html, json
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "public" / "resume.pdf"
-W, H = fitz.paper_size("a4")
-M = 52
-R = W - M
-INK = (0.105, 0.165, 0.245)
-NAVY = (0.055, 0.093, 0.16)
-ACCENT = (0.04, 0.57, 0.77)
-MUTED = (0.39, 0.46, 0.54)
-PALE = (0.94, 0.97, 0.985)
-LINE = (0.83, 0.88, 0.92)
-WHITE = (1, 1, 1)
-doc = fitz.open()
+SOURCE = ROOT / "src/data/portfolio-content.json"
+PUBLIC = ROOT / "public"
+MANIFEST = PUBLIC / "resume-manifest.json"
+DATA = json.loads(SOURCE.read_text(encoding="utf-8"))
+P = DATA["profile"]
+PROJECTS = {p["name"]: p for p in DATA["projects"]}
+W,H=fitz.paper_size("a4")
+M=42
+INK=(.11,.16,.23)
+MUTED=(.29,.35,.42)
+ACC=(.02,.37,.46)
+RULE=(.81,.85,.89)
 
-def txt(page, x, y, value, size=9.1, bold=False, color=INK, url=None):
-    face = "hebo" if bold else "helv"
-    page.insert_text((x, y), value, fontsize=size, fontname=face, color=color, overlay=True)
+def text(p,x,y,s,size=10,bold=False,color=INK,url=None):
+    face="hebo" if bold else "helv"
+    p.insert_text((x,y),s,fontsize=size,fontname=face,color=color)
+    width=fitz.get_text_length(s,fontname=face,fontsize=size)
     if url:
-        width = fitz.get_text_length(value, fontname=face, fontsize=size)
-        page.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(x, y-size-2, x+width, y+3), "uri": url})
-    return fitz.get_text_length(value, fontname=face, fontsize=size)
+        p.insert_link({"kind":fitz.LINK_URI,"from":fitz.Rect(x,y-size-2,x+width,y+2),"uri":url})
+    return width
 
-def rule(page, x1, y, x2, color=LINE, w=0.65):
-    page.draw_line((x1, y), (x2, y), color=color, width=w)
-
-def lines_for(text, max_width, size=9.3, bold=False):
-    face = "hebo" if bold else "helv"
-    words = text.split()
-    out, curr = [], ""
-    for word in words:
-        trial = (curr+" "+word).strip()
-        if curr and fitz.get_text_length(trial, fontname=face, fontsize=size) > max_width:
-            out.append(curr)
-            curr = word
-        else:
-            curr = trial
-    if curr:
-        out.append(curr)
-    return out
-
-def paragraph(page, text, x, y, max_width=490, size=9.2, leading=13.2, color=INK):
-    for line in lines_for(text, max_width, size):
-        txt(page, x, y, line, size=size, color=color)
-        y += leading
+def para(p,s,y,x=M,size=10.8,leading=15,color=INK):
+    lines=[]; line=""
+    for word in s.split():
+        trial=(line+" "+word).strip()
+        if line and fitz.get_text_length(trial,fontname="helv",fontsize=size)>W-M-x:
+            lines.append(line);line=word
+        else: line=trial
+    if line: lines.append(line)
+    for line in lines: text(p,x,y,line,size,color=color);y+=leading
     return y
 
-def section(page, label, top):
-    txt(page, M, top+9, label.upper(), 9.5, bold=True, color=NAVY)
-    rule(page, M, top+18, R)
-    return top+37
+def section(p,label,y):
+    text(p,M,y,label.upper(),11,True,ACC)
+    p.draw_line((M,y+5),(W-M,y+5),color=RULE,width=.6)
+    return y+23
 
-def bullet(page, text, top, x=M+12, max_width=474, size=9, leading=12.2):
-    page.draw_circle((x+2, top-3), radius=1.5, color=ACCENT, fill=ACCENT)
-    return paragraph(page, text, x+12, top, max_width-15, size, leading)+3
+def bullet(p,s,y):
+    text(p,M+1,y,"-",10,color=ACC)
+    return para(p,s,y,M+12,10.6,14.4)+4
 
-def small_link(page, x, y, label, href):
-    txt(page, x, y, label, 8.35, color=ACCENT, url=href)
+def english(cfg):
+    key=cfg["key"]; doc=fitz.open();p=doc.new_page(width=W,height=H)
+    title={"backend":"PYTHON BACKEND ENGINEER | AI & AUTOMATION",
+           "ai":"AI INFRASTRUCTURE & PYTHON ENGINEER",
+           "research":"PSYCHOLOGY STUDENT | COMPUTATIONAL RESEARCH"}[key]
+    text(p,M,57,P["name"],25,True)
+    text(p,M,77,title,11,True,ACC)
+    text(p,M,96,P["location"],9.8,color=MUTED)
+    text(p,M+135,96,P["email"],9.8,color=ACC,url="mailto:"+P["email"])
+    text(p,M,112,P["github"],9.8,color=ACC,url="https://"+P["github"])
+    text(p,M+143,112,"dibbed.github.io",9.8,color=ACC,url=P["site"])
+    text(p,M+286,112,P["telegram"],9.8,color=ACC,url="https://"+P["telegram"])
+    p.draw_line((M,124),(W-M,124),color=RULE,width=.8)
+    y=145
+    summary={
+      "backend":"Python backend and automation developer building asynchronous services, APIs, SaaS workflows and reliable operational tooling. Open to full-time and freelance work.",
+      "ai":"Python engineer building local-first MCP tooling, tenant-aware retrieval, multilingual speech SDKs and agent automation. Focused on reliable execution and reproducible evaluation.",
+      "research":"Psychology student exploring cognitive-task scoring, reaction-time reliability and behavioral sequences through reproducible secondary-data analysis and research software. Exploratory work; not peer reviewed."
+    }[key]
+    y=para(p,summary,y,size=11,leading=15.8)+9
+    if key!="research":
+        y=section(p,"Independent / freelance engineering",y)
+        for exp in DATA["experience"]:
+            y=bullet(p,exp["description"]["en"],y)
+        y+=4
+    else:
+        y=section(p,"Research interests & methods",y)
+        y=para(p,"Cognitive measurement and secondary-data analysis: paired Stroop/Flanker scores, 10% tail trimming and ICC(A,1); context-conditioned adjacency of slow correct Go responses in public stop-signal datasets. Reproducible protocols and aggregate results, with explicit uncertainty.",y)+7
+    y=section(p,"Selected projects" if key!="research" else "Selected exploratory studies & software",y)
+    for name in cfg["projects"]:
+        project=PROJECTS[name]
+        text(p,M,y,name,12,True,ACC,url="https://github.com/dibbed/"+project["repo"])
+        y+=17
+        y=para(p,project["cv"],y,size=10.7,leading=14.9)+7
+    y+=2
+    y=section(p,"Technical skills",y)
+    groups=["backend","data","systems","frontend"] if key!="research" else ["backend","data"]
+    for group in groups:
+        y=para(p,DATA["skills"][group],y,size=10.3,leading=14.4)
+    if key=="research": y=para(p,"Reaction-time analysis | reproducibility | reliability estimation",y,size=9.5)
+    y+=7
+    y=section(p,"Education",y)
+    for e in DATA["education"]:
+        y=para(p,e["en"]+" - "+e["institution"],y,size=10.4,leading=14.7)
+    y=para(p,"Persian: native | English: technical documentation and communication",y,size=10,leading=14.1,color=MUTED)
+    if y>H-42: raise RuntimeError(f"{key} overflows: {y}")
+    p.draw_line((M,H-34),(W-M,H-34),color=RULE,width=.6)
+    text(p,M,H-20,"ALI KHALILI  |  Reviewed "+DATA["reviewed"],8.1,color=MUTED)
+    doc.set_metadata({"title":"Ali Khalili | "+cfg["title"]["en"],"author":"Ali Khalili","subject":"Role-specific resume; source-linked project evidence"})
+    doc.save(str(PUBLIC/cfg["file"]),garbage=4,deflate=True,clean=True,no_new_id=True)
+    doc.close()
 
-def project(page, y, title, repo, one_liner, bullets, tag="PUBLIC REPOSITORY"):
-    page.draw_rect(fitz.Rect(M, y-14, M+3, y+20), color=ACCENT, fill=ACCENT)
-    txt(page, M+13, y, title, 11.1, bold=True)
-    txt(page, R, y, "", 8)  # keep text extraction single-column
-    y += 14
-    small_link(page, M+13, y, repo.replace("https://", ""), repo)
-    y += 19
-    y = paragraph(page, one_liner, M+13, y, R-M-15, 9.05, 12.1) + 3
-    for b in bullets:
-        y = bullet(page, b, y, x=M+13, max_width=R-M-17, size=8.8, leading=11.8)
-    return y + 9
+def persian(cfg):
+    from playwright.sync_api import sync_playwright
+    esc=html.escape
+    project_html="".join(f'<div class="project"><a dir="ltr" href="https://github.com/dibbed/{esc(PROJECTS[n]["repo"])}">{esc(n)}</a><p>{esc(PROJECTS[n]["summary"]["fa"])}</p></div>' for n in cfg["projects"])
+    exp_html="".join(f'<li>{esc(e["description"]["fa"])}</li>' for e in DATA["experience"])
+    edu_html="".join(f'<p>{esc(e["fa"])} | {esc(e["institutionFa"])}</p>' for e in DATA["education"])
+    skills_html="".join(f'<p dir="ltr" class="skills">{esc(v)}</p>' for v in DATA["skills"].values())
+    page_html=f'''<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>Ali Khalili | Persian CV</title>
+<style>@page{{size:A4;margin:13mm 16mm}}*{{box-sizing:border-box}}body{{font-family:Vazirmatn,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:10.8pt;color:#1b2736;line-height:1.55}}h1{{font-size:23pt;margin:0;color:#142337}}h2{{font-size:12pt;color:#075e74;border-bottom:1px solid #d6e0e6;margin:11px 0 5px;padding-bottom:2px}}p{{margin:3px 0}}a{{color:#075e74;text-decoration:none}}ul{{margin:4px 0;padding-right:18px}}li{{margin:4px 0}}.contact{{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 15px;font-size:9pt;margin:8px 0}}.project{{margin:5px 0}}.project a{{font-weight:600;display:inline-block}}.skills{{font-size:9.1pt;text-align:right}}footer{{border-top:1px solid #d6e0e6;color:#4b596a;font-size:8.5pt;margin-top:12px;padding-top:5px}}</style>
+<h1>علی خلیلی</h1><p style="font-size:13pt;color:#075e74;font-weight:600">توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون</p>
+<p>گرگان، ایران | {esc(P["availability"]["fa"])}</p><div class="contact"><a href="mailto:{esc(P["email"])}">{esc(P["email"])}</a><a href="https://{esc(P["github"])}">{esc(P["github"])}</a><a href="{esc(P["site"])}">dibbed.github.io</a><a href="https://{esc(P["telegram"])}">{esc(P["telegram"])}</a></div>
+<p>{esc(P["summary"]["fa"])}</p><h2>تجربه مستقل و فریلنسری</h2><ul>{exp_html}</ul><h2>پروژه‌های منتخب</h2>{project_html}<h2>مهارت‌های فنی</h2>{skills_html}<h2>تحصیلات</h2>{edu_html}<p>فارسی: زبان مادری | انگلیسی: ارتباط و مستندات فنی</p><footer>تاریخ بررسی: <span dir="ltr">{DATA["reviewed"]}</span></footer></html>'''
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        page=browser.new_page()
+        page.set_content(page_html)
+        page.pdf(path=str(PUBLIC/cfg["file"]),prefer_css_page_size=True,print_background=True)
+        browser.close()
 
-def footer(page, page_no):
-    rule(page, M, H-40, R)
-    txt(page, M, H-26, "ALI KHALILI  /  PYTHON BACKEND & AUTOMATION", 7.8, bold=True, color=MUTED)
-    txt(page, R-45, H-26, f"{page_no}  /  2", 8.1, color=MUTED)
+def digest(path):
+    data = path.read_bytes()
+    if path == SOURCE: data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
-# PAGE 1: summary, practical work, strongest evidence-backed projects
-p = doc.new_page(width=W, height=H)
-p.draw_rect(fitz.Rect(0, 0, W, 147), color=NAVY, fill=NAVY)
-p.draw_rect(fitz.Rect(M, 32, M+4, 84), color=ACCENT, fill=ACCENT)
-txt(p, M+17, 59, "ALI KHALILI", 25.3, bold=True, color=WHITE)
-txt(p, M+18, 81, "PYTHON BACKEND & SYSTEMS AUTOMATION ENGINEER", 10.4, bold=True, color=(0.49,0.82,0.93))
-txt(p, M+18, 110, "Gorgan, Iran", 9.25, color=WHITE)
-txt(p, M+113, 110, "ali0.0kh1380@gmail.com", 9.25, color=WHITE, url="mailto:ali0.0kh1380@gmail.com")
-txt(p, M+18, 130, "github.com/dibbed", 9.25, color=(0.66,0.88,0.99), url="https://github.com/dibbed")
-txt(p, M+171, 130, "dibbed.github.io", 9.25, color=(0.66,0.88,0.99), url="https://dibbed.github.io/")
-txt(p, M+307, 130, "t.me/dibbed", 9.25, color=(0.66,0.88,0.99), url="https://t.me/dibbed")
-y = section(p, "Profile", 161)
-y = paragraph(p,
-    "Backend-focused Python developer building asynchronous services, Telegram/MTProto automation, "
-    "local AI tooling and tenant-aware retrieval systems. Emphasis on authorization boundaries, "
-    "recovery after failure, maintainable APIs and automated verification. Studying psychology and reproducible reaction-time research.",
-    M, y, size=9.3, leading=13.4) + 12
+def verify():
+    manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    assert manifest["source_sha256"]==digest(SOURCE),"CV source changed: regenerate"
+    for cfg in DATA["resumes"]:
+        file=PUBLIC/cfg["file"]
+        assert manifest["files"][cfg["file"]]==digest(file),f"CV hash mismatch: {file}"
+        with fitz.open(file) as doc:
+            assert len(doc)==1,f"Expected one page: {file}, got {len(doc)}"
+            p=doc[0]; txt=p.get_text()
+            assert len(txt)>350 and len(p.get_links())>=6,f"Text/link check failed: {file}"
+            assert "Rahvane" not in txt
+            assert all(any(name.replace(" ","") in txt.replace(" ","").replace("\n","") for name in [n]) for n in cfg["projects"]),f"Missing selected project in {file}"
+            for block in p.get_text("blocks"):
+                assert block[0]>=0 and block[1]>=0 and block[2]<=p.rect.width+.5 and block[3]<=p.rect.height+.5,f"Overflow: {file}"
+    print("Verified four one-page CVs, source hash, text, bounds and links.")
 
-y = section(p, "Core engineering strengths", y)
-y = paragraph(p, "BACKEND    Python  |  asyncio  |  FastAPI  |  Django / DRF  |  REST APIs  |  pytest",
-              M, y, size=9.1, leading=14.3)
-y = paragraph(p, "DATA             PostgreSQL  |  Redis  |  SQLite  |  tenant-scoped retrieval  |  RAG",
-              M, y, size=9.1, leading=14.3)
-y = paragraph(p, "SYSTEMS      MCP  |  Playwright  |  Git  |  Docker  |  GitHub Actions  |  Linux",
-              M, y, size=9.1, leading=14.3) + 11
-
-y = section(p, "Professional experience", y)
-txt(p, M, y, "INDEPENDENT / FREELANCE", 10.6, bold=True)
-txt(p, M, y+15, "Python Backend & Automation Developer", 9.3, color=MUTED)
-txt(p, R-53, y+15, "Ongoing", 8.75, color=MUTED)
-y += 37
-y = bullet(p, "Develop asynchronous Python services, Telegram integrations and API-based automation workflows.", y)
-y = bullet(p, "Use Redis and relational databases for state, scheduling, coordination and persistence.", y)
-y = bullet(p, "Build practical developer tooling for browser control, process management and failure recovery.", y) + 6
-
-y = section(p, "Selected engineering projects", y)
-y = project(p, y, "ComputerPilot MCP", "https://github.com/dibbed/computerpilot-mcp",
-    "Local-first MCP runtime for computer use, files, code, terminal, browser, Windows desktop and documents.",
-    ["SQLite-backed durable jobs and workflows with restart recovery and mutation safeguards.",
-     "Windows and Linux release targets; macOS source execution is experimental."])
-y = project(p, y, "TenantRAG", "https://github.com/dibbed/tenant-rag",
-    "FastAPI multi-tenant retrieval framework with authenticated, tenant-scoped data access.",
-    ["Separate vector stores and semantic caches by tenant; hash API keys and validate requests.",
-     "English/Persian BM25 and dense retrieval; versioned offline evaluation and isolation tests."])
-y = project(p, y, "Rahvane", "https://github.com/dibbed/rahvane",
-    "Alpha Valhalla routing backend with Persian web and Android planners, route comparison and travel-time evaluation.",
-    ["Local benchmarks only; comparative route accuracy and external-provider clearance remain open."])
-if y > H-57:
-    raise RuntimeError(f"Page one content overflow: {y}")
-footer(p, 1)
-
-# PAGE 2: additional projects, technical range, education
-p = doc.new_page(width=W, height=H)
-p.draw_rect(fitz.Rect(0,0,W,7),color=NAVY,fill=NAVY)
-txt(p, M, 49, "ENGINEERING PORTFOLIO", 19, bold=True)
-txt(p, M, 66, "Selected projects, tools and education", 9.35, color=MUTED)
-rule(p, M, 81, R)
-y = section(p, "Selected work continued", 98)
-y = project(p, y, "Psychology Atlas", "https://github.com/dibbed/psychology-atlas",
-    "Persian-first educational platform built around Django/DRF and Next.js.",
-    ["Organizes linked psychology concepts, knowledge graphs, Brain Atlas and assessment references.",
-     "Makes scientific attribution, content rights and non-diagnostic scope explicit."])
-y = project(p, y, "Telegram Voice Streamer", "https://github.com/dibbed/telegram-voice-streamer",
-    "Self-hosted Telegram audio/video bot with helper pools, group administration and playback recovery.",
-    ["CI validates PostgreSQL migrations, Redis lock contention and synthetic FFmpeg/Opus audio."])
-y = project(p, y, "TTSKit", "https://github.com/dibbed/TTSKit-multi-engine-tts",
-    "Published Python speech SDK on PyPI; verified offline Persian Piper audio and online engines.",
-    ["Package: ttskit-multi-engine; verified model downloads, optional API and Telegram adapters."])
-y = project(p, y, "RT Retest Transfer", "https://github.com/dibbed/rt-retest-transfer-research",
-    "Exploratory paired Stroop/Flanker reliability analysis with aggregate results and reproducibility checks.",
-    [])
-y = project(p, y, "ADHD Reaction-Time Clustering", "https://github.com/dibbed/adhd-rt-clustering-public",
-    "Exploratory two-cohort secondary analysis; no established group effect or clinical validity.",
-    [])
-y = section(p, "Technical toolkit", y+1)
-for title, content in [
-    ("APIs AND DATA", "FastAPI, Django / DRF, SQL, PostgreSQL, Redis, SQLite, REST, vector retrieval"),
-    ("AUTOMATION", "asyncio, MCP, Playwright, Pyrogram, Aiogram, FFmpeg, browser workflows"),
-    ("DELIVERY AND SAFETY", "Git, GitHub Actions, Docker, Nginx, input validation, access control"),
-    ("INTERFACES", "TypeScript, JavaScript, React, Next.js, Persian RTL experiences"),
-]:
-    txt(p, M, y, title, 8.25, bold=True, color=ACCENT)
-    y = paragraph(p, content, M+122, y, max_width=R-(M+122), size=8.8, leading=11.7)+10
-y = section(p, "Education", y+2)
-txt(p, M, y, "Bachelor's in Psychology (in progress)", 9.7, bold=True)
-txt(p, M, y+14, "Islamic Azad University, Gorgan  |  Currently studying", 8.9, color=MUTED)
-txt(p, M, y+36, "Associate Degree in Computer Studies (completed)", 9.7, bold=True)
-txt(p, M, y+50, "Islamic Azad University, Gorgan", 8.9, color=MUTED)
-lang_y = section(p, "Languages", y+72)
-txt(p, M, lang_y, "Persian: native", 9.2)
-txt(p, M+158, lang_y, "English: technical documentation and communication", 9.2)
-if lang_y+15 > H-47:
-    raise RuntimeError(f"Page two content overflow: {lang_y+15}")
-footer(p, 2)
-doc.set_metadata({"title": "Ali Khalili | Python Backend & Systems Automation Engineer",
-                  "author": "Ali Khalili",
-                  "subject": "Engineering resume and source-linked projects",
-                  "keywords": "Python, backend, automation, FastAPI, MCP, RAG"})
-DEST.parent.mkdir(parents=True,exist_ok=True)
-doc.save(str(DEST), garbage=4, deflate=True, clean=True)
-print(f"Generated {DEST} | pages={len(doc)} | bytes={DEST.stat().st_size} | content_bottom={lang_y+15:.1f}")
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--verify",action="store_true")
+    args=parser.parse_args()
+    if not args.verify:
+        for cfg in DATA["resumes"]:
+            if cfg["key"]=="fa": persian(cfg)
+            else: english(cfg)
+        manifest={"reviewed":DATA["reviewed"],"source_sha256":digest(SOURCE),"files":{cfg["file"]:digest(PUBLIC/cfg["file"]) for cfg in DATA["resumes"]}}
+        MANIFEST.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    verify()

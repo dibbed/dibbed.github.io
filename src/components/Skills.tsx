@@ -130,7 +130,7 @@ export function Skills({ onFilterProjects }: SkillsProps) {
                   ))}
                 </div>
                 {RELATED_WORK[cat.category] && (
-                  <Link to={caseStudyUrl(RELATED_WORK[cat.category].slug)}
+                  <Link to={caseStudyUrl(RELATED_WORK[cat.category].slug,lang)}
                     className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     {lang === "fa" ? "پروژه مرتبط: " : "Related project: "}
                     <span dir="ltr">{RELATED_WORK[cat.category].name}</span>

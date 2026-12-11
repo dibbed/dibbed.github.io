@@ -1,6 +1,6 @@
 # dibbed
 
-Bilingual portfolio for Python backend engineering, automation, developer tooling, educational software and exploratory reproducible psychology research. Covers 15 public project showcases with source-linked guides. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
+Bilingual portfolio for Python backend engineering, automation, developer tooling, educational software and exploratory reproducible psychology research. Covers 15 public project showcases, five source-backed case studies, two exploratory research studies, and anonymized client engineering experience. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
 
 - **Live:** [https://dibbed.github.io/](https://dibbed.github.io/)
 - **GitHub:** [https://github.com/dibbed](https://github.com/dibbed)
@@ -9,7 +9,15 @@ Bilingual portfolio for Python backend engineering, automation, developer toolin
 - **Published TTSKit SDK:** [ttskit-multi-engine on PyPI](https://pypi.org/project/ttskit-multi-engine/)
 - **Periodic table demo:** [https://dibbed.github.io/smart-periodic-table-fullstack/](https://dibbed.github.io/smart-periodic-table-fullstack/)
 
+**Work with me:** [English](https://dibbed.github.io/#for-teams) · [فارسی](https://dibbed.github.io/fa/#for-teams)
+
+**Role-specific CVs:** [Backend](https://dibbed.github.io/resume.pdf) · [AI](https://dibbed.github.io/resume-ai.pdf) · [Research](https://dibbed.github.io/resume-research.pdf) · [فارسی](https://dibbed.github.io/resume-fa.pdf)
+
 Stack: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, React Router.
+
+## Content maintenance
+
+Reviewed project status, ranking, public profile, anonymous experience, services and CV selections live in `src/data/portfolio-content.json`. Detailed architecture remains in the project data and pinned case studies; release status must be reviewed manually, not inferred from a commit. Run `python scripts/generate-resume.py` after registry changes (PyMuPDF and Playwright Chromium required); `--verify` checks the source hash, PDF text, page bounds and links. The build generates bilingual static entrypoints, research pages and sitemap; CI checks the content manifest and media hashes. The profile README in the separate dibbed repository is editorially synchronized, not silently pushed by site CI.
 
 ---
 
@@ -66,7 +74,7 @@ Place your PDF as `public/resume.pdf`, then commit and push. After deploy, the �
 
 ### Resume and favicon assets
 
-- public/resume.pdf is the downloadable, two-page English engineering CV. Regenerate with python scripts/generate-resume.py (requires pymupdf).
+- public/resume.pdf is the downloadable, one-page English backend engineering CV. Regenerate with python scripts/generate-resume.py (requires pymupdf).
 - public/favicon.svg is the white AK monogram with a fully transparent background. Regenerate PNG/ICO fallbacks with python scripts/generate-favicons.py (requires Pillow).
 - The root URL remains /resume.pdf for backward compatibility; download buttons save Ali_Khalili_CV.pdf.
 - Edit the source scripts and validate generated assets before committing changes.

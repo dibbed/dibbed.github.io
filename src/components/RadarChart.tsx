@@ -81,7 +81,7 @@ export function SkillRadarChart({ onFilterProjects }: SkillRadarChartProps) {
           <Layers3 className="h-4 w-4" aria-hidden="true" />
           <span className="font-mono text-sm font-semibold tabular-nums">{projects.length}</span>
           <span className="text-[10px] text-muted-foreground">
-            {lang === "fa" ? "پروژه منتخب" : "featured"}
+            {lang === "fa" ? "پروژه منتخب" : "public projects"}
           </span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export function SkillRadarChart({ onFilterProjects }: SkillRadarChartProps) {
           aria-label={
             lang === "fa"
               ? "نمودار راداری تعداد پروژه‌های منتخب در شش حوزه فنی"
-              : "Radar chart of featured project counts across six engineering areas"
+              : "Radar chart of public project counts across six engineering areas"
           }
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-px bg-primary/10" />

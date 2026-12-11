@@ -50,9 +50,17 @@ jobs:
 
       - name: Build searchable guides
         run: |
-          python -m pip install -r requirements-docs.txt
+          python -m pip install -r requirements-docs.txt pymupdf==1.24.11
           python -m mkdocs build --strict
           node scripts/verify-guide-assets.mjs
+          python scripts/generate-resume.py --verify
+          node scripts/verify-portfolio-content.mjs
+
+      - name: Browser release smoke
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python scripts/portfolio-release-smoke.py
 
       - name: Verify output assets
         run: |
@@ -63,7 +71,7 @@ jobs:
           test -f dist/404.html
           test -f dist/og-card.png
           test -f dist/resume.pdf
-          for project in computerpilot-mcp tenant-rag psychology-atlas; do
+          for project in computerpilot-mcp tenant-rag psychology-atlas ttskit telegram-voice-streamer; do
             test -f "dist/case-studies/$project/index.html"
             grep -Fq "https://dibbed.github.io/case-studies/$project/" "dist/case-studies/$project/index.html"
             grep -Eq 'src="/assets/' "dist/case-studies/$project/index.html"

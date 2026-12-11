@@ -1,5 +1,7 @@
 # Rahvane
 
+**Status: Paused.** Development is on hold; the alpha source remains available.
+
 Alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing. External-provider clearance and comparative accuracy are not established.
 
 ## Method and limitations

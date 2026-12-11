@@ -53,7 +53,7 @@ with sync_playwright() as playwright:
                 data = page.evaluate("""() => {
                     const active = document.querySelector('[data-depth-card][data-active="true"]');
                     const stage = document.querySelector('#depth-showcase .flex-1');
-                    const cta = active?.querySelector('a[href^="/case-studies/"]');
+                    const cta = active?.querySelector('a[href*="/case-studies/"]');
                     const rect = (el) => {
                         const r = el.getBoundingClientRect();
                         return {top: r.top, bottom: r.bottom, left: r.left,
@@ -72,7 +72,7 @@ with sync_playwright() as playwright:
                 }""")
                 msg = f"{width}x{height} {lang} #{index+1} {data['slug']}"
                 assert data["slug"] == slug, (msg, data)
-                assert data["ctaHref"] == "/case-studies/" + slug + "/", (msg, data)
+                assert data["ctaHref"] == ("/fa" if lang=="fa" else "") + "/case-studies/" + slug + "/", (msg, data)
                 assert data["heightDiff"] <= 5, (msg, "internal vertical clipping", data)
                 assert data["card"]["top"] >= data["stage"]["top"] - 2, (msg, "top clipped", data)
                 assert data["card"]["bottom"] <= data["stage"]["bottom"] + 2, (msg, "bottom clipped", data)

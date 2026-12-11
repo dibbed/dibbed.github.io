@@ -8,7 +8,7 @@
 export const PREPARE_SECTION_NAVIGATION = "portfolio:prepare-navigation";
 
 export const DEFERRED_SECTION_ORDER = [
-  "projects", "skills", "experience", "github-activity", "education", "contact",
+  "projects", "experience", "research", "skills", "github-activity", "education", "contact",
 ] as const;
 
 function sectionOf(anchor: string): string {
@@ -105,6 +105,8 @@ export function navigateToPortfolioSection(
   const tick = () => {
     if (token !== currentNavigation) return;
     const target = document.getElementById(anchor);
+    const disclosure = target?.closest("details");
+    if (disclosure && !disclosure.open) disclosure.open = true;
     const ready = !!target && requiredIds.every((id) => {
       const host = document.querySelector<HTMLElement>(`[data-deferred-section="${id}"]`);
       return host && !host.querySelector("[data-deferred-placeholder]");

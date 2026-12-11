@@ -7,6 +7,7 @@ const STORAGE_KEY = "portfolio-lang";
 
 function readInitialLang(): Lang {
   if (typeof window === "undefined") return "en";
+  if (window.location.pathname.startsWith("/fa/") || window.location.pathname === "/fa") return "fa";
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "fa") {

@@ -27,7 +27,9 @@ const App = () => (
           <BrowserRouter basename={getBasePath() || "/"} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/fa/" element={<Index />} />
               <Route path="/case-studies/:slug" element={<Suspense fallback={<div role="status" className="min-h-screen pt-24 text-center font-mono text-sm text-muted-foreground">Loading case study…</div>}><CaseStudyPage /></Suspense>} />
+              <Route path="/fa/case-studies/:slug" element={<Suspense fallback={<div role="status">Loading case study…</div>}><CaseStudyPage /></Suspense>} />
               <Route path="*" element={<Suspense fallback={null}><NotFound /></Suspense>} />
             </Routes>
           </BrowserRouter>

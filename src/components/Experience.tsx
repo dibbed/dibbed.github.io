@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { useLanguage } from "@/i18n/use-language";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
-import { translations } from "@/i18n/translations";
 
 const container = {
   hidden: {},
@@ -17,7 +16,7 @@ const item = {
 };
 
 export function Experience() {
-  const { t, lang } = useLanguage();
+  const { lang } = useLanguage();
   const { isLightweight } = useLightweightMode();
 
   return (
@@ -27,11 +26,12 @@ export function Experience() {
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 text-center font-mono text-3xl font-bold"
+          className="mb-4 text-center font-mono text-3xl font-bold"
         >
-          {t(translations.sections.experience)}
+          {lang === "fa" ? "تجربه تجاری و مهندسی" : "Commercial & client engineering"}
         </motion.h2>
 
+        <p className="mx-auto mb-8 max-w-3xl text-center text-sm leading-7 text-muted-foreground">{lang==="fa"?"نمونه مسئولیت‌های مستقل و پروژه‌های مشتری؛ نام مشتری، سورس خصوصی و آمار محرمانه منتشر نشده‌اند.":"Selected independent and client engineering responsibilities. Client identities, private source and confidential metrics are not published."}</p>
         <div className="relative">
           {/* Timeline line */}
           <div
@@ -69,7 +69,7 @@ export function Experience() {
                       </span>
                     </div>
                     <p className="font-mono text-xs text-muted-foreground">
-                      {lang === "fa" && exp.roleFa ? exp.roleFa : exp.role} — {exp.company}
+                      {lang === "fa" && exp.roleFa ? exp.roleFa : exp.role} — {lang==="fa"?"همکاری مستقل / فریلنسری (سورس خصوصی)":exp.company}
                     </p>
 
                     <ul className="space-y-2">

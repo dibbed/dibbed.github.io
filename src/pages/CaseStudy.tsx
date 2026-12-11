@@ -85,15 +85,15 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
 
       <header className="sticky top-0 z-30 border-b border-border/55 bg-background/95 backdrop-blur-xl supports-[backdrop-filter]:bg-background/85">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label={isFa ? "ناوبری نمونه‌کار" : "Case study navigation"}>
-          <Link to="/#projects" className="inline-flex min-h-11 items-center gap-2 rounded-lg font-mono text-xs font-semibold text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm">
+          <Link to={(isFa?"/fa/":"/")+"#projects"} className="inline-flex min-h-11 items-center gap-2 rounded-lg font-mono text-xs font-semibold text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm">
             {isFa ? <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /> : <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />}
             <span>{labels.back}</span>
           </Link>
           <div className="flex items-center gap-1">
-            <a href={getResumeUrl()} download="Ali_Khalili_CV.pdf" className="hidden min-h-10 items-center gap-2 rounded-lg px-3 font-mono text-xs text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex">
+            <a href={isFa?"/resume-fa.pdf":getResumeUrl()} download="Ali_Khalili_CV.pdf" className="hidden min-h-10 items-center gap-2 rounded-lg px-3 font-mono text-xs text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex">
               <FileDown className="h-4 w-4" aria-hidden="true" />{labels.cv}
             </a>
-            <button type="button" onClick={toggleLang} aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" onClick={() => { toggleLang(); if (window.location.pathname.includes("/case-studies/")) window.history.replaceState({}, "", caseStudyUrl(item.slug,isFa?"en":"fa")+window.location.hash); }} aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <Languages className="h-4 w-4" aria-hidden="true" />
             </button>
             <button type="button" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label={isFa ? "تغییر تم" : "Toggle theme"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -126,7 +126,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
             <span className="rounded-full border border-border/70 bg-card/70 px-3 py-1.5 text-muted-foreground">{labels.snapshot}</span>
           </div>
           <p className="mt-7 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground" dir="ltr">
-            CASE STUDY / {String(currentIndex + 1).padStart(2, "0")} OF 03
+            CASE STUDY / {String(currentIndex + 1).padStart(2, "0")} OF {String(caseStudies.length).padStart(2, "0")}
           </p>
           <p className="mt-4 font-mono text-sm font-semibold text-primary" dir="ltr">{item.projectName}</p>
           <h1 className="mt-4 max-w-4xl font-mono text-[clamp(1.8rem,5vw,3.5rem)] font-bold leading-[1.28] tracking-tight">
@@ -294,7 +294,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
           </a>
         </div>
 
-        <Link to={caseStudyUrl(next.slug)} className="mt-8 flex min-h-20 items-center justify-between gap-4 rounded-xl border border-border/60 bg-card/55 px-5 py-4 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link to={caseStudyUrl(next.slug,lang)} className="mt-8 flex min-h-20 items-center justify-between gap-4 rounded-xl border border-border/60 bg-card/55 px-5 py-4 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <span>
             <span className="block font-mono text-[11px] text-muted-foreground">{labels.next}</span>
             <span className="mt-1 block text-lg font-semibold text-foreground" dir="ltr">{next.projectName}</span>
@@ -303,7 +303,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
         </Link>
       </main>
       <footer className="border-t border-border/50 py-7 text-center font-mono text-xs text-muted-foreground">
-        <Link to="/" className="inline-flex min-h-11 items-center rounded px-2 text-primary underline underline-offset-4">{labels.back}</Link>
+        <Link to={isFa?"/fa/":"/"} className="inline-flex min-h-11 items-center rounded px-2 text-primary underline underline-offset-4">{labels.back}</Link>
         <span className="mx-2">·</span> Ali Khalili © {new Date().getFullYear()}
       </footer>
     </div>
