@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install locked dependencies
@@ -165,15 +165,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
-      - name: Audit locked dependencies and prepare non-forced update candidate
+      - name: Audit locked dependencies and prepare targeted major update candidate
         run: |
           mkdir -p quality-reports
           cp package-lock.json "$RUNNER_TEMP/lock-before.json"
           cp package.json "$RUNNER_TEMP/package-before.json"
           npm audit --json > quality-reports/npm-before.json || true
           npm audit --omit=dev --json > quality-reports/npm-runtime-before.json || true
+          node scripts/prepare-dependency-candidate.mjs
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
           npm audit fix --package-lock-only --ignore-scripts --no-fund > quality-reports/npm-fix.log 2>&1 || true
           npm audit --json > quality-reports/npm-after.json || true
           npm audit --omit=dev --json > quality-reports/npm-runtime-after.json || true
@@ -201,7 +203,13 @@ jobs:
           console.log('LOCK_COUNTS '+JSON.stringify({changed:Object.keys(changed).length,removed:removed.length}));
           NODE
           cp package-lock.json quality-reports/package-lock-candidate.json
-          npm ci --ignore-scripts --no-fund --no-audit
+          npm ci --no-fund --no-audit
+      - name: Validate targeted dependency migration
+        run: |
+          npm run lint
+          npx tsc --noEmit -p tsconfig.app.json
+          npm run test
+          npm run build
       - name: Upload dependency candidate evidence
         if: always()
         uses: actions/upload-artifact@v4
