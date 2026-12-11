@@ -13,8 +13,8 @@ const featured=content.projects.filter(p=>p.featured);
 assert.deepEqual(featured.map(p=>p.featured),[1,2,3,4,5]);
 assert.equal(new Set(featured.map(p=>p.caseSlug)).size,featured.length);
 assert.equal(content.projects.find(p=>p.repo==="rahvane").status,"paused");
-assert.equal(content.projects.find(p=>p.repo==="tenant-rag").beta,"2.0.0b1");
-assert.ok(content.projects.find(p=>p.repo==="tenant-rag").note.en.includes("unresolved advisories"));
+assert.equal(content.projects.find(p=>p.repo==="tenant-rag").beta,"2.0.0b2");
+assert.ok(content.projects.find(p=>p.repo==="tenant-rag").note.en.includes("not production-ready"));
 for(const p of content.projects){
   assert.ok(p.summary.en&&p.summary.fa&&p.status);
   const slug=p.repo==="TTSKit-multi-engine-tts"?"ttskit":p.repo;

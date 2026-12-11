@@ -17,14 +17,14 @@ Stack: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, React Ro
 
 ## Content maintenance
 
-Reviewed project status, ranking, public profile, anonymous experience, services and CV selections live in `src/data/portfolio-content.json`. Detailed architecture remains in the project data and pinned case studies; release status must be reviewed manually, not inferred from a commit. Run `python scripts/generate-resume.py` after registry changes (PyMuPDF and Playwright Chromium required); `--verify` checks the source hash, PDF text, page bounds and links. The build generates bilingual static entrypoints, research pages and sitemap; CI checks the content manifest, media hashes, internal generated links, initial JS/CSS transfer budget and browser flows. The inquiry form only prepares a local message for user-controlled email or Telegram; it has no backend, tracking or data storage. The profile README in the separate dibbed repository is editorially synchronized, not silently pushed by site CI.
+Reviewed project status, ranking, public profile, anonymous experience, services and CV selections live in `src/data/portfolio-content.json`. Detailed architecture remains in the project data and pinned case studies; release status must be reviewed manually, not inferred from a commit. Run `python scripts/generate-resume.py` after registry changes (PyMuPDF and Playwright Chromium required); `--verify` checks the source hash, PDF text, page bounds and links. The build generates bilingual static entrypoints, research pages and sitemap; CI checks the content manifest, media hashes, internal generated links, initial JS/CSS transfer budget and browser flows. The inquiry form only prepares a local message for user-controlled email or Telegram; it has no backend, tracking or data storage. Opening a draft passes its text to the selected service, and sending is up to the visitor. Four PDF resumes have verified plain-text companions. The profile README in the separate dibbed repository is editorially synchronized, not silently pushed by site CI.
 
 ---
 
 - **Project guides:** [15 searchable guides](https://dibbed.github.io/guides/)
 - **Sample gallery:** [real project samples](https://dibbed.github.io/try/)
 - **Research:** [RT Retest Transfer](https://github.com/dibbed/rt-retest-transfer-research), [ADHD clustering analysis](https://github.com/dibbed/adhd-rt-clustering-public), [research utility](https://github.com/dibbed/adhd-rt-clustering-code). Exploratory, not peer reviewed.
-- **Routing alpha:** [Rahvane](https://github.com/dibbed/rahvane)
+- **Paused routing experiment:** [Rahvane](https://github.com/dibbed/rahvane)
 
 ## Run locally
 
@@ -58,7 +58,7 @@ To have the site at the root URL above, use a repo named `dibbed.github.io` unde
 
 - Featured project cards link directly to their public GitHub repositories, with separate live demo and published package links where available.
 - The radar chart counts selected projects in each focus area; it is **not** a percentage-based skill assessment.
-- GitHub Activity loads public events from GitHub's API. If the API is unavailable, the site shows an explicit fallback rather than fabricated commits.
+- GitHub Activity starts with a dated local snapshot of curated public repository push dates. Refresh is explicit; a failed refresh retains the dated snapshot.
 - Repository count is a snapshot of the public GitHub profile (November 2026); update it when the count changes.
 - Full-stack APIs are not hosted by GitHub Pages. The periodic-table demo is a static frontend build using the canonical element snapshot. The full-stack runtime uses the same React UI with Express and SQLite. See its [scientific limitations](https://github.com/dibbed/smart-periodic-table-fullstack/blob/main/docs/DATA_AND_SCIENCE.md) and [browser/CI verification](https://github.com/dibbed/smart-periodic-table-fullstack/actions/workflows/ci.yml).
 
@@ -81,4 +81,4 @@ Place your PDF as `public/resume.pdf`, then commit and push. After deploy, the â
 
 ## Project guides and sample gallery
 
-The Pages build includes a searchable MkDocs guide hub and a static, no-login sample gallery. For local verification, after `npm run build` run `python -m pip install -r requirements-docs.txt` and `python -m mkdocs build --strict`. Then serve `dist` over HTTP. The gallery plays pre-generated TTS recordings and displays six labelled public TenantRAG development examples, not live inference.
+The Pages build includes a searchable MkDocs guide hub and a static, no-login sample gallery. For local verification, after `npm run build` run `python -m pip install -r requirements-docs.txt` and `python -m mkdocs build --strict`. Then serve `dist` over HTTP. The bilingual gallery plays pre-generated TTS recordings, displays six labelled public TenantRAG reference examples, and includes a synthetic tenant-filtering illustration plus verified recordings and screenshots. It does not claim live inference or production isolation.

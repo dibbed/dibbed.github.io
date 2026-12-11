@@ -152,8 +152,8 @@ export const caseStudies: CaseStudy[] = [
       "یک سرویس FastAPI قابل ممیزی همراه با ارزیابی دوزبانه فارسی/انگلیسی آفلاین (۱۶۰ پرسش)، تله‌متری همسان عملکرد، پوشش شاخه‌ای بدون استثنا، تولید SBOM و راهنمای کامل راه‌اندازی دوزبانه."
     ),
     honestLimit: L(
-      "This case study describes the pinned 1.0.0 release, not the new 2.0.0b1 beta. The beta is core-only local evaluation, one worker and one dataset owner, with unresolved optional dependency advisories. Local FAISS is not encryption at rest; independent human review is pending.",
-      "این نمونه‌کار درباره نسخه ثابت 1.0.0 است، نه بتای 2.0.0b1. بتا فقط برای ارزیابی محلی هسته با یک Worker و یک مالک داده است؛ وابستگی‌های اختیاری هشدارهای حل‌نشده دارند. FAISS محلی رمزنگاری دیسک نیست و بازبینی مستقل انسانی باقی است."
+      "This case study describes the pinned 1.0.0 release, not the 2.0.0b2 security and compatibility beta. The beta is for isolated local evaluation, one worker and one dataset owner; migration, concurrent serving, retrieval quality and soak gates remain pending. Local FAISS is not encryption at rest; independent human review is pending.",
+      "این نمونه‌کار درباره نسخه ثابت 1.0.0 است، نه بتای امنیت و سازگاری 2.0.0b2. بتا برای ارزیابی محلی ایزوله با یک Worker و یک مالک داده است؛ آزمون مهاجرت، سرویس‌دهی هم‌زمان، کیفیت بازیابی و پایداری طولانی هنوز باقی است. FAISS محلی رمزنگاری دیسک نیست و بازبینی مستقل انسانی باقی است."
     ),
     stats: [
       { value: "RLS", label: L("Metadata isolation", "جداسازی متادیتا"), detail: L("PostgreSQL 17 forced RLS + NOBYPASSRLS", "PostgreSQL 17 RLS اجباری و نقش غیرمالک") },
