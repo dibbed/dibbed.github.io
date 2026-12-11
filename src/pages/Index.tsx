@@ -83,9 +83,10 @@ const Index = () => {
     const scrollToHash = () => {
       if (!window.location.hash.startsWith("#")) return;
       const anchor = decodeURIComponent(window.location.hash.slice(1));
-      const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact", "research", "resumes"];
+      const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact", "research", "resumes", "project-inquiry"];
       const sharedProject = projects.some((project) => projectAnchor(project.name) === anchor);
       if (!sections.includes(anchor) && !sharedProject) return;
+      if (anchor === "project-inquiry") { const inquiry = document.getElementById(anchor); if (inquiry instanceof HTMLDetailsElement) inquiry.open = true; }
       navigateToPortfolioSection(anchor, "auto");
     };
     // Direct links must hydrate all preceding chunks before final positioning.

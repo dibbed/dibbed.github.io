@@ -1,3 +1,4 @@
+import { ProjectInquiry } from "@/components/ProjectInquiry";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Mail, Server, Workflow } from "lucide-react";
 import content from "@/data/portfolio-content.json";
@@ -45,7 +46,7 @@ export function HiringTrail() {
           <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
             <h3 className="font-bold">{fa ? "سفارش پروژه" : "Start a project"}</h3>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{fa ? "درباره هدف، محدوده، زمان‌بندی و زیرساخت گفتگو کنیم." : "Discuss the problem, scope, timeline and existing infrastructure."}</p>
-            <a href={"https://" + content.profile.telegram} target="_blank" rel="noopener noreferrer" className={action + " mt-2 border border-border"}>Telegram <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+            <a href="#project-inquiry" onClick={e=>{ const inquiry=document.getElementById("project-inquiry"); if(inquiry instanceof HTMLDetailsElement) inquiry.open=true; jump(e,"project-inquiry"); }} className={action + " mt-2 border border-border"}>{fa?"آماده‌سازی درخواست":"Prepare an inquiry"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
           </article>
           <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
             <h3 className="font-bold">{fa ? "استفاده از پروژه‌ها" : "Use my projects"}</h3>
@@ -53,6 +54,9 @@ export function HiringTrail() {
             <a href="#projects" onClick={e=>jump(e,"projects")} className={action + " mt-2 border border-border"}>{fa ? "مشاهده پروژه‌ها" : "Explore projects"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
           </article>
         </div>
+        <ProjectInquiry />
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">{fa?"روند پیشنهادی همکاری: شناخت مسئله و محدوده، توافق درباره تحویل و زمان‌بندی، پیاده‌سازی مرحله‌ای و بررسی خروجی.":"Typical collaboration: clarify the problem and scope, agree on deliverables and timeline, implement in stages, and review the result."}</p>
+        <a href="#experience" onClick={e=>jump(e,"experience")} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">{fa?"نمونه‌های مهندسی تجاری":"See commercial engineering examples"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
         <div id="resumes" className="mt-6 scroll-mt-24 rounded-xl border border-border/70 bg-card/40 p-4 sm:p-5">
           <h3 className="font-semibold">{fa ? "رزومه‌ها" : "Download a role-specific CV"}</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

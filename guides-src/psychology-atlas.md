@@ -1,5 +1,7 @@
 # Psychology Atlas
 
+**Current release:** [v1.4.0 Experience Architecture](https://github.com/dibbed/psychology-atlas/releases/tag/v1.4.0) (source release, not public production approval). The [release notes](https://github.com/dibbed/psychology-atlas/blob/v1.4.0/docs/RELEASE_NOTES_v1.4.0.md) cover four learner workspaces and scoped local browser QA. Earlier audit counts are historical.
+
 Persian-first psychology learning software.
 
 ## Start with this

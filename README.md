@@ -1,6 +1,6 @@
 # dibbed
 
-Bilingual portfolio for Python backend engineering, automation, developer tooling, educational software and exploratory reproducible psychology research. Covers 15 public project showcases, five source-backed case studies, two exploratory research studies, and anonymized client engineering experience. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
+Bilingual portfolio for Python backend engineering, automation, developer tooling, educational software and exploratory reproducible psychology research. Covers 15 public project showcases, five source-backed case studies, two exploratory research studies, and three anonymized client engineering examples. Project descriptions are curated from the linked public repositories, without unverifiable throughput or user-count claims.
 
 - **Live:** [https://dibbed.github.io/](https://dibbed.github.io/)
 - **GitHub:** [https://github.com/dibbed](https://github.com/dibbed)
@@ -17,7 +17,7 @@ Stack: Vite, TypeScript, React, shadcn-ui, Tailwind CSS, Framer Motion, React Ro
 
 ## Content maintenance
 
-Reviewed project status, ranking, public profile, anonymous experience, services and CV selections live in `src/data/portfolio-content.json`. Detailed architecture remains in the project data and pinned case studies; release status must be reviewed manually, not inferred from a commit. Run `python scripts/generate-resume.py` after registry changes (PyMuPDF and Playwright Chromium required); `--verify` checks the source hash, PDF text, page bounds and links. The build generates bilingual static entrypoints, research pages and sitemap; CI checks the content manifest and media hashes. The profile README in the separate dibbed repository is editorially synchronized, not silently pushed by site CI.
+Reviewed project status, ranking, public profile, anonymous experience, services and CV selections live in `src/data/portfolio-content.json`. Detailed architecture remains in the project data and pinned case studies; release status must be reviewed manually, not inferred from a commit. Run `python scripts/generate-resume.py` after registry changes (PyMuPDF and Playwright Chromium required); `--verify` checks the source hash, PDF text, page bounds and links. The build generates bilingual static entrypoints, research pages and sitemap; CI checks the content manifest, media hashes, internal generated links, initial JS/CSS transfer budget and browser flows. The inquiry form only prepares a local message for user-controlled email or Telegram; it has no backend, tracking or data storage. The profile README in the separate dibbed repository is editorially synchronized, not silently pushed by site CI.
 
 ---
 

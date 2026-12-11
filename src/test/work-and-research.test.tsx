@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { HiringTrail } from "@/components/HiringTrail";
+import { ProjectInquiry } from "@/components/ProjectInquiry";
 import { Research } from "@/components/Research";
 import content from "@/data/portfolio-content.json";
 import { projects } from "@/data/resume-data";
@@ -30,11 +31,25 @@ describe("work-first portfolio and reviewed content",()=>{
     expect(screen.getByText(/No general trimming benefit established/)).toBeTruthy();
     expect(screen.getAllByRole("link",{name:"Methods & results"})).toHaveLength(2);
   });
+  it("prepares a draft without sending or storing inquiry data",()=>{
+    render(<LanguageProvider><ProjectInquiry/></LanguageProvider>);
+    fireEvent.click(screen.getByText("Prepare a project inquiry"));
+    fireEvent.change(screen.getByLabelText(/Service/),{target:{value:"Backend & SaaS"}});
+    fireEvent.change(screen.getByLabelText(/Project goal and scope/),{target:{value:"Order lifecycle integration"}});
+    fireEvent.click(screen.getByRole("button",{name:"Prepare message"}));
+    const href=screen.getByRole("link",{name:"Open email draft"}).getAttribute("href")!;
+    expect(href).toMatch(/^mailto:/);
+    expect(decodeURIComponent(href)).toContain("Order lifecycle integration");
+    expect(localStorage.getItem("project-inquiry")).toBeNull();
+    expect(screen.getByText(/Nothing is stored or sent/)).toBeTruthy();
+  });
   it("can open the evidence-first hiring disclosure",()=>{
     const {container}=render(<LanguageProvider><MemoryRouter future={{v7_startTransition:true,v7_relativeSplatPath:true}}><HiringTrail/></MemoryRouter></LanguageProvider>);
     const details=container.querySelector("details")!;
+    const evidence = screen.getByText("Evidence-first hiring trail").closest("details")!;
+    expect(evidence.open).toBe(false);
+    fireEvent.click(evidence.querySelector("summary")!);
+    expect(evidence.open).toBe(true);
     expect(details.open).toBe(false);
-    fireEvent.click(details.querySelector("summary")!);
-    expect(details.open).toBe(true);
   });
 });

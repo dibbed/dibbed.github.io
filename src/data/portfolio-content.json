@@ -66,8 +66,8 @@
         "fa": "مدیریت سرویس و اشتراک"
       },
       "description": {
-        "en": "Implemented order and subscription workflows, service provisioning, renewal, API integration and administrative operations.",
-        "fa": "پیاده‌سازی گردش‌کار سفارش و اشتراک، راه‌اندازی و تمدید سرویس، اتصال API و عملیات مدیریتی."
+        "en": "Built subscription and order lifecycle workflows with provisioning, bounded retries and state verification across external APIs.",
+        "fa": "ساخت چرخه عمر اشتراک و سفارش با راه‌اندازی سرویس، تلاش مجدد محدود و بررسی وضعیت API خارجی."
       },
       "tech": [
         "Python",
@@ -82,8 +82,8 @@
         "fa": "گردش‌کارهای تجاری تراکنشی"
       },
       "description": {
-        "en": "Built multi-step approval, verification and order-management flows with permission boundaries, database transactions and audit-oriented records.",
-        "fa": "ساخت فرآیندهای چندمرحله‌ای تأیید، اعتبارسنجی و مدیریت سفارش با کنترل دسترسی، تراکنش دیتابیس و ثبت رویداد."
+        "en": "Designed multi-step approval and order flows with transactional state, role checks and audit-oriented records.",
+        "fa": "طراحی گردش‌کار چندمرحله‌ای تأیید و سفارش با وضعیت تراکنشی، بررسی نقش و ثبت رویداد."
       },
       "tech": [
         "Python",
@@ -98,8 +98,8 @@
         "fa": "اتوماسیون عملیاتی و بازیابی"
       },
       "description": {
-        "en": "Designed multi-process automation, scheduled jobs, state coordination, deduplication and recovery paths; reduced unnecessary database and network operations through profiling and review.",
-        "fa": "طراحی اتوماسیون چندپردازه، زمان‌بندی، هماهنگی وضعیت، حذف عملیات تکراری و بازیابی؛ کاهش عملیات غیرضروری دیتابیس و شبکه با بررسی عملکرد."
+        "en": "Implemented process lifecycle and recovery; batched cache operations, reused database connections and removed redundant network work.",
+        "fa": "پیاده‌سازی چرخه عمر و بازیابی پردازه، دسته‌بندی عملیات کش، بازاستفاده اتصال دیتابیس و حذف درخواست‌های اضافی شبکه."
       },
       "tech": [
         "asyncio",
@@ -237,7 +237,7 @@
     {
       "name": "Psychology Atlas",
       "repo": "psychology-atlas",
-      "status": "public",
+      "status": "released",
       "featured": 5,
       "summary": {
         "en": "Persian-first psychology learning with connected concepts, references and spaced repetition.",
@@ -250,10 +250,11 @@
         "url": "https://github.com/dibbed/psychology-atlas#visual-tour"
       },
       "note": {
-        "en": "Educational, not clinical or diagnostic; public visibility is not an open-source license.",
-        "fa": "آموزشی و غیرتشخیصی؛ عمومی بودن ریپو به معنای مجوز متن‌باز نیست."
+        "en": "v1.4.0 is a source release, not approval for public production deployment. Educational, not clinical or diagnostic; public visibility is not an open-source license.",
+        "fa": "نسخه 1.4.0 انتشار سورس است، نه مجوز استقرار عمومی. آموزشی و غیرتشخیصی؛ عمومی بودن ریپو به معنای مجوز متن‌باز نیست."
       },
-      "caseSlug": "psychology-atlas"
+      "caseSlug": "psychology-atlas",
+      "version": "1.4.0"
     },
     {
       "name": "CLI Orchestrator",
@@ -445,6 +446,107 @@
         "en": "Persian-language resume for local opportunities.",
         "fa": "رزومه فارسی مناسب فرصت‌های داخلی."
       }
+    }
+  ],
+  "commercialCases": [
+    {
+      "slug": "service-platform",
+      "title": {
+        "en": "Subscription & service management",
+        "fa": "مدیریت اشتراک و سرویس"
+      },
+      "problem": {
+        "en": "Recurring orders, renewals and provisioning span multiple external services. An apparently successful HTTP response may not mean the underlying operation completed.",
+        "fa": "سفارش، تمدید و راه‌اندازی اشتراک بین چند سرویس خارجی انجام می‌شود. پاسخ موفق HTTP الزاماً به معنی انجام عملیات نیست."
+      },
+      "role": {
+        "en": "Implemented backend workflows for order lifecycle, renewals, administration and service integration.",
+        "fa": "پیاده‌سازی گردش‌کار بک‌اند برای چرخه عمر سفارش، تمدید، مدیریت و اتصال سرویس‌ها."
+      },
+      "approach": {
+        "en": "Separated pricing and order state from provisioning; added bounded retries, state checks, per-order coordination and recovery paths.",
+        "fa": "قیمت‌گذاری و وضعیت سفارش از راه‌اندازی تفکیک شد؛ تلاش مجدد محدود، بررسی وضعیت، هماهنگی هر سفارش و مسیر بازیابی اضافه شد."
+      },
+      "outcome": {
+        "en": "Implemented operational workflows and regression checks for renewal, service changes and recovery. No independently verified customer or uptime figures are published.",
+        "fa": "گردش‌کارهای عملیاتی و بررسی رگرسیون برای تمدید، تغییر سرویس و بازیابی پیاده شد. آمار مشتری یا پایداری مستقل منتشر نمی‌شود."
+      },
+      "cv": {
+        "en": "Built subscription and order lifecycle workflows with provisioning, bounded retries and state verification across external APIs.",
+        "fa": "ساخت چرخه عمر اشتراک و سفارش با راه‌اندازی سرویس، تلاش مجدد محدود و بررسی وضعیت API خارجی."
+      },
+      "tech": [
+        "Python",
+        "Redis",
+        "MongoDB",
+        "REST APIs"
+      ]
+    },
+    {
+      "slug": "transactional-workflows",
+      "title": {
+        "en": "Transactional business workflows",
+        "fa": "گردش‌کارهای تجاری تراکنشی"
+      },
+      "problem": {
+        "en": "Multi-step approvals and administrative actions can create inconsistent records when requests repeat, permissions change or an operation fails halfway.",
+        "fa": "تأییدهای چندمرحله‌ای و عملیات مدیریتی ممکن است با درخواست تکراری، تغییر دسترسی یا خطای میانه عملیات، رکورد ناسازگار ایجاد کنند."
+      },
+      "role": {
+        "en": "Implemented approval, verification and order-management flows and administrative permissions.",
+        "fa": "پیاده‌سازی گردش‌کار تأیید، اعتبارسنجی، مدیریت سفارش و دسترسی مدیران."
+      },
+      "approach": {
+        "en": "Used transactional state changes, validation at action boundaries, role-based checks and explicit audit records; deferred irreversible operations until the relevant database change succeeds.",
+        "fa": "تغییر وضعیت تراکنشی، اعتبارسنجی مرز عملیات، بررسی نقش و ثبت رویداد؛ عملیات برگشت‌ناپذیر پس از موفقیت تغییر دیتابیس انجام می‌شود."
+      },
+      "outcome": {
+        "en": "Implemented structured approval and order transitions with permission and failure-path checks. Client identities and transaction volumes remain private.",
+        "fa": "گذارهای ساختاریافته تأیید و سفارش با بررسی دسترسی و مسیر خطا پیاده شد. هویت مشتری و حجم تراکنش خصوصی می‌ماند."
+      },
+      "cv": {
+        "en": "Designed multi-step approval and order flows with transactional state, role checks and audit-oriented records.",
+        "fa": "طراحی گردش‌کار چندمرحله‌ای تأیید و سفارش با وضعیت تراکنشی، بررسی نقش و ثبت رویداد."
+      },
+      "tech": [
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Telegram"
+      ]
+    },
+    {
+      "slug": "operational-reliability",
+      "title": {
+        "en": "Operational automation & recovery",
+        "fa": "اتوماسیون عملیاتی و بازیابی"
+      },
+      "problem": {
+        "en": "Long-running scheduled services need to avoid duplicate processes, repeated network calls and state inconsistency after restarts.",
+        "fa": "سرویس‌های زمان‌بندی‌شده طولانی‌مدت باید از پردازش تکراری، درخواست غیرضروری شبکه و ناسازگاری وضعیت پس از راه‌اندازی مجدد جلوگیری کنند."
+      },
+      "role": {
+        "en": "Implemented multi-process service lifecycle, scheduling, deduplication and operational performance improvements.",
+        "fa": "پیاده‌سازی چرخه عمر سرویس چندپردازه، زمان‌بندی، حذف تکرار و بهینه‌سازی عملیاتی."
+      },
+      "approach": {
+        "en": "Coordinated readiness and shared state, reused database connections, batched cache operations and added controlled retry and cleanup paths.",
+        "fa": "آمادگی پردازه و وضعیت مشترک هماهنگ شد، اتصال دیتابیس بازاستفاده شد، عملیات کش دسته‌ای شد و مسیر تلاش مجدد و پاک‌سازی اضافه شد."
+      },
+      "outcome": {
+        "en": "Reduced redundant database and network operations and introduced recovery-focused regression checks. Benchmarks and production SLA are not asserted without review.",
+        "fa": "عملیات تکراری دیتابیس و شبکه کاهش یافت و بررسی رگرسیون بازیابی اضافه شد. بنچمارک و SLA تولید بدون بررسی ادعا نمی‌شود."
+      },
+      "cv": {
+        "en": "Implemented process lifecycle and recovery; batched cache operations, reused database connections and removed redundant network work.",
+        "fa": "پیاده‌سازی چرخه عمر و بازیابی پردازه، دسته‌بندی عملیات کش، بازاستفاده اتصال دیتابیس و حذف درخواست‌های اضافی شبکه."
+      },
+      "tech": [
+        "asyncio",
+        "Redis",
+        "MongoDB",
+        "Linux"
+      ]
     }
   ]
 }

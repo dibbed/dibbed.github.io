@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/dibbed/psychology-atlas/tree/989a29a95ba5bb56d851e61d5e4b012434c82bba/frontend/app/fonts",
+  "git_blobs": {
+    "INTER-OFL-1.1.txt": "40589daa9de8bc96606292ea0be712ff0f0626eb",
+    "VAZIRMATN-OFL-1.1.txt": "d8320040d87638027ee08a36e3dffadba5744e07",
+    "inter-latin-wght-normal.woff2": "d15208de03cd1ad7c5199f0a0ce915fe841e4722",
+    "vazirmatn-arabic-wght-normal.woff2": "3a928223626bc90a6214f1676d5fb5f0c15f3a4a",
+    "vazirmatn-latin-wght-normal.woff2": "31849ce539be72070e8a36f79d1c2a3b6c454a08"
+  }
+}

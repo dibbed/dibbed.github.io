@@ -47,6 +47,16 @@ try:
             for pdf in ["resume.pdf","resume-ai.pdf","resume-research.pdf","resume-fa.pdf"]:
                 assert page.request.get(base+"/"+pdf).body().startswith(b"%PDF-")
             assert page.locator("#resumes a[download]").count()==4
+            inquiry=page.locator("#project-inquiry")
+            page.locator('a[href="#project-inquiry"]').click()
+            assert inquiry.evaluate("(el)=>el.open")
+            inquiry.locator("select").select_option(index=1)
+            inquiry.locator("textarea").first.fill("Synthetic smoke test: backend integration")
+            inquiry.locator('button[type="submit"]').click()
+            assert "Synthetic%20smoke%20test" in inquiry.locator('a[href^="mailto:"]').get_attribute("href")
+            assert inquiry.locator("textarea[readonly]").count()==1
+            assert not page.evaluate("Object.keys(localStorage).some(k=>k.includes('inquiry'))")
+            inquiry.locator("summary").click()
             page.locator("#for-teams a[href='#projects']").click()
             page.locator("#projects h3").first.wait_for(state="visible",timeout=12000)
             page.wait_for_function("document.getElementById('projects').getBoundingClientRect().top >= 0 && document.getElementById('projects').getBoundingClientRect().top < 170",timeout=12000)
@@ -82,8 +92,13 @@ try:
                 assert page.goto(base+prefix+"/research/"+slug+"/",wait_until="domcontentloaded").status==200
                 assert page.locator("main h1").count()==1
                 assert_width(page,(lang,slug))
+            for slug in ["service-platform","transactional-workflows","operational-reliability"]:
+                assert page.goto(base+prefix+"/commercial/"+slug+"/",wait_until="domcontentloaded").status==200
+                assert page.locator("main h1").count()==1
+                assert page.locator("main h2").count()==4
+                assert_width(page,(lang,slug))
             assert not errors,errors
-            print(f"PASS {lang}: 5 case studies and 2 research routes")
+            print(f"PASS {lang}: 5 case studies, 2 research and 3 commercial routes")
             ctx.close()
         # Real gallery interaction and JS-independent public content.
         ctx=browser.new_context(viewport={"width":390,"height":844})

@@ -1,0 +1,4 @@
+/* OFL-licensed local font assets; source and licenses beside these files. */
+@font-face {font-family:Inter;src:url("./inter-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;}
+@font-face {font-family:Vazirmatn;src:url("./vazirmatn-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-206F;}
+@font-face {font-family:Vazirmatn;src:url("./vazirmatn-arabic-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}

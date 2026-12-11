@@ -55,6 +55,7 @@ jobs:
           node scripts/verify-guide-assets.mjs
           python scripts/generate-resume.py --verify
           node scripts/verify-portfolio-content.mjs
+          python scripts/verify-built-links.py
 
       - name: Browser release smoke
         run: |

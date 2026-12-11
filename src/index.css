@@ -101,7 +101,11 @@
   }
 
   .font-mono {
-    font-family: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+
+  html[lang="fa"] .font-mono {
+    font-family: "Vazirmatn", ui-monospace, monospace;
   }
 }
 

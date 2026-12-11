@@ -206,15 +206,15 @@ export const caseStudies: CaseStudy[] = [
     slug: "psychology-atlas",
     projectName: "Psychology Atlas",
     repo: "psychology-atlas",
-    sourceCommit: "e63c9063926bf4e72d5b2fa6a53e21cc5fad5327",
+    sourceCommit: "989a29a95ba5bb56d851e61d5e4b012434c82bba",
     category: L("Research-backed education / full-stack", "آموزش مستند و توسعه فول‌استک"),
     headline: L(
       "Build knowledge tools without inventing scientific certainty.",
       "ساخت ابزار دانشی، بدون ساختن قطعیت علمیِ خیالی."
     ),
     deck: L(
-      "A Persian-first, RTL psychology learning platform connecting neuroscience references, assessment metadata and a knowledge graph, while preserving scientific provenance and rights boundaries.",
-      "یک پلتفرم آموزشی روانشناسی با اولویت فارسی و راست‌چین، برای پیوند منابع علوم اعصاب، فراداده سنجش و گراف دانش؛ همراه با حفظ منشأ علمی و محدودیت‌های حقوق محتوا."
+      "A Persian-first learning platform with explore, study, practice and personal-library workspaces, connected scientific references and editorial review. v1.4.0 is a source release.",
+      "پلتفرم آموزشی فارسی با چهار فضای کاوش، مطالعه، تمرین و کتابخانه شخصی، منابع علمی مرتبط و بازبینی سردبیری. نسخه 1.4.0 انتشار سورس است."
     ),
     challenge: L(
       "Educational psychology references may mix scientific claims, translated terms and instruments with different licensing restrictions. A searchable product has to distinguish reviewed evidence from incomplete data, and avoid turning learning materials into clinical advice.",
@@ -225,8 +225,8 @@ export const caseStudies: CaseStudy[] = [
       "رابط Next.js و API جنگو، فهرست‌های بررسی‌شده مغز و ابزارهای سنجش، نسخه و فرم زبانی دقیق، ارجاع علمی و ارتباط با جست‌وجو و گراف دانش را ارائه می‌کنند. انتشار داده با فایل‌های قفل‌شده و ممیزی تکرارپذیر کنترل می‌شود. محتوای پرسش‌نامه، نمره‌گذاری و تشخیص عمداً خارج از محدوده‌اند."
     ),
     outcome: L(
-      "The dated October 2026 audit records 87 reviewed anatomical entities, 70 sourced hierarchy links, and an Assessment registry with four instrument families and five versions. It documents browser checks, data constraints, test coverage and explicitly deferred features.",
-      "ممیزی تاریخ‌دار اکتبر ۲۰۲۶، تعداد ۸۷ موجودیت آناتومی بررسی‌شده، ۷۰ ارتباط سلسله‌مراتبی مستند و فهرست سنجش با چهار خانواده ابزار و پنج نسخه را ثبت کرده است. همچنین آزمون‌های مرورگر، محدودیت داده و موارد موکول‌شده را مشخص کرده است."
+      "The v1.4.0 release records 300 responsive layout checks, 252 focused learner assertions across Chromium, Firefox and WebKit, and 28 sampled axe scans. These are local fixture checks, not production or WCAG certification. The October audit counts below remain historical.",
+      "گزارش نسخه 1.4.0 شامل ۳۰۰ بررسی چیدمان واکنش‌گرا، ۲۵۲ بررسی مسیر یادگیری در سه مرورگر و ۲۸ اسکن نمونه axe است. این آزمون‌ها روی داده محلی هستند و گواهی تولید یا WCAG نیستند. اعداد ممیزی اکتبر تاریخی‌اند."
     ),
     honestLimit: L(
       "This is educational software, not a diagnostic, treatment or scoring tool. The reviewed Brain hierarchy and Persian terminology are incomplete. The public source is viewable for evaluation, but the repository explicitly grants no general open-source license.",
@@ -266,6 +266,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     evidence: [
+      { kind: "audit", label: L("v1.4.0 experience release", "انتشار تجربه کاربری 1.4.0"), description: L("Current release scope and verification limits.", "محدوده نسخه و حدود اعتبارسنجی."), path: "docs/RELEASE_NOTES_v1.4.0.md" },
+      { kind: "test", label: L("Structured v1.4 QA evidence", "شواهد ساختاریافته آزمون 1.4"), description: L("Local fixture, browsers and sampled checks.", "داده آزمایشی محلی، مرورگرها و آزمون‌های نمونه."), path: "docs/ui/EXPERIENCE_ARCHITECTURE_QA_v1.4.0.json" },
       { kind: "audit", label: L("Dated v0.9 release audit", "ممیزی تاریخ‌دار نسخه v0.9"), description: L("Data counts, test gates, known limits and release scope.", "تعداد داده‌ها، گیت‌های تست، محدودیت‌ها و محدوده نسخه."), path: "docs/Psychology_Atlas_v0.9_Final_Release_Audit_2026-10-09.md" },
       { kind: "test", label: L("Global search integration tests", "تست یکپارچه جست‌وجو"), description: L("Scoped API and knowledge graph regression code.", "کد آزمون API و گراف دانش."), path: "backend/atlas/tests_v095_integration.py" },
       { kind: "architecture", label: L("Brain API implementation", "پیاده‌سازی API مغز"), description: L("Reviewed public anatomy resource endpoints.", "نقطه‌های دسترسی عمومی به آناتومی بررسی‌شده."), path: "backend/atlas/brain_views.py" },
@@ -273,8 +275,8 @@ export const caseStudies: CaseStudy[] = [
       { kind: "workflow", label: L("Project CI pipeline", "پایپ‌لاین CI"), description: L("Backend, PostgreSQL, frontend and browser verification jobs.", "بررسی بک‌اند، PostgreSQL، فرانت‌اند و مرورگر."), path: ".github/workflows/ci.yml" },
     ],
     scopeNote: L(
-      "Numbers are from the 9 Oct 2026 release audit, not a live database query. Public repository visibility is not an open-source grant; this is educational, non-diagnostic work.",
-      "اعداد مربوط به ممیزی ۹ اکتبر ۲۰۲۶ هستند و از پایگاه داده زنده استخراج نشده‌اند. عمومی بودن ریپازیتوری مجوز متن‌باز نیست؛ محصول آموزشی و غیرتشخیصی است."
+      "Historical anatomy counts are from the 9 Oct 2026 audit; the v1.4.0 QA counts are separate local fixture checks. No live public deployment is verified. Public repository visibility is not an open-source grant; this is educational, non-diagnostic work.",
+      "اعداد تاریخی آناتومی مربوط به ممیزی ۹ اکتبر هستند؛ آزمون‌های 1.4.0 جداگانه با داده محلی انجام شده‌اند. استقرار عمومی تأیید نشده است. عمومی بودن ریپازیتوری مجوز متن‌باز نیست؛ محصول آموزشی و غیرتشخیصی است."
     ),
   },
   ...extraStudies as CaseStudy[],

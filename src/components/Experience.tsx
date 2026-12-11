@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import content from "@/data/portfolio-content.json";
 import { experiences } from "@/data/resume-data";
 import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/SpotlightCard";
@@ -46,7 +47,7 @@ export function Experience() {
             viewport={{ once: true, margin: "-100px" }}
             className="space-y-6"
           >
-            {experiences.map((exp) => (
+            {experiences.map((exp, index) => (
               <motion.div
                 key={exp.title}
                 variants={item}
@@ -80,6 +81,14 @@ export function Experience() {
                         </li>
                       ))}
                     </ul>
+
+                    <details className="rounded-md border border-border/70 p-3">
+                      <summary className="cursor-pointer text-sm font-semibold">{lang==="fa"?"مسئله، روش و نتیجه":"Problem, approach and result"}</summary>
+                      <dl className="mt-3 space-y-3 text-sm leading-6">
+                        {([["problem","Problem","مسئله"],["role","My responsibility","مسئولیت من"],["approach","Approach","روش اجرا"],["outcome","Outcome and limits","نتیجه و محدودیت"]] as const).map(([key,en,fa])=><div key={key}><dt className="font-semibold">{lang==="fa"?fa:en}</dt><dd className="mt-1 text-muted-foreground">{content.commercialCases[index][key][lang]}</dd></div>)}
+                      </dl>
+                      <a className="mt-3 inline-flex min-h-11 items-center font-semibold text-sm text-primary" href={(lang==="fa"?"/fa":"")+"/commercial/"+content.commercialCases[index].slug+"/"}>{lang==="fa"?"مطالعه موردی":"Read case study"}</a>
+                    </details>
 
                     {exp.metrics && (
                       <div className="ltr-content flex flex-wrap gap-2">
