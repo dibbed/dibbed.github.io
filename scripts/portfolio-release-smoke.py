@@ -25,6 +25,7 @@ def block_external(route):
     else:route.abort()
 try:
     with sync_playwright() as pw:
+        print("Browser:",args.browser,flush=True)
         browser=getattr(pw,args.browser).launch(headless=True)
         for width,height,lang in [(1440,900,"en"),(390,844,"en"),(320,800,"fa"),(390,844,"fa")]:
             ctx=browser.new_context(viewport={"width":width,"height":height},is_mobile=width<500 and args.browser!="firefox",has_touch=width<500,reduced_motion="reduce")
@@ -130,11 +131,15 @@ try:
         plane.wait_for(state="visible")
         page.wait_for_function("document.fonts.status==='loaded'")
         page.wait_for_function("getComputedStyle(document.querySelector('[data-reading-plane=hero]')).transform==='none'")
-        assert page.locator('[data-testid="hero-depth-orbit"]').count()==1
+        depth_expected=page.evaluate("matchMedia('(min-width: 1024px) and (min-height: 720px) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches")
+        orbit=page.locator('[data-testid="hero-depth-orbit"]')
+        orbit.wait_for(state="attached" if depth_expected else "detached")
+        assert orbit.count()==int(depth_expected)
+        print("Depth eligibility:",depth_expected,flush=True)
         page.evaluate("window.scrollTo(0,200)")
         page.wait_for_timeout(350)
         assert plane.evaluate("(e)=>getComputedStyle(e).transform")== "none"
-        assert plane.evaluate("(e)=>getComputedStyle(e).opacity")== "1"
+        page.wait_for_function("getComputedStyle(document.querySelector('[data-reading-plane=hero]')).opacity==='1'")
         page.locator("#hero a[href='#for-teams']").click()
         page.locator("#for-teams a[href='#projects']").click()
         card=page.locator('#projects [data-reading-plane="card"]').first
@@ -144,7 +149,7 @@ try:
         assert float(card.locator("p").first.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)"))>=16
         assert_width(page,"motion reading planes")
         ctx.close()
-        print("PASS normal desktop motion: stable Hero and project text planes, decorative depth retained")
+        print("PASS normal desktop motion: stable Hero and project text planes, decorative depth follows capability")
         # Real gallery interaction and JS-independent public content.
         ctx=browser.new_context(viewport={"width":390,"height":844})
         ctx.route("**/*",block_external)

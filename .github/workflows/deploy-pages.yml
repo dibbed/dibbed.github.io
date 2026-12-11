@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: "pages-${{ github.ref }}"
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -39,6 +39,7 @@ jobs:
         run: npm run test
 
       - name: Build
+        id: build
         run: npm run build
 
       - name: Set up Python for project guides
@@ -49,6 +50,7 @@ jobs:
           cache-dependency-path: requirements-docs.txt
 
       - name: Build searchable guides
+        id: guides
         run: |
           python -m pip install -r requirements-docs.txt pymupdf==1.24.11
           python -m mkdocs build --strict
@@ -61,14 +63,18 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium firefox webkit
+          result=0
           for browser in chromium firefox webkit; do
-            python scripts/portfolio-release-smoke.py --browser "$browser"
+            python scripts/portfolio-release-smoke.py --browser "$browser" || result=1
           done
+          exit "$result"
 
       - name: Route metadata verification
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: python scripts/verify-seo.py
 
       - name: Dependency audit (report)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: |
           mkdir -p quality-reports
           npm audit --json > quality-reports/npm-audit.json || true
@@ -76,12 +82,14 @@ jobs:
           node -e 'for(const p of ["npm-audit","npm-audit-runtime"]){const r=require("./quality-reports/"+p+".json");if(!r.metadata)throw Error("Audit unavailable: "+p);console.log(p,JSON.stringify(r.metadata.vulnerabilities));for(const [n,v] of Object.entries(r.vulnerabilities||{})) console.log(n,v.severity,JSON.stringify(v.fixAvailable));}'
 
       - name: Accessibility and page length audit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: |
           npm pack axe-core@4.10.3 --pack-destination "$RUNNER_TEMP" --silent
           tar -xzf "$RUNNER_TEMP/axe-core-4.10.3.tgz" -C "$RUNNER_TEMP" package/axe.min.js
           python scripts/portfolio-quality.py --axe "$RUNNER_TEMP/package/axe.min.js"
 
       - name: Lighthouse lab measurements
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: |
           mkdir -p quality-reports
           python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
