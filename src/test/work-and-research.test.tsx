@@ -31,6 +31,15 @@ describe("work-first portfolio and reviewed content",()=>{
     expect(screen.getByText(/No general trimming benefit established/)).toBeTruthy();
     expect(screen.getAllByRole("link",{name:"Methods & results"})).toHaveLength(2);
   });
+  it("explains why a whitespace-only project description cannot be submitted",()=>{
+    render(<LanguageProvider><ProjectInquiry/></LanguageProvider>);
+    fireEvent.click(screen.getByText("Prepare a project inquiry"));
+    fireEvent.change(screen.getByLabelText(/Service/),{target:{value:"Backend & SaaS"}});
+    fireEvent.change(screen.getByLabelText(/Project goal and scope/),{target:{value:"   "}});
+    fireEvent.click(screen.getByRole("button",{name:"Prepare message"}));
+    expect(screen.getByRole("alert")).toHaveTextContent("Please describe your project");
+    expect(screen.queryByRole("link",{name:"Open email draft"})).toBeNull();
+  });
   it("prepares a draft without sending or storing inquiry data",()=>{
     render(<LanguageProvider><ProjectInquiry/></LanguageProvider>);
     fireEvent.click(screen.getByText("Prepare a project inquiry"));

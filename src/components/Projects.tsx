@@ -95,7 +95,7 @@ export function Projects({
   );
 
   return (
-    <section id="projects" className="scroll-mt-24 px-4 py-14 sm:py-24">
+    <section id="projects" className="scroll-mt-24 px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-5xl">
           <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
             <a href={lang==="fa"?"/fa/try/":"/try/"} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10 focus-visible:outline focus-visible:outline-2">
@@ -115,7 +115,7 @@ export function Projects({
         </motion.h2>
 
         {/* Interactive Filter Bar & Quick Search */}
-        <div className="mb-10 flex flex-col gap-3 rounded-xl border border-border/60 bg-card/55 p-3.5 backdrop-blur-sm md:flex-row md:items-center md:justify-between">
+        <div className="mb-5 flex flex-col gap-3 rounded-xl border border-border/60 bg-card/55 p-3.5 backdrop-blur-sm md:flex-row md:items-center md:justify-between">
           <div
             className="mobile-filter-rail -mx-1 flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
             role="group"
@@ -177,7 +177,7 @@ export function Projects({
 
         {/* Five products, one concise responsive card per project. */}
         {!isFiltered && featuredProjects.length > 0 && (
-          <div className="mb-10">
+          <div className="mb-5">
             <h2 className="mb-4 text-xl font-bold">{lang === "fa" ? "پروژه‌های شاخص" : "Featured products"}</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {featuredProjects.map((p, index) => (

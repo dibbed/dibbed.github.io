@@ -3,7 +3,7 @@ import { useLanguage } from "@/i18n/use-language";
 import { translations } from "@/i18n/translations";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { getResumeUrl } from "@/lib/utils";
-import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
+import { visitPortfolioSection } from "@/lib/portfolio-navigation";
 import { Command, FileDown, Languages, Moon, Search, Sun, Terminal, Zap } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -22,23 +22,17 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
     { label: t(translations.nav.projects), href: "#projects" },
     { label: t(translations.nav.skills), href: "#skills" },
     { label: t(translations.nav.experience), href: "#experience" },
-    { label: t(translations.nav.education), href: "#education" },
+    { label: lang === "fa" ? "پژوهش" : "Research", href: "#research" },
     { label: t(translations.nav.contact), href: "#contact" },
   ];
 
   const scrollTo = (href: string) => {
-    navigateToPortfolioSection(href.slice(1), isLightweight ? "auto" : "smooth");
+    visitPortfolioSection(href.slice(1), isLightweight ? "auto" : "smooth");
   };
 
   const openCommandPalette = onOpenCommandPalette;
 
-  const switchLanguage = () => {
-    toggleLang();
-    const next = lang === "en" ? "/fa/" : "/";
-    if (window.location.pathname === "/" || window.location.pathname === "/fa/" || window.location.pathname === "/fa") {
-      window.history.replaceState({}, "", next + window.location.search + window.location.hash);
-    }
-  };
+  const switchLanguage = toggleLang;
 
   const toggleColorTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");

@@ -1,3 +1,4 @@
+import { beforeEach } from "vitest";
 import "@testing-library/jest-dom";
 
 Object.defineProperty(window, "matchMedia", {
@@ -44,3 +45,5 @@ Object.defineProperty(globalThis, "ResizeObserver", {
 });
 
 HTMLElement.prototype.scrollIntoView = function () {};
+
+beforeEach(() => { window.history.replaceState({}, "", "/"); });

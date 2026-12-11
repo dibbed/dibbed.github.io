@@ -4,14 +4,13 @@ import { ArrowUpRight, BriefcaseBusiness, Code2, Mail, Server, Workflow } from "
 import content from "@/data/portfolio-content.json";
 import { caseStudyUrl } from "@/data/case-studies";
 import { useLanguage } from "@/i18n/use-language";
-import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
+import { visitPortfolioSection } from "@/lib/portfolio-navigation";
 
 const icons = [Server, Code2, BriefcaseBusiness, Workflow];
 const action = "inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 function jump(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
   event.preventDefault();
-  window.history.pushState({}, "", "#" + id);
-  navigateToPortfolioSection(id, "auto");
+  visitPortfolioSection(id, "auto");
 }
 
 export function HiringTrail() {
@@ -20,7 +19,7 @@ export function HiringTrail() {
   const email = content.profile.email;
   const proposal = "mailto:" + email + "?subject=" + encodeURIComponent(fa ? "درخواست همکاری" : "Project inquiry") + "&body=" + encodeURIComponent(fa ? "سلام علی،\n\nموضوع پروژه:\nهدف و امکانات موردنیاز:\nزمان‌بندی تقریبی:\nراه ارتباط:" : "Hi Ali,\n\nProject goal:\nScope and existing stack:\nEstimated timeline:\nPreferred contact:");
   return (
-    <section id="for-teams" className="scroll-mt-24 px-4 py-10 sm:py-14" aria-labelledby="work-heading">
+    <section id="for-teams" className="scroll-mt-24 px-4 py-8 sm:py-12" aria-labelledby="work-heading">
       <div className="mx-auto max-w-5xl">
         <p className="font-mono text-xs font-semibold tracking-widest text-primary">{fa ? "آماده همکاری" : "// AVAILABLE FOR WORK"}</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -30,40 +29,48 @@ export function HiringTrail() {
           </div>
           <a className={action + " bg-primary text-primary-foreground"} href={proposal}><Mail className="h-4 w-4" aria-hidden="true"/>{fa ? "گفت‌وگو درباره پروژه" : "Discuss a project"}</a>
         </div>
-        <div className="mt-6 grid gap-3 min-[375px]:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-2 min-[375px]:grid-cols-2 lg:grid-cols-4">
           {content.services.map((service, i) => {const Icon=icons[i];return <article key={service.title.en} className="min-w-0 rounded-xl border border-border/70 bg-card/60 p-3 sm:p-4">
             <Icon className="mb-3 h-5 w-5 text-primary" aria-hidden="true"/>
             <h3 className="text-base font-semibold">{service.title[lang]}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{service.description[lang]}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.description[lang]}</p>
           </article>})}
         </div>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
-          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-3">
             <h3 className="font-bold">{fa ? "استخدام" : "Hire me"}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{fa ? "رزومه متناسب با موقعیت شغلی را دانلود کنید و نمونه‌کارهای فنی را بررسی کنید." : "Choose the CV that fits your role and review the engineering work behind it."}</p>
-            <a href="#resumes" className={action + " mt-2 border border-border"}>{fa ? "انتخاب رزومه" : "Choose a CV"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+            <a href="#resumes" onClick={e=>jump(e,"resumes")} className={action + " mt-2 border border-border"}>{fa ? "انتخاب رزومه" : "Choose a CV"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
           </article>
-          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-3">
             <h3 className="font-bold">{fa ? "سفارش پروژه" : "Start a project"}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{fa ? "درباره مسئله‌ای که می‌خواهید حل کنید، امکانات موردنیاز و زمان‌بندی صحبت کنیم." : "Tell me what you need to build or improve, including your goals, scope and timeline."}</p>
             <a href="#project-inquiry" onClick={e=>{ const inquiry=document.getElementById("project-inquiry"); if(inquiry instanceof HTMLDetailsElement) inquiry.open=true; jump(e,"project-inquiry"); }} className={action + " mt-2 border border-border"}>{fa?"آماده‌سازی درخواست":"Prepare an inquiry"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
           </article>
-          <article className="rounded-xl border border-primary/30 bg-card/70 p-4">
+          <article className="rounded-xl border border-primary/30 bg-card/70 p-3">
             <h3 className="font-bold">{fa ? "استفاده از پروژه‌ها" : "Use my projects"}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{fa ? "پروژه‌های عمومی را امتحان کنید، نمونه‌ها را ببینید و از راهنماهای نصب استفاده کنید." : "Try the public projects, view real demos and follow their setup guides."}</p>
             <a href="#projects" onClick={e=>jump(e,"projects")} className={action + " mt-2 border border-border"}>{fa ? "مشاهده پروژه‌ها" : "Explore projects"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
           </article>
         </div>
         <ProjectInquiry />
-        <p className="mt-4 text-[15px] leading-7 text-muted-foreground">{fa?"روند همکاری: ابتدا مسئله و محدوده را مشخص می‌کنیم، درباره زمان‌بندی و خروجی توافق می‌کنیم و سپس پیاده‌سازی را مرحله‌به‌مرحله پیش می‌بریم.":"How I work: clarify the problem, agree on scope and deliverables, build in stages, and review the result together."}</p>
+        <details className="mt-3 rounded-lg border border-border/70 bg-card/50 px-4 py-3">
+          <summary className="cursor-pointer font-semibold">{fa?"روند همکاری و خروجی پروژه":"How we work together & what you receive"}</summary>
+          <div className="mt-3 space-y-3 text-sm leading-7 text-muted-foreground">
+            <ol className="list-decimal space-y-1 ps-5">
+              {(fa?["شناخت مسئله و بررسی سیستم موجود","توافق درباره محدوده، زمان‌بندی و معیار پذیرش","توسعه مرحله‌ای و بررسی خروجی","تحویل، مستندات و توافق درباره پشتیبانی"]:["Understand the problem and existing system","Agree on scope, timeline and acceptance criteria","Build in stages and review working results","Deliver, document and agree on support"]).map(x=><li key={x}>{x}</li>)}
+            </ol>
+            <p>{fa?"بسته به قرارداد: سورس و راهنمای نصب، مستندات API، تست‌های مرتبط، راهنمای استقرار و تحویل فنی. محدوده پشتیبانی و مالکیت پیش از شروع توافق می‌شود.":"Depending on the agreed scope: source code, setup notes, API documentation, relevant tests, deployment instructions and a technical handover. Support and ownership are agreed before work starts."}</p>
+          </div>
+        </details>
         <a href="#experience" onClick={e=>jump(e,"experience")} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">{fa?"نمونه‌های مهندسی تجاری":"See commercial engineering examples"} <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
         <div id="resumes" className="mt-6 scroll-mt-24 rounded-xl border border-border/70 bg-card/40 p-4 sm:p-5">
           <h3 className="font-semibold">{fa ? "رزومه‌ها" : "Download a role-specific CV"}</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {content.resumes.map(cv=><a key={cv.key} href={"/"+cv.file} download={"Ali_Khalili_"+cv.key+"_CV.pdf"} className="rounded-lg border border-border px-3 py-3 hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
-              <span className="block text-sm font-semibold text-primary">{cv.title[lang]}</span>
-              <span className="mt-1 block text-sm leading-6 text-muted-foreground">{cv.description[lang]}</span>
-            </a>)}
+            {content.resumes.map(cv=><div key={cv.key} className="rounded-lg border border-border px-3 py-2">
+              <a href={"/"+cv.file} download={"Ali_Khalili_"+cv.key+"_CV.pdf"} className="block min-h-11 rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary">
+                {cv.title[lang]} <span className="text-xs text-muted-foreground">PDF</span>
+                <span className="mt-1 block text-xs font-normal leading-5 text-muted-foreground">{cv.description[lang]}</span>
+              </a>
+              <a href={"/"+cv.file.replace(/\.pdf$/,".txt")} aria-label={(fa?"نسخه متنی ":"Plain text version ")+cv.key} className="inline-flex min-h-11 items-center text-xs font-medium text-primary underline">{fa?"نسخه متنی":"Plain text"}</a>
+            </div>)}
           </div>
         </div>
         <details className="mt-4 rounded-lg border border-border/60 px-4 py-3">

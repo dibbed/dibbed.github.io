@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/i18n/use-language";
-import { mustPrepareSection, PREPARE_SECTION_NAVIGATION } from "@/lib/portfolio-navigation";
+import { mustPrepareSection, PREPARE_SECTION_NAVIGATION, readPortfolioHash } from "@/lib/portfolio-navigation";
 
 interface DeferredSectionProps {
   id: string;
@@ -12,7 +12,7 @@ interface DeferredSectionProps {
 
 function targetsSection(id: string): boolean {
   if (typeof window === "undefined") return false;
-  const hash = decodeURIComponent(window.location.hash.slice(1));
+  const hash = readPortfolioHash(window.location.hash);
   return hash === id || (id === "projects" && hash.startsWith("project-"));
 }
 

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { DeferredSection } from "@/components/DeferredSection";
 import {
-  mustPrepareSection, navigateToPortfolioSection, PREPARE_SECTION_NAVIGATION,
+  mustPrepareSection, navigateToPortfolioSection, PREPARE_SECTION_NAVIGATION, readPortfolioHash, visitPortfolioSection,
 } from "@/lib/portfolio-navigation";
 
 beforeEach(() => {
@@ -44,6 +44,17 @@ describe("reliable scrolling with deferred content", () => {
     expect(mustPrepareSection("skills", "project-tenantrag")).toBe(false);
     expect(mustPrepareSection("projects", "project-tenantrag")).toBe(true);
     expect(mustPrepareSection("education", "github-activity")).toBe(false);
+  });
+
+  it("ignores malformed hashes and preserves valid section URLs", () => {
+    expect(readPortfolioHash("#%ZZ")).toBe("");
+    expect(readPortfolioHash("#project-tenantrag")).toBe("project-tenantrag");
+    expect(mustPrepareSection("projects", "project-inquiry")).toBe(false);
+    window.history.replaceState({}, "", "/");
+    visitPortfolioSection("hero");
+    expect(window.location.hash).toBe("#hero");
+    window.history.replaceState({}, "", "/#%ZZ");
+    expect(() => renderDeferredSections()).not.toThrow();
   });
 
   it("loads previous sections along with the destination to avoid shifting the target", () => {

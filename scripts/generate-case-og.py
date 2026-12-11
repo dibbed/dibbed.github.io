@@ -24,40 +24,53 @@ foot_font = font("segoeuib.ttf", 24)
 mono_font = font("consola.ttf", 25)
 
 cards = [
-    {"slug":"computerpilot-mcp","name":"ComputerPilot MCP","headline":["Reliable developer automation","with recovery safeguards"],"category":"DEVELOPER TOOLS / MCP","accent":(36,197,160),"symbol":"<>"},
+    {"slug":"computerpilot-mcp","name":"ComputerPilot MCP","headline":["Developer automation","with controlled execution"],"category":"MCP / DEVELOPER TOOLS","accent":(36,197,160),"symbol":"<>"},
     {"slug":"tenant-rag","name":"TenantRAG","headline":["Multi-tenant retrieval","with explicit security boundaries"],"category":"PYTHON / FASTAPI / RAG","accent":(94,200,232),"symbol":"{}"},
-    {"slug":"psychology-atlas","name":"Psychology Atlas","headline":["Persian-first psychology learning","with scientific attribution"],"category":"DJANGO / NEXT.JS / RESEARCH","accent":(179,151,246),"symbol":"[]"},
+    {"slug":"psychology-atlas","name":"Psychology Atlas","headline":["Persian-first psychology learning","with scientific attribution"],"category":"EDUCATION / RESEARCH","accent":(179,151,246),"symbol":"[]"},
+    {"slug":"ttskit","name":"TTSKit","headline":["Multilingual speech SDK","with offline Persian synthesis"],"category":"PYTHON / SPEECH SDK","accent":(36,197,160),"symbol":"~"},
+    {"slug":"telegram-voice-streamer","name":"Telegram Voice Streamer","headline":["Self-hosted media streaming","queue isolation and recovery"],"category":"ASYNC PYTHON / MEDIA","accent":(94,200,232),"symbol":">>"},
+    {"slug":"service-platform","name":"Service management","headline":["Subscription lifecycle","and external provisioning"],"category":"COMMERCIAL ENGINEERING","accent":(36,197,160),"symbol":"{}"},
+    {"slug":"transactional-workflows","name":"Transactional workflows","headline":["Order management, permissions","and consistent state transitions"],"category":"COMMERCIAL ENGINEERING","accent":(94,200,232),"symbol":"<>"},
+    {"slug":"operational-reliability","name":"Operational reliability","headline":["Scheduling, process coordination","and recovery-oriented design"],"category":"COMMERCIAL ENGINEERING","accent":(36,197,160),"symbol":"~"},
+    {"slug":"rt-retest-transfer-research","name":"RT Retest Transfer","headline":["Reaction-time scoring","and test-retest agreement"],"category":"EXPLORATORY RESEARCH","accent":(179,151,246),"symbol":"[]"},
+    {"slug":"adhd-rt-clustering-public","name":"ADHD RT Clustering","headline":["Context-conditioned response","sequence analysis"],"category":"EXPLORATORY RESEARCH","accent":(179,151,246),"symbol":"[]"},
 ]
+
+def fitted(draw, value, face, size, maximum):
+    while size>24:
+        f=font(face,size)
+        if draw.textlength(value,font=f)<=maximum: return f
+        size-=2
+    return font(face,24)
 
 def blend(a,b,t):
     return tuple(round(a[i]*(1-t)+b[i]*t) for i in range(3))
 
 for card in cards:
-    im=Image.new("RGB",(W,H))
-    px=im.load()
+    small=Image.new("RGB",(W//4,H//4))
+    px=small.load()
     bg1=(6,13,25); bg2=(13,30,42)
-    for y in range(H):
-        for x in range(W):
-            t=min(1,(x/W*.32+y/H*.68))
+    for y in range(small.height):
+        for x in range(small.width):
+            t=min(1,(x/small.width*.32+y/small.height*.68))
             color=blend(bg1,bg2,t)
-            # Soft illumination on the right, never behind small text
-            dist=math.hypot((x-970)/610,(y-295)/480)
-            glow=max(0,1-dist)*.19
-            px[x,y]=blend(color,card["accent"],glow)
+            dist=math.hypot((x*4-970)/610,(y*4-295)/480)
+            px[x,y]=blend(color,card["accent"],max(0,1-dist)*.19)
+    im=small.resize((W,H),Image.Resampling.BICUBIC)
     d=ImageDraw.Draw(im)
     # Quiet technical grid and circuit marks
     for x in range(690,1200,60):
         d.line((x,0,x,H),fill=(21,42,51),width=1)
     for y in range(45,630,60):
         d.line((690,y,1200,y),fill=(21,42,51),width=1)
-    d.rounded_rectangle((58,57,385,107),radius=20,outline=card["accent"],width=2,fill=(13,30,39))
+    d.rounded_rectangle((58,57,83+int(d.textlength(card["category"],font=tag_font))+24,107),radius=20,outline=card["accent"],width=2,fill=(13,30,39))
     d.text((83,71),card["category"],font=tag_font,fill=card["accent"])
-    d.text((62,163),card["name"],font=name_font,fill=(246,251,254),stroke_width=0)
+    d.text((62,163),card["name"],font=fitted(d,card["name"],"segoeuib.ttf",80,850),fill=(246,251,254),stroke_width=0)
     for i,line in enumerate(card["headline"]):
         d.text((65,290+i*54),line,font=body_font,fill=(179,205,213))
     d.line((63,520,1137,520),fill=(64,91,101),width=2)
     d.text((63,550),"ALI KHALILI",font=foot_font,fill=(246,251,254))
-    d.text((268,550),"Python Backend & Systems Automation",font=mono_font,fill=(148,175,184))
+    d.text((268,550),"Python Backend | AI & Automation",font=mono_font,fill=(148,175,184))
     # A distinctive right-hand terminal tile, not a large decorative screenshot
     d.rounded_rectangle((955,85,1136,264),radius=27,fill=(12,38,44),outline=card["accent"],width=3)
     d.text((984,134),card["symbol"],font=name_font,fill=card["accent"])

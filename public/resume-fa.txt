@@ -1,0 +1,36 @@
+علی خلیلی
+Python Backend Engineer | AI & Automation
+Gorgan, Iran
+ali0.0kh1380@gmail.com
+https://dibbed.github.io/
+https://github.com/dibbed
+https://t.me/dibbed
+من علی خلیلی‌ام؛ توسعه‌دهنده پایتون و دانشجوی روان‌شناسی. سیستم‌های بک‌اند، ربات‌ها و ابزارهای هوش مصنوعی می‌سازم و روی حل مسئله‌های واقعی کسب‌وکار، پایداری نرم‌افزار و شناخت انسان کار می‌کنم.
+تجربه مستقل و فریلنسری
+بک‌اند ثبت سفارش، تمدید، تغییر پلن و راه‌اندازی سرویس را پیاده کردم؛ با بررسی وضعیت واقعی سرویس و تلاش مجدد محدود برای مدیریت پاسخ‌های نامطمئن API.
+گردش‌کار چندمرحله‌ای اعتبارسنجی، تأیید و مدیریت سفارش را با تراکنش PostgreSQL، کنترل دسترسی مبتنی بر نقش و ثبت سوابق طراحی کردم.
+سرویس‌های زمان‌بندی‌شده را با تجمیع عملیات Redis، بازاستفاده اتصال دیتابیس و حذف خواندن‌های تکراری بهینه کردم؛ همچنین هماهنگی پردازه، بازیابی و پاک‌سازی را پیاده کردم.
+پروژه‌های منتخب
+TenantRAG
+بازیابی اسناد فارسی و انگلیسی با FastAPI، جداسازی داده مشتریان و کنترل دسترسی ردیفی PostgreSQL.
+Telegram Voice Streamer
+پخش خودمیزبان تلگرام؛ صف تراکنشی، مدیریت حساب کمکی، جداسازی PostgreSQL و Redis و بازیابی Worker.
+ComputerPilot MCP
+ابزار MCP برای کار دستیارهای هوشمند با فایل، کد، مرورگر و ویندوز؛ با کنترل اجرا و بازیابی وظایف.
+TTSKit
+SDK پایتون برای تبدیل متن به گفتار؛ شامل Piper فارسی آفلاین، اعتبارسنجی مدل و کش.
+مهارت‌های فنی
+Python | asyncio | FastAPI | Django/DRF | REST APIs | SQLAlchemy | Alembic | pytest
+PostgreSQL | Redis | MongoDB | SQLite | RAG | vector retrieval
+MCP | Playwright | Telegram/MTProto | FFmpeg | Docker | Linux | GitHub Actions
+React | TypeScript | Next.js
+تحصیلات
+کارشناسی روان‌شناسی (در حال تحصیل) | دانشگاه آزاد اسلامی، گرگان
+کاردانی کامپیوتر (فارغ‌التحصیل) | دانشگاه آزاد اسلامی، گرگان
+تاریخ بررسی: 2026-12-12
+
+پیوند پروژه‌ها
+TenantRAG: https://github.com/dibbed/tenant-rag
+Telegram Voice Streamer: https://github.com/dibbed/telegram-voice-streamer
+ComputerPilot MCP: https://github.com/dibbed/computerpilot-mcp
+TTSKit: https://github.com/dibbed/TTSKit-multi-engine-tts

@@ -6,7 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Research } from "@/components/Research";
 import { HiringTrail } from "@/components/HiringTrail";
 import { DeferredSection } from "@/components/DeferredSection";
-import { CinematicShowcase } from "@/components/CinematicShowcase";
+import { OptionalShowcase } from "@/components/OptionalShowcase";
 import { ScrollStage } from "@/components/ScrollStage";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { MatrixRain } from "@/components/MatrixRain";
@@ -18,7 +18,7 @@ import { translations } from "@/i18n/translations";
 import { projectAnchor } from "@/lib/project-links";
 import { projects } from "@/data/resume-data";
 import { shouldSkipIntro } from "@/lib/mobile-ux";
-import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
+import { navigateToPortfolioSection, readPortfolioHash, visitPortfolioSection } from "@/lib/portfolio-navigation";
 
 // Command UIs and their dependencies are loaded only on first use.
 const CommandPalette = lazy(() => import("@/components/CommandPalette").then((m) => ({ default: m.CommandPalette })));
@@ -81,8 +81,8 @@ const Index = () => {
   useEffect(() => {
     if (!booted) return;
     const scrollToHash = () => {
-      if (!window.location.hash.startsWith("#")) return;
-      const anchor = decodeURIComponent(window.location.hash.slice(1));
+      if (!window.location.hash.startsWith("#")) { navigateToPortfolioSection("hero", "auto"); return; }
+      const anchor = readPortfolioHash(window.location.hash);
       const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact", "research", "resumes", "project-inquiry"];
       const sharedProject = projects.some((project) => projectAnchor(project.name) === anchor);
       if (!sections.includes(anchor) && !sharedProject) return;
@@ -92,9 +92,11 @@ const Index = () => {
     // Direct links must hydrate all preceding chunks before final positioning.
     const frame = window.requestAnimationFrame(scrollToHash);
     window.addEventListener("hashchange", scrollToHash);
+    window.addEventListener("popstate", scrollToHash);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", scrollToHash);
+      window.removeEventListener("popstate", scrollToHash);
     };
   }, [booted]);
 
@@ -131,7 +133,7 @@ const Index = () => {
     (projectName: string) => {
       setProjectFilter("All");
       setProjectSearch(projectName);
-      navigateToPortfolioSection("projects", isLightweight ? "auto" : "smooth");
+      visitPortfolioSection("projects", isLightweight ? "auto" : "smooth");
     },
     [isLightweight]
   );
@@ -183,7 +185,7 @@ const Index = () => {
         <main id="main-content" tabIndex={-1} className="relative">
           <Hero />
           <HiringTrail />
-          <DeferredSection id="projects" label="Projects" minHeight={1700} rootMargin="1800px 0px">
+          <DeferredSection id="projects" label="Projects" minHeight={1250} rootMargin="1800px 0px">
             <ScrollStage>
               <Projects
                 activeFilter={projectFilter}
@@ -193,20 +195,20 @@ const Index = () => {
               />
             </ScrollStage>
           </DeferredSection>
-          <DeferredSection id="experience" label="Experience" minHeight={800}>
+          <DeferredSection id="experience" label="Experience" minHeight={480}>
             <ScrollStage><Experience /></ScrollStage>
           </DeferredSection>
-          <CinematicShowcase />
+          <OptionalShowcase />
           <DeferredSection id="research" label="Research" minHeight={480}>
             <Research />
           </DeferredSection>
-          <DeferredSection id="skills" label="Technical Skills" minHeight={900}>
+          <DeferredSection id="skills" label="Technical Skills" minHeight={440}>
             <ScrollStage><Skills onFilterProjects={handleFilterProjectsFromMap} /></ScrollStage>
           </DeferredSection>
-          <DeferredSection id="github-activity" label="GitHub activity" minHeight={500}>
+          <DeferredSection id="github-activity" label="GitHub activity" minHeight={100}>
             <ScrollStage><GitHubActivity /></ScrollStage>
           </DeferredSection>
-          <DeferredSection id="education" label="Education" minHeight={440}>
+          <DeferredSection id="education" label="Education" minHeight={280}>
             <ScrollStage><Education /></ScrollStage>
           </DeferredSection>
           <DeferredSection id="contact" label="Contact" minHeight={420}>

@@ -1,0 +1,55 @@
+ALI KHALILI
+AI INFRASTRUCTURE & PYTHON ENGINEER
+Gorgan, Iran                ali0.0kh1380@gmail.com
+github.com/dibbed               dibbed.github.io                t.me/dibbed
+
+Python developer building tools that connect AI to real software and data: MCP computer-use tools,
+tenant-scoped retrieval and multilingual speech synthesis. Focused on controlled execution, isolation
+and reproducible evaluation.
+
+INDEPENDENT / FREELANCE ENGINEERING
+
+-  Built subscription backends covering order creation, renewals, plan changes and external provisioning;
+  added state verification and bounded retries to handle ambiguous API responses.
+- Designed multi-step verification, approval and order-management workflows using PostgreSQL
+   transactions, role-based checks and audit records.
+- Improved scheduled services through Redis batching, database connection reuse and reduced
+  redundant reads; implemented process coordination, restart recovery and cleanup.
+
+SELECTED PROJECTS
+ComputerPilot MCP
+Built MCP tooling for files, code, browsers and Windows desktop automation; implemented
+SQLite-backed durable jobs, execution controls and recoverable workflows.
+TenantRAG
+Designed tenant-scoped retrieval using FastAPI, PostgreSQL 17 row-level security, isolated vector
+stores/caches and English/Persian evaluation.
+TTSKit
+Published a Python speech SDK with offline Persian Piper synthesis, verified model downloads,
+process-safe caching and optional HTTP/Telegram integrations.
+CLI Orchestrator
+Implemented structured AI coding CLI delegation with JSON contracts, bounded subprocess output and
+explicit failure handling.
+
+TECHNICAL SKILLS
+
+Python | asyncio | FastAPI | Django/DRF | REST APIs | SQLAlchemy | Alembic | pytest
+PostgreSQL | Redis | MongoDB | SQLite | RAG | vector retrieval
+MCP | Playwright | Telegram/MTProto | FFmpeg | Docker | Linux | GitHub Actions
+React | TypeScript | Next.js
+EDUCATION
+
+Bachelor's in Psychology (in progress) - Islamic Azad University, Gorgan
+Associate Degree in Computer Studies (completed) - Islamic Azad University, Gorgan
+Persian: native | English: technical documentation and communication
+
+
+
+
+
+ALI KHALILI  | Reviewed 2026-12-12
+
+Project links
+ComputerPilot MCP: https://github.com/dibbed/computerpilot-mcp
+TenantRAG: https://github.com/dibbed/tenant-rag
+TTSKit: https://github.com/dibbed/TTSKit-multi-engine-tts
+CLI Orchestrator: https://github.com/dibbed/cli-orchestrator

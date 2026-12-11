@@ -16,7 +16,7 @@ export function Contact() {
   const { isLightweight } = useLightweightMode();
 
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-border/40 px-4 py-14 sm:py-16">
+    <footer id="contact" className="scroll-mt-24 border-t border-border/40 px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-4xl text-center">
         <motion.h2
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
@@ -67,7 +67,8 @@ export function Contact() {
           </div>
         </motion.div>
 
-        <p className="mt-12 font-mono text-xs text-muted-foreground/70">
+        <p className="mt-6 font-semibold">Evolve or Repeat.</p>
+        <p className="mt-4 font-mono text-xs text-muted-foreground/70">
           {t({
             en: translations.contact.copyright.en(new Date().getFullYear()),
             fa: translations.contact.copyright.fa(new Date().getFullYear()),

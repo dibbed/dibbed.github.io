@@ -2,3 +2,7 @@
 public/try/examples.json text eol=lf
 public/try/provenance.json text eol=lf
 public/try/*.mp3 binary
+
+# Preserve source-backed media bytes and stable CV text hashes.
+/public/showcase/cli-mock-run.txt -text
+/public/resume*.txt text eol=lf
