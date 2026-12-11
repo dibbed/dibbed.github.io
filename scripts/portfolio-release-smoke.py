@@ -100,6 +100,30 @@ try:
             assert not errors,errors
             print(f"PASS {lang}: 5 case studies, 2 research and 3 commercial routes")
             ctx.close()
+        # Test the actual desktop motion path, not only reduced-motion mode.
+        ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
+        ctx.route("**/*",block_external)
+        page=ctx.new_page()
+        page.goto(base+"/",wait_until="domcontentloaded")
+        plane=page.locator('[data-reading-plane="hero"]')
+        plane.wait_for(state="visible")
+        page.wait_for_function("document.fonts.status==='loaded'")
+        page.wait_for_function("getComputedStyle(document.querySelector('[data-reading-plane=hero]')).transform==='none'")
+        assert page.locator('[data-testid="hero-depth-orbit"]').count()==1
+        page.evaluate("window.scrollTo(0,200)")
+        page.wait_for_timeout(350)
+        assert plane.evaluate("(e)=>getComputedStyle(e).transform")== "none"
+        assert plane.evaluate("(e)=>getComputedStyle(e).opacity")== "1"
+        page.locator("#hero a[href='#for-teams']").click()
+        page.locator("#for-teams a[href='#projects']").click()
+        card=page.locator('#projects [data-reading-plane="card"]').first
+        card.wait_for(state="visible")
+        card.hover()
+        assert card.evaluate("(e)=>getComputedStyle(e).transform")== "none"
+        assert float(card.locator("p").first.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)"))>=16
+        assert_width(page,"motion reading planes")
+        ctx.close()
+        print("PASS normal desktop motion: stable Hero and project text planes, decorative depth retained")
         # Real gallery interaction and JS-independent public content.
         ctx=browser.new_context(viewport={"width":390,"height":844})
         ctx.route("**/*",block_external)

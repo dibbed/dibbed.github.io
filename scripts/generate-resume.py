@@ -6,7 +6,7 @@ Install: pip install pymupdf playwright; python -m playwright install chromium.
 No employer names, client identities, employment dates or metrics are invented.
 """
 from pathlib import Path
-import argparse, hashlib, html, json
+import argparse, base64, hashlib, html, json
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +49,7 @@ def section(p,label,y):
 
 def bullet(p,s,y):
     text(p,M+1,y,"-",10,color=ACC)
-    return para(p,s,y,M+12,10.6,14.4)+4
+    return para(p,s,y,M+12,11,15)+5
 
 def english(cfg):
     key=cfg["key"]; doc=fitz.open();p=doc.new_page(width=W,height=H)
@@ -66,9 +66,9 @@ def english(cfg):
     p.draw_line((M,124),(W-M,124),color=RULE,width=.8)
     y=145
     summary={
-      "backend":"Python backend and automation developer building asynchronous services, APIs, SaaS workflows and reliable operational tooling. Open to full-time and freelance work.",
-      "ai":"Python engineer building local-first MCP tooling, tenant-aware retrieval, multilingual speech SDKs and agent automation. Focused on reliable execution and reproducible evaluation.",
-      "research":"Psychology student exploring cognitive-task scoring, reaction-time reliability and behavioral sequences through reproducible secondary-data analysis and research software. Exploratory work; not peer reviewed."
+      "backend":"Python backend developer with independent client work in subscription services, order workflows, Telegram systems and operational automation. Experienced with asynchronous Python, SQL databases and Redis. Open to full-time and freelance roles.",
+      "ai":"Python developer building tools that connect AI to real software and data: MCP computer-use tools, tenant-scoped retrieval and multilingual speech synthesis. Focused on controlled execution, isolation and reproducible evaluation.",
+      "research":"Psychology student combining cognitive measurement with Python-based analysis. My research examines how reaction-time scoring and response sequences affect interpretation of behavioral data. Exploratory work; not peer reviewed."
     }[key]
     y=para(p,summary,y,size=11,leading=15.8)+9
     if key!="research":
@@ -84,12 +84,12 @@ def english(cfg):
         project=PROJECTS[name]
         text(p,M,y,name,12,True,ACC,url="https://github.com/dibbed/"+project["repo"])
         y+=17
-        y=para(p,project["cv"],y,size=10.7,leading=14.9)+7
+        y=para(p,project["cv"],y,size=11,leading=15.3)+8
     y+=2
     y=section(p,"Technical skills",y)
     groups=["backend","data","systems","frontend"] if key!="research" else ["backend","data"]
     for group in groups:
-        y=para(p,DATA["skills"][group],y,size=10.3,leading=14.4)
+        y=para(p,DATA["skills"][group],y,size=10.5,leading=14.7)
     if key=="research": y=para(p,"Reaction-time analysis | reproducibility | reliability estimation",y,size=9.5)
     y+=7
     y=section(p,"Education",y)
@@ -106,12 +106,16 @@ def english(cfg):
 def persian(cfg):
     from playwright.sync_api import sync_playwright
     esc=html.escape
-    project_html="".join(f'<div class="project"><a dir="ltr" href="https://github.com/dibbed/{esc(PROJECTS[n]["repo"])}">{esc(n)}</a><p>{esc(PROJECTS[n]["summary"]["fa"])}</p></div>' for n in cfg["projects"])
+    project_html="".join(f'<div class="project"><a dir="ltr" href="https://github.com/dibbed/{esc(PROJECTS[n]["repo"])}">{esc(n)}</a><p>{esc(PROJECTS[n].get("cvFa", PROJECTS[n]["summary"]["fa"]))}</p></div>' for n in cfg["projects"])
     exp_html="".join(f'<li>{esc(e["description"]["fa"])}</li>' for e in DATA["experience"])
     edu_html="".join(f'<p>{esc(e["fa"])} | {esc(e["institutionFa"])}</p>' for e in DATA["education"])
     skills_html="".join(f'<p dir="ltr" class="skills">{esc(v)}</p>' for v in DATA["skills"].values())
+    # Use the same reviewed OFL assets as the website; no OS/network font dependency.
+    font_dir=PUBLIC/"fonts"
+    latin=base64.b64encode((font_dir/"vazirmatn-latin-wght-normal.woff2").read_bytes()).decode()
+    arabic=base64.b64encode((font_dir/"vazirmatn-arabic-wght-normal.woff2").read_bytes()).decode()
     page_html=f'''<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>Ali Khalili | Persian CV</title>
-<style>@page{{size:A4;margin:13mm 16mm}}*{{box-sizing:border-box}}body{{font-family:Vazirmatn,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:10.8pt;color:#1b2736;line-height:1.55}}h1{{font-size:23pt;margin:0;color:#142337}}h2{{font-size:12pt;color:#075e74;border-bottom:1px solid #d6e0e6;margin:11px 0 5px;padding-bottom:2px}}p{{margin:3px 0}}a{{color:#075e74;text-decoration:none}}ul{{margin:4px 0;padding-right:18px}}li{{margin:4px 0}}.contact{{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 15px;font-size:9pt;margin:8px 0}}.project{{margin:5px 0}}.project a{{font-weight:600;display:inline-block}}.skills{{font-size:9.1pt;text-align:right}}footer{{border-top:1px solid #d6e0e6;color:#4b596a;font-size:8.5pt;margin-top:12px;padding-top:5px}}</style>
+<style>@font-face{{font-family:Vazirmatn;src:url(data:font/woff2;base64,{latin}) format("woff2");font-weight:100 900;unicode-range:U+0000-024F,U+2000-206F}}@font-face{{font-family:Vazirmatn;src:url(data:font/woff2;base64,{arabic}) format("woff2");font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}}@page{{size:A4;margin:13mm 16mm}}*{{box-sizing:border-box}}body{{font-family:Vazirmatn,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:11pt;color:#1b2736;line-height:1.53}}h1{{font-size:23pt;margin:0;color:#142337}}h2{{font-size:12pt;color:#075e74;border-bottom:1px solid #d6e0e6;margin:9px 0 4px;padding-bottom:2px}}p{{margin:3px 0}}a{{color:#075e74;text-decoration:none}}ul{{margin:4px 0;padding-right:18px}}li{{margin:4px 0}}.contact{{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 15px;font-size:9pt;margin:8px 0}}.project{{margin:5px 0}}.project a{{font-weight:600;display:inline-block}}.skills{{font-size:9.6pt;text-align:right}}footer{{border-top:1px solid #d6e0e6;color:#4b596a;font-size:8.5pt;margin-top:8px;padding-top:4px}}</style>
 <h1>علی خلیلی</h1><p style="font-size:13pt;color:#075e74;font-weight:600">توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون</p>
 <p>گرگان، ایران | {esc(P["availability"]["fa"])}</p><div class="contact"><a href="mailto:{esc(P["email"])}">{esc(P["email"])}</a><a href="https://{esc(P["github"])}">{esc(P["github"])}</a><a href="{esc(P["site"])}">dibbed.github.io</a><a href="https://{esc(P["telegram"])}">{esc(P["telegram"])}</a></div>
 <p>{esc(P["summary"]["fa"])}</p><h2>تجربه مستقل و فریلنسری</h2><ul>{exp_html}</ul><h2>پروژه‌های منتخب</h2>{project_html}<h2>مهارت‌های فنی</h2>{skills_html}<h2>تحصیلات</h2>{edu_html}<p>فارسی: زبان مادری | انگلیسی: ارتباط و مستندات فنی</p><footer>تاریخ بررسی: <span dir="ltr">{DATA["reviewed"]}</span></footer></html>'''
@@ -119,6 +123,7 @@ def persian(cfg):
         browser=pw.chromium.launch(headless=True)
         page=browser.new_page()
         page.set_content(page_html)
+        page.evaluate("document.fonts.ready")
         page.pdf(path=str(PUBLIC/cfg["file"]),prefer_css_page_size=True,print_background=True)
         browser.close()
 

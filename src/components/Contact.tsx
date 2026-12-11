@@ -22,7 +22,7 @@ export function Contact() {
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="mb-6 font-mono text-3xl font-bold"
+          className="mb-6 text-3xl font-bold"
         >
           {t(translations.sections.getInTouch)}
         </motion.h2>
@@ -52,7 +52,7 @@ export function Contact() {
           initial={isLightweight ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="space-y-2 text-sm text-muted-foreground"
+          className="space-y-2 text-base text-muted-foreground"
         >
           <div className="flex items-center justify-center gap-2">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />

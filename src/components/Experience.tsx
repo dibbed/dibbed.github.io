@@ -27,12 +27,12 @@ export function Experience() {
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-4 text-center font-mono text-3xl font-bold"
+          className="mb-4 text-center text-3xl font-bold"
         >
           {lang === "fa" ? "تجربه تجاری و مهندسی" : "Commercial & client engineering"}
         </motion.h2>
 
-        <p className="mx-auto mb-8 max-w-3xl text-center text-sm leading-7 text-muted-foreground">{lang==="fa"?"نمونه مسئولیت‌های مستقل و پروژه‌های مشتری؛ نام مشتری، سورس خصوصی و آمار محرمانه منتشر نشده‌اند.":"Selected independent and client engineering responsibilities. Client identities, private source and confidential metrics are not published."}</p>
+        <p className="mx-auto mb-8 max-w-3xl text-center text-base leading-8 text-muted-foreground">{lang==="fa"?"نمونه‌هایی از کار من روی سیستم‌های تجاری: مسئله‌ای که باید حل می‌شد، مسئولیت من و تصمیم‌های مهندسی. برای حفظ محرمانگی، نام مشتریان و کد خصوصی منتشر نشده‌اند.":"A closer look at the business systems I have worked on: the problem, my contribution, and the engineering decisions. Client names and private source are withheld."}</p>
         <div className="relative">
           {/* Timeline line */}
           <div
@@ -62,20 +62,20 @@ export function Experience() {
                 <SpotlightCard>
                   <div className="space-y-4 p-5">
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                      <h3 className="font-mono text-base font-semibold text-foreground">
+                      <h3 className="text-lg font-semibold text-foreground">
                         {lang === "fa" && exp.titleFa ? exp.titleFa : exp.title}
                       </h3>
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="text-sm text-muted-foreground">
                         {lang === "fa" && exp.periodFa ? exp.periodFa : exp.period}
                       </span>
                     </div>
-                    <p className="font-mono text-xs text-muted-foreground">
+                    <p className="text-sm text-muted-foreground">
                       {lang === "fa" && exp.roleFa ? exp.roleFa : exp.role} — {lang==="fa"?"همکاری مستقل / فریلنسری (سورس خصوصی)":exp.company}
                     </p>
 
                     <ul className="space-y-2">
                       {(lang === "fa" && exp.bulletsFa ? exp.bulletsFa : exp.bullets).map((b, bi) => (
-                        <li key={bi} className="flex gap-2 text-sm text-muted-foreground">
+                        <li key={bi} className="flex gap-2 text-base leading-7 text-muted-foreground">
                           <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" />
                           <span>{b}</span>
                         </li>
@@ -84,7 +84,7 @@ export function Experience() {
 
                     <details className="rounded-md border border-border/70 p-3">
                       <summary className="cursor-pointer text-sm font-semibold">{lang==="fa"?"مسئله، روش و نتیجه":"Problem, approach and result"}</summary>
-                      <dl className="mt-3 space-y-3 text-sm leading-6">
+                      <dl className="mt-3 space-y-3 text-[15px] leading-7">
                         {([["problem","Problem","مسئله"],["role","My responsibility","مسئولیت من"],["approach","Approach","روش اجرا"],["outcome","Outcome and limits","نتیجه و محدودیت"]] as const).map(([key,en,fa])=><div key={key}><dt className="font-semibold">{lang==="fa"?fa:en}</dt><dd className="mt-1 text-muted-foreground">{content.commercialCases[index][key][lang]}</dd></div>)}
                       </dl>
                       <a className="mt-3 inline-flex min-h-11 items-center font-semibold text-sm text-primary" href={(lang==="fa"?"/fa":"")+"/commercial/"+content.commercialCases[index].slug+"/"}>{lang==="fa"?"مطالعه موردی":"Read case study"}</a>
@@ -93,7 +93,7 @@ export function Experience() {
                     {exp.metrics && (
                       <div className="ltr-content flex flex-wrap gap-2">
                         {exp.metrics.map((m) => (
-                          <Badge key={m} variant="outline" className="border-primary/30 font-mono text-[10px] text-primary">
+                          <Badge key={m} variant="outline" className="border-primary/30 font-mono text-xs text-primary">
                             {m}
                           </Badge>
                         ))}
@@ -102,7 +102,7 @@ export function Experience() {
 
                     <div className="ltr-content flex flex-wrap gap-1.5">
                       {exp.tech.map((tc) => (
-                        <Badge key={tc} variant="secondary" className="font-mono text-[10px]">
+                        <Badge key={tc} variant="secondary" className="font-mono text-xs">
                           {tc}
                         </Badge>
                       ))}

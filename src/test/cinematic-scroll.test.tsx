@@ -52,7 +52,7 @@ describe("cinematic scroll chapters without scroll hijacking", () => {
       "/case-studies/psychology-atlas/",
     ]);
     expect(screen.getByText("Three systems. Real engineering decisions.")).toBeTruthy();
-    expect(container.querySelector('[data-depth-mode="subtle"]')).toBeTruthy();
+    expect(container.querySelector('[data-reading-plane="section"][data-depth-mode="static"]')).toBeTruthy();
     expect(container.querySelector('[data-testid="scroll-progress"]')).toBeTruthy();
   });
 
@@ -79,7 +79,7 @@ describe("cinematic scroll chapters without scroll hijacking", () => {
     expect(container.querySelectorAll('[data-depth-card][data-active="true"]')).toHaveLength(1);
     expect(container.querySelectorAll('[data-depth-card] a[tabindex="-1"]')).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Show Psychology Atlas" })).toBeTruthy();
-    expect(container.querySelector('[data-depth-mode="3d"]')).toBeTruthy();
+    expect(container.querySelector('[data-reading-plane="section"][data-depth-mode="static"]')).toBeTruthy();
   });
 
   it("respects the manual lightweight preference immediately", () => {

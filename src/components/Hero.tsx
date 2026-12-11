@@ -26,18 +26,13 @@ const fadeUp = {
 export function Hero() {
   const { t, lang } = useLanguage();
   const { isLightweight } = useLightweightMode();
-  const { depthEnabled, motionEnabled } = useCinematicMotion();
+  const { depthEnabled } = useCinematicMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 155, damping: 36, mass: 0.45 });
-  const contentY = useTransform(smooth, [0, 1], [0, -90]);
-  const contentScale = useTransform(smooth, [0, 1], [1, 0.9]);
-  const contentRotateX = useTransform(smooth, [0, 1], [0, -11]);
-  const contentOpacity = useTransform(smooth, [0, 1], [1, 0.3]);
-  const lightY = useTransform(smooth, [0, 1], [0, -28]);
   const depthRotate = useTransform(smooth, [0, 1], [-17, 24]);
 
   return (
@@ -68,12 +63,7 @@ export function Hero() {
         variants={container}
         initial={isLightweight ? false : "hidden"}
         animate="show"
-        style={depthEnabled
-          ? { y: contentY, scale: contentScale, rotateX: contentRotateX, opacity: contentOpacity, transformPerspective: 1400 }
-          : motionEnabled
-            ? { y: lightY }
-            : undefined}
-        className="relative z-10 mx-auto max-w-4xl text-center"
+        data-reading-plane="hero" className="relative z-10 mx-auto max-w-4xl text-center"
       >
         <motion.div variants={fadeUp} className="mb-4 inline-block rounded-full border border-primary/35 bg-primary/10 px-4 py-1.5">
           <span className="font-mono text-xs font-medium tracking-widest text-primary">
@@ -81,13 +71,13 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1 variants={fadeUp} className="mb-3 font-mono text-[clamp(1.9rem,9vw,3.25rem)] font-bold tracking-tight sm:text-7xl" dir="ltr" aria-label={profile.name}>
+        <motion.h1 variants={fadeUp} className="mb-3 text-[clamp(1.9rem,9vw,3.25rem)] font-bold tracking-tight sm:text-7xl" dir="ltr" aria-label={profile.name}>
           {isLightweight || !depthEnabled ? profile.name : <span aria-hidden="true"><TypewriterText text={profile.name} /></span>}
         </motion.h1>
 
         <p className="mb-4 text-base font-semibold text-foreground sm:text-lg">{lang==="fa"?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":content.profile.title}</p>
 
-        <motion.p variants={fadeUp} className="mx-auto mb-6 max-w-2xl text-base leading-7 text-muted-foreground lg:mb-10 lg:text-lg">
+        <motion.p variants={fadeUp} className="mx-auto mb-6 max-w-3xl text-base leading-8 text-muted-foreground lg:mb-8 lg:text-lg">
           {content.profile.summary[lang]}
         </motion.p>
 
@@ -100,7 +90,7 @@ export function Hero() {
               <div className="font-mono text-3xl font-bold tabular-nums text-foreground">
                 {isLightweight || !depthEnabled ? a.value : <CountUp value={a.value} />}
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-sm text-muted-foreground">
                 {translations.achievements[a.label]
                   ? t(translations.achievements[a.label])
                   : a.label}
@@ -111,7 +101,7 @@ export function Hero() {
 
         {/* Employer-first: links to real evidence, code and contact. */}
         <motion.div variants={fadeUp} className="order-1 grid grid-cols-2 items-center justify-center gap-3 lg:order-2 lg:flex lg:flex-wrap" dir="ltr">
-          <Button asChild className="min-h-11 gap-2 font-mono text-xs sm:text-sm">
+          <Button asChild className="min-h-11 gap-2 text-sm">
             <a href="#for-teams" onClick={(event) => {
               event.preventDefault();
               window.history.pushState({}, "", "#for-teams");
@@ -121,18 +111,18 @@ export function Hero() {
               {lang === "fa" ? "همکاری با من" : "Work with me"}
             </a>
           </Button>
-          <Button asChild variant="outline" className="min-h-11 gap-2 border-border/60 bg-card/50 font-mono text-xs backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 sm:text-sm">
+          <Button asChild variant="outline" className="min-h-11 gap-2 border-border/60 bg-card/70 text-sm backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 sm:text-sm">
             <a href={lang==="fa"?"/resume-fa.pdf":getResumeUrl()} download="Ali_Khalili_CV.pdf">
               <FileDown className="h-4 w-4" aria-hidden="true" />
               {t(translations.hero.downloadCv)}
             </a>
           </Button>
-          <Button variant="outline" asChild className="hidden min-h-11 gap-2 border-border/60 bg-card/50 font-mono text-xs backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 lg:inline-flex sm:text-sm">
+          <Button variant="outline" asChild className="hidden min-h-11 gap-2 border-border/60 bg-card/70 text-sm backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 lg:inline-flex sm:text-sm">
             <a href={"https://" + profile.github} target="_blank" rel="noopener noreferrer">
               <Github className="h-4 w-4" aria-hidden="true" /> GitHub
             </a>
           </Button>
-          <Button variant="outline" asChild className="hidden min-h-11 gap-2 border-border/60 bg-card/50 font-mono text-xs backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 lg:inline-flex sm:text-sm">
+          <Button variant="outline" asChild className="hidden min-h-11 gap-2 border-border/60 bg-card/70 text-sm backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 lg:inline-flex sm:text-sm">
             <a href="#projects" onClick={(event) => { event.preventDefault(); window.history.pushState({}, "", "#projects"); navigateToPortfolioSection("projects", "auto"); }}>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               {t(translations.hero.exploreWork)}

@@ -61,8 +61,8 @@ export const caseStudies: CaseStudy[] = [
       "اتوماسیونی که می‌داند چه زمانی نباید دوباره اجرا شود."
     ),
     deck: L(
-      "A local-first typed MCP runtime connecting AI agents to files, code, terminal processes, browser sessions, Windows desktop interfaces, documents and long-running workflows, with explicit handling of uncertain side effects.",
-      "محیط اجرایی MCP محلی با ابزارهای نوع‌دار برای فایل، کد، پردازه‌ها، مرورگر، دسکتاپ ویندوز، اسناد و گردش‌کارهای طولانی؛ همراه با مدیریت عملیات‌هایی که نتیجه‌شان پس از قطعی نامشخص است."
+      "ComputerPilot lets AI agents operate local files, code, browsers and Windows applications. Its persistent jobs and execution controls address a harder problem: recovering safely when the outcome of an operation is uncertain.",
+      "ComputerPilot دستیارهای هوش مصنوعی را به فایل‌ها، کد، مرورگر و برنامه‌های ویندوز متصل می‌کند. کنترل اجرا و وظایف ماندگار آن برای حل مسئله‌ای مهم طراحی شده‌اند: بازیابی امن زمانی که نتیجه عملیات مشخص نیست."
     ),
     challenge: L(
       "Computer-use automation changes real systems. When a process crashes after a write, blindly replaying the step may repeat a commit, mutation or external action. The runtime also has to expose different capabilities on supported Windows and Linux release targets without pretending their desktop support is identical.",
@@ -136,8 +136,8 @@ export const caseStudies: CaseStudy[] = [
       "مرز دسترسی به داده مهم‌تر از یک پاسخ هوشمندانه است."
     ),
     deck: L(
-      "An API-first RAG microservice designed for SaaS backends, where authentication, PostgreSQL forced RLS, bounded per-tenant vector stores, and semantic caches enforce the same tenant boundary.",
-      "یک میکروسرویس RAG مبتنی بر API برای بک‌اند SaaS که در آن احراز هویت، RLS اجباری PostgreSQL، فضای برداری محدود به مستاجر و کش معنایی مرز یکسانی اعمال می‌کنند."
+      "TenantRAG helps SaaS applications retrieve documents without crossing customer boundaries. Authentication, PostgreSQL row-level security, vector search and caches are designed around the same tenant identity.",
+      "TenantRAG به سرویس‌های SaaS کمک می‌کند اسناد مشتریان را بدون عبور از مرز دسترسی آن‌ها بازیابی کنند. احراز هویت، کنترل دسترسی ردیفی PostgreSQL، جست‌وجوی برداری و کش همگی بر اساس هویت همان مشتری طراحی شده‌اند."
     ),
     challenge: L(
       "A shared retrieval engine is useful until one customer's document, cache entry or API key can influence another customer's result. The difficult part is keeping authorization consistent across storage, caching, ingestion, metadata and concurrent requests.",
@@ -213,8 +213,8 @@ export const caseStudies: CaseStudy[] = [
       "ساخت ابزار دانشی، بدون ساختن قطعیت علمیِ خیالی."
     ),
     deck: L(
-      "A Persian-first learning platform with explore, study, practice and personal-library workspaces, connected scientific references and editorial review. v1.4.0 is a source release.",
-      "پلتفرم آموزشی فارسی با چهار فضای کاوش، مطالعه، تمرین و کتابخانه شخصی، منابع علمی مرتبط و بازبینی سردبیری. نسخه 1.4.0 انتشار سورس است."
+      "A Persian learning environment where students can explore psychology, connect concepts to scientific references, practice and build a personal library. The v1.4.0 source release documents the learner experience and its verification scope.",
+      "محیطی فارسی برای دانشجویان روان‌شناسی که کشف موضوعات، ارتباط مفاهیم با منابع علمی، تمرین و ساخت کتابخانه شخصی را در کنار هم قرار می‌دهد. نسخه سورس 1.4.0 تجربه یادگیری و محدوده آزمون آن را مستند می‌کند."
     ),
     challenge: L(
       "Educational psychology references may mix scientific claims, translated terms and instruments with different licensing restrictions. A searchable product has to distinguish reviewed evidence from incomplete data, and avoid turning learning materials into clinical advice.",

@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-11",
+  "reviewed": "2026-12-12",
   "profile": {
     "name": "ALI KHALILI",
     "title": "Python Backend Engineer | AI & Automation",
@@ -9,12 +9,12 @@
     "telegram": "t.me/dibbed",
     "site": "https://dibbed.github.io/",
     "availability": {
-      "en": "Open to full-time opportunities, freelance projects and technical collaborations.",
-      "fa": "آماده همکاری تمام‌وقت، پروژه‌های فریلنسری و همکاری فنی."
+      "en": "Available for full-time roles, freelance projects and technical collaboration.",
+      "fa": "آماده همکاری تمام‌وقت، پروژه‌های مستقل و همکاری فنی هستم."
     },
     "summary": {
-      "en": "I build asynchronous backend systems, AI infrastructure and practical automation. I also study psychology and explore human cognition through reproducible computational research.",
-      "fa": "سیستم‌های بک‌اند ناهمگام، زیرساخت هوش مصنوعی و اتوماسیون کاربردی می‌سازم. هم‌زمان دانشجوی روان‌شناسی هستم و شناخت انسان را با پژوهش محاسباتی بازتولیدپذیر بررسی می‌کنم."
+      "en": "I build Python backends that turn complex workflows into dependable software: subscription services, Telegram systems, AI integrations and automation. My psychology studies also inform my work on human cognition and reproducible research.",
+      "fa": "من علی خلیلی‌ام؛ توسعه‌دهنده پایتون و دانشجوی روان‌شناسی. سیستم‌های بک‌اند، ربات‌ها و ابزارهای هوش مصنوعی می‌سازم و روی حل مسئله‌های واقعی کسب‌وکار، پایداری نرم‌افزار و شناخت انسان کار می‌کنم."
     }
   },
   "services": [
@@ -24,8 +24,8 @@
         "fa": "بک‌اند و SaaS"
       },
       "description": {
-        "en": "APIs, database design, subscriptions, authorization and service lifecycle.",
-        "fa": "API، طراحی دیتابیس، اشتراک، کنترل دسترسی و چرخه عمر سرویس."
+        "en": "Build or extend the backend behind your product: APIs, customer subscriptions, payments, access control and reliable service operations.",
+        "fa": "بک‌اند محصولتان را از پایه طراحی یا توسعه می‌دهم؛ از API، پرداخت و مدیریت اشتراک تا کنترل دسترسی و عملیات سرویس."
       }
     },
     {
@@ -34,8 +34,8 @@
         "fa": "زیرساخت هوش مصنوعی"
       },
       "description": {
-        "en": "MCP tools, RAG, agent integrations and local-first workflows.",
-        "fa": "ابزارهای MCP، بازیابی اطلاعات، اتصال ایجنت‌ها و گردش‌کار محلی."
+        "en": "Connect AI to your documents, software and business processes through RAG, MCP tools and agent integrations.",
+        "fa": "هوش مصنوعی را با اسناد، نرم‌افزار و فرآیندهای کسب‌وکارتان یکپارچه می‌کنم؛ از جست‌وجوی اطلاعات تا ابزارهای MCP و دستیارهای هوشمند."
       }
     },
     {
@@ -44,8 +44,8 @@
         "fa": "سیستم‌های تلگرام"
       },
       "description": {
-        "en": "Asynchronous bots, media processing, admin workflows and integrations.",
-        "fa": "ربات ناهمگام، پردازش رسانه، گردش‌کار مدیریتی و اتصال سرویس‌ها."
+        "en": "Build Telegram bots and media services that handle queues, administrative workflows and external integrations beyond simple chat commands.",
+        "fa": "ربات‌ها و سرویس‌های تلگرامی فراتر از چند دستور ساده می‌سازم؛ شامل پنل مدیریت، صف وظایف، پخش رسانه و اتصال به سرویس‌های دیگر."
       }
     },
     {
@@ -54,8 +54,8 @@
         "fa": "اتوماسیون و پایداری"
       },
       "description": {
-        "en": "Browser automation, scheduling, recovery and operational tooling.",
-        "fa": "اتوماسیون مرورگر، زمان‌بندی، بازیابی و ابزارهای عملیاتی."
+        "en": "Replace repetitive manual work with scheduled or browser-based automation, and improve existing systems through safer recovery and fewer redundant operations.",
+        "fa": "کارهای تکراری را با اتوماسیون و زمان‌بندی خودکار می‌کنم و با بهبود مسیرهای بازیابی و حذف عملیات اضافی، به پایداری سیستم‌های موجود کمک می‌کنم."
       }
     }
   ],
@@ -66,8 +66,8 @@
         "fa": "مدیریت سرویس و اشتراک"
       },
       "description": {
-        "en": "Built subscription and order lifecycle workflows with provisioning, bounded retries and state verification across external APIs.",
-        "fa": "ساخت چرخه عمر اشتراک و سفارش با راه‌اندازی سرویس، تلاش مجدد محدود و بررسی وضعیت API خارجی."
+        "en": "Built subscription backends covering order creation, renewals, plan changes and external provisioning; added state verification and bounded retries to handle ambiguous API responses.",
+        "fa": "بک‌اند ثبت سفارش، تمدید، تغییر پلن و راه‌اندازی سرویس را پیاده کردم؛ با بررسی وضعیت واقعی سرویس و تلاش مجدد محدود برای مدیریت پاسخ‌های نامطمئن API."
       },
       "tech": [
         "Python",
@@ -82,8 +82,8 @@
         "fa": "گردش‌کارهای تجاری تراکنشی"
       },
       "description": {
-        "en": "Designed multi-step approval and order flows with transactional state, role checks and audit-oriented records.",
-        "fa": "طراحی گردش‌کار چندمرحله‌ای تأیید و سفارش با وضعیت تراکنشی، بررسی نقش و ثبت رویداد."
+        "en": "Designed multi-step verification, approval and order-management workflows using PostgreSQL transactions, role-based checks and audit records.",
+        "fa": "گردش‌کار چندمرحله‌ای اعتبارسنجی، تأیید و مدیریت سفارش را با تراکنش PostgreSQL، کنترل دسترسی مبتنی بر نقش و ثبت سوابق طراحی کردم."
       },
       "tech": [
         "Python",
@@ -98,8 +98,8 @@
         "fa": "اتوماسیون عملیاتی و بازیابی"
       },
       "description": {
-        "en": "Implemented process lifecycle and recovery; batched cache operations, reused database connections and removed redundant network work.",
-        "fa": "پیاده‌سازی چرخه عمر و بازیابی پردازه، دسته‌بندی عملیات کش، بازاستفاده اتصال دیتابیس و حذف درخواست‌های اضافی شبکه."
+        "en": "Improved scheduled services through Redis batching, database connection reuse and reduced redundant reads; implemented process coordination, restart recovery and cleanup.",
+        "fa": "سرویس‌های زمان‌بندی‌شده را با تجمیع عملیات Redis، بازاستفاده اتصال دیتابیس و حذف خواندن‌های تکراری بهینه کردم؛ همچنین هماهنگی پردازه، بازیابی و پاک‌سازی را پیاده کردم."
       },
       "tech": [
         "asyncio",
@@ -137,10 +137,10 @@
       "version": "0.11.0",
       "featured": 1,
       "summary": {
-        "en": "Local-first computer-use and developer infrastructure for AI agents.",
-        "fa": "زیرساخت محلی کنترل رایانه و ابزار توسعه برای ایجنت‌های هوش مصنوعی."
+        "en": "Connect AI agents to real working environments. ComputerPilot gives them access to files, code, terminals, browsers and Windows desktop applications, with persistent jobs and explicit execution controls.",
+        "fa": "ComputerPilot به دستیارهای هوش مصنوعی امکان کار با فایل‌ها، کد، ترمینال، مرورگر و برنامه‌های ویندوز را می‌دهد. وظایف طولانی قابل پیگیری و بازیابی‌اند و اجرای عملیات تحت کنترل است."
       },
-      "cv": "Typed tools, SQLite-backed durable jobs and guarded recovery; Windows/Linux releases, native desktop automation on Windows.",
+      "cv": "Built MCP tooling for files, code, browsers and Windows desktop automation; implemented SQLite-backed durable jobs, execution controls and recoverable workflows.",
       "primary": {
         "en": "Download release",
         "fa": "دانلود نسخه",
@@ -152,10 +152,11 @@
         "url": "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/product-demo.md"
       },
       "note": {
-        "en": "PyPI candidate verified; public upload pending. macOS source execution experimental.",
-        "fa": "بسته آزمایشی PyPI بررسی شده؛ انتشار عمومی هنوز انجام نشده. اجرای سورس در مک آزمایشی است."
+        "en": "GitHub releases are available for Windows and Linux. PyPI publication is pending; macOS source execution is experimental.",
+        "fa": "نسخه‌های ویندوز و لینوکس در گیت‌هاب منتشر شده‌اند. انتشار PyPI هنوز انجام نشده و اجرای سورس روی مک آزمایشی است."
       },
-      "caseSlug": "computerpilot-mcp"
+      "caseSlug": "computerpilot-mcp",
+      "cvFa": "ابزار MCP برای کار دستیارهای هوشمند با فایل، کد، مرورگر و ویندوز؛ با کنترل اجرا و بازیابی وظایف."
     },
     {
       "name": "TenantRAG",
@@ -165,10 +166,10 @@
       "beta": "2.0.0b1",
       "featured": 2,
       "summary": {
-        "en": "Tenant-scoped SaaS retrieval with PostgreSQL RLS and English/Persian hybrid search.",
-        "fa": "بازیابی چندمستاجری SaaS با RLS پستگرس و جستجوی ترکیبی فارسی و انگلیسی."
+        "en": "Add document search and retrieval to a multi-tenant SaaS without mixing customer data. TenantRAG combines PostgreSQL row-level security with scoped vector search and bilingual retrieval.",
+        "fa": "TenantRAG برای سرویس‌هایی ساخته شده که باید از اسناد هر مشتری، مستقل از مشتریان دیگر، اطلاعات بازیابی کنند. جست‌وجوی ترکیبی فارسی و انگلیسی با جداسازی داده در PostgreSQL همراه است."
       },
-      "cv": "FastAPI, tenant-scoped vector stores/caches, salted scrypt API keys, PostgreSQL 17 forced RLS and reproducible offline evaluation.",
+      "cv": "Designed tenant-scoped retrieval using FastAPI, PostgreSQL 17 row-level security, isolated vector stores/caches and English/Persian evaluation.",
       "primary": {
         "en": "Stable PyPI package",
         "fa": "بسته پایدار PyPI",
@@ -180,10 +181,11 @@
         "url": "/try/#retrieval"
       },
       "note": {
-        "en": "2.0.0b1 is a core-only local-evaluation pre-release, not production-ready; optional extras have unresolved advisories. Use stable 1.0.0 for the documented baseline.",
-        "fa": "بتای 2.0.0b1 فقط برای ارزیابی محلی هسته است و آماده تولید نیست؛ وابستگی‌های اختیاری هشدارهای حل‌نشده دارند. نسخه 1.0.0 مبنای مستند پایدار است."
+        "en": "Version 1.0.0 is the documented stable baseline. The 2.0.0b1 beta is for local core evaluation only, not production-ready; optional extras have unresolved advisories.",
+        "fa": "نسخه 1.0.0 مبنای پایدار مستندات است. بتای 2.0.0b1 صرفاً برای ارزیابی محلی هسته است و برای محیط عملیاتی آماده نیست؛ برخی وابستگی‌های اختیاری هشدارهای حل‌نشده دارند."
       },
-      "caseSlug": "tenant-rag"
+      "caseSlug": "tenant-rag",
+      "cvFa": "بازیابی اسناد فارسی و انگلیسی با FastAPI، جداسازی داده مشتریان و کنترل دسترسی ردیفی PostgreSQL."
     },
     {
       "name": "TTSKit",
@@ -192,10 +194,10 @@
       "version": "1.1.4",
       "featured": 3,
       "summary": {
-        "en": "Multilingual speech SDK with online engines and local Piper, including offline Persian.",
-        "fa": "SDK گفتار چندزبانه با موتورهای آنلاین و Piper محلی، شامل فارسی آفلاین."
+        "en": "Turn text into speech through one Python interface. TTSKit supports online engines and local Piper, including offline Persian speech, with reusable voice models and caching.",
+        "fa": "با TTSKit می‌توان از طریق یک رابط پایتون، متن را به گفتار تبدیل کرد. علاوه بر موتورهای آنلاین، امکان تولید صدای فارسی روی دستگاه و بدون اتصال اینترنت با Piper وجود دارد."
       },
-      "cv": "Published Python SDK/CLI; verified Persian Piper audio, model checksums, process-safe cache and optional HTTP/Telegram adapters.",
+      "cv": "Published a Python speech SDK with offline Persian Piper synthesis, verified model downloads, process-safe caching and optional HTTP/Telegram integrations.",
       "primary": {
         "en": "Install from PyPI",
         "fa": "نصب از PyPI",
@@ -207,10 +209,11 @@
         "url": "/try/#speech"
       },
       "note": {
-        "en": "Online providers require network access; third-party service and voice-model terms apply.",
-        "fa": "موتورهای آنلاین به شبکه نیاز دارند؛ شرایط خدمات و مجوز مدل‌های صوتی ثالث جداگانه است."
+        "en": "Online engines need network access and have separate service terms. Check the license of each voice model before commercial use.",
+        "fa": "موتورهای آنلاین به اینترنت نیاز دارند و شرایط استفاده جداگانه‌ای دارند. پیش از استفاده تجاری، مجوز هر مدل صوتی را بررسی کنید."
       },
-      "caseSlug": "ttskit"
+      "caseSlug": "ttskit",
+      "cvFa": "SDK پایتون برای تبدیل متن به گفتار؛ شامل Piper فارسی آفلاین، اعتبارسنجی مدل و کش."
     },
     {
       "name": "Telegram Voice Streamer",
@@ -219,20 +222,21 @@
       "version": "0.1.1",
       "featured": 4,
       "summary": {
-        "en": "Self-hosted Telegram audio/video with helper pools, persistent queues and multi-instance support.",
-        "fa": "پخش صوت و تصویر خودمیزبان تلگرام با استخر حساب کمکی، صف ماندگار و چند نمونه اجرایی."
+        "en": "Run your own Telegram group audio and video streaming service. Persistent queues, helper-account coordination and isolated instances keep playback state manageable across concurrent requests.",
+        "fa": "سامانه‌ای برای راه‌اندازی پخش صوت و تصویر در گروه‌های تلگرام روی سرور خودتان؛ با صف‌های ماندگار، مدیریت حساب‌های کمکی و جداسازی نمونه‌های اجرایی برای درخواست‌های هم‌زمان."
       },
-      "cv": "Transactional playback queues, helper-account coordination, PostgreSQL/Redis isolation and tested worker recovery; alpha on PyPI.",
+      "cv": "Implemented transactional playback queues, helper-account coordination, isolated PostgreSQL/Redis state and worker recovery. Published as a PyPI alpha.",
       "primary": {
         "en": "PyPI alpha",
         "fa": "بسته آلفای PyPI",
         "url": "https://pypi.org/project/telegram-voice-streamer/"
       },
       "note": {
-        "en": "Live capacity and production uptime are not independently certified.",
-        "fa": "ظرفیت پخش زنده و پایداری تولید مستقلاً تأیید نشده‌اند."
+        "en": "Published as an alpha for self-hosted evaluation; live capacity and production uptime have not been independently measured.",
+        "fa": "نسخه آلفا برای ارزیابی روی سرور شخصی منتشر شده است؛ ظرفیت پخش زنده و پایداری محیط عملیاتی مستقلاً اندازه‌گیری نشده‌اند."
       },
-      "caseSlug": "telegram-voice-streamer"
+      "caseSlug": "telegram-voice-streamer",
+      "cvFa": "پخش خودمیزبان تلگرام؛ صف تراکنشی، مدیریت حساب کمکی، جداسازی PostgreSQL و Redis و بازیابی Worker."
     },
     {
       "name": "Psychology Atlas",
@@ -240,18 +244,18 @@
       "status": "released",
       "featured": 5,
       "summary": {
-        "en": "Persian-first psychology learning with connected concepts, references and spaced repetition.",
-        "fa": "یادگیری روان‌شناسی فارسی‌محور با مفاهیم مرتبط، منابع و مرور فاصله‌دار."
+        "en": "A Persian-first environment for learning psychology, connecting concepts, neuroscience and scientific references. Explore topics, study, practice and organize a personal library in one application.",
+        "fa": "محیطی فارسی برای یادگیری روان‌شناسی که مفاهیم، علوم اعصاب و منابع علمی را به هم پیوند می‌دهد. کاربر می‌تواند موضوعات را کشف کند، مطالعه و تمرین داشته باشد و کتابخانه شخصی خود را بسازد."
       },
-      "cv": "Django/DRF and Next.js; knowledge graphs, neuroscience references and explicit scientific provenance and content rights.",
+      "cv": "Built a Persian learning platform with Django/DRF and Next.js, connected concepts, scientific references and learner workspaces; educational, non-diagnostic.",
       "primary": {
         "en": "Visual tour",
         "fa": "نمایش رابط",
         "url": "https://github.com/dibbed/psychology-atlas#visual-tour"
       },
       "note": {
-        "en": "v1.4.0 is a source release, not approval for public production deployment. Educational, not clinical or diagnostic; public visibility is not an open-source license.",
-        "fa": "نسخه 1.4.0 انتشار سورس است، نه مجوز استقرار عمومی. آموزشی و غیرتشخیصی؛ عمومی بودن ریپو به معنای مجوز متن‌باز نیست."
+        "en": "v1.4.0 is a public source release, not approval for production deployment. Educational and non-diagnostic; no general open-source license is granted.",
+        "fa": "نسخه 1.4.0 سورس عمومی پروژه است، نه تأیید آمادگی استقرار عملیاتی. اطلس آموزشی و غیرتشخیصی است و مجوز عمومی متن‌باز ندارد."
       },
       "caseSlug": "psychology-atlas",
       "version": "1.4.0"
@@ -261,18 +265,18 @@
       "repo": "cli-orchestrator",
       "status": "public",
       "summary": {
-        "en": "Structured delegation between AI coding CLIs.",
-        "fa": "واگذاری ساختاریافته وظایف بین CLIهای برنامه‌نویسی."
+        "en": "Coordinate tasks between AI coding command-line tools using structured handoffs, bounded output and explicit failure handling.",
+        "fa": "ابزاری برای تقسیم وظایف میان دستیارهای برنامه‌نویسی خط فرمان، با قالب مشخص برای تحویل کار، محدودیت خروجی و مدیریت خطا."
       },
-      "cv": "JSON contracts, bounded subprocess output, offline mock and explicit failure stops."
+      "cv": "Implemented structured AI coding CLI delegation with JSON contracts, bounded subprocess output and explicit failure handling."
     },
     {
       "name": "Smart Periodic Table",
       "repo": "smart-periodic-table-fullstack",
       "status": "live",
       "summary": {
-        "en": "Persian chemistry explorer with a live static browser demo.",
-        "fa": "کاوشگر شیمی فارسی با دموی آنلاین ایستا."
+        "en": "Explore all 118 chemical elements through an interactive Persian interface with 3D visualization and a browser-based demo.",
+        "fa": "جدول تناوبی تعاملی فارسی با امکان بررسی ۱۱۸ عنصر، نمایش سه‌بعدی و نسخه قابل استفاده در مرورگر."
       },
       "cv": "React/Three.js educational interface; canonical 118-element data and browser verification.",
       "demo": {
@@ -286,8 +290,8 @@
       "repo": "redis-mongo-backup-tool",
       "status": "public",
       "summary": {
-        "en": "Streaming database backup and restore utilities.",
-        "fa": "ابزار پشتیبان‌گیری و بازیابی دیتابیس."
+        "en": "Back up and restore Redis and MongoDB with streaming operations and verification of backup artifacts.",
+        "fa": "ابزاری برای تهیه و بازیابی نسخه پشتیبان Redis و MongoDB، با انتقال جریانی داده و بررسی صحت فایل‌های پشتیبان."
       }
     },
     {
@@ -295,8 +299,8 @@
       "repo": "nginx-ssl-auto",
       "status": "public",
       "summary": {
-        "en": "Staged reverse-proxy and SSL automation.",
-        "fa": "اتوماسیون مرحله‌ای پراکسی معکوس و SSL."
+        "en": "Automate Nginx reverse-proxy and TLS configuration through staged changes, validation and controlled rollback.",
+        "fa": "خودکارسازی تنظیم پراکسی معکوس Nginx و گواهی TLS، همراه با اعتبارسنجی پیش از اعمال تغییر و امکان بازگردانی تنظیمات."
       }
     },
     {
@@ -304,8 +308,8 @@
       "repo": "rahvane",
       "status": "paused",
       "summary": {
-        "en": "Paused alpha routing and travel-time evaluation backend.",
-        "fa": "بک‌اند آلفای مسیریابی و ارزیابی زمان سفر؛ متوقف‌شده."
+        "en": "An experimental routing backend for comparing travel-time estimates. Development is paused; comparative accuracy remains unestablished.",
+        "fa": "بک‌اند آزمایشی برای مسیریابی و مقایسه برآورد زمان سفر. توسعه فعلاً متوقف است و دقت مقایسه‌ای هنوز به اثبات نرسیده است."
       },
       "note": {
         "en": "Development is on hold; comparative accuracy remains unestablished.",
@@ -317,8 +321,8 @@
       "repo": "jobvision-auto-apply",
       "status": "experiment",
       "summary": {
-        "en": "Preview-first job listing review.",
-        "fa": "بررسی آگهی‌های شغلی با پیش‌نمایش."
+        "en": "A browser automation experiment that helps review job listings before a user decides what to submit.",
+        "fa": "آزمایشی در اتوماسیون مرورگر برای بررسی و پیش‌نمایش آگهی‌های استخدام پیش از تصمیم کاربر برای ارسال درخواست."
       }
     },
     {
@@ -326,8 +330,8 @@
       "repo": "iranconcert_scanner",
       "status": "experiment",
       "summary": {
-        "en": "Educational seating-map inspection; manual submission by default.",
-        "fa": "بررسی آموزشی نقشه صندلی؛ ارسال دستی به‌صورت پیش‌فرض."
+        "en": "An educational browser automation experiment for inspecting seating maps; submission remains manual by default.",
+        "fa": "پروژه آموزشی اتوماسیون مرورگر برای بررسی ساختار نقشه صندلی‌ها؛ ارسال درخواست به‌صورت پیش‌فرض دستی است."
       }
     },
     {
@@ -335,10 +339,10 @@
       "repo": "rt-retest-transfer-research",
       "status": "research",
       "summary": {
-        "en": "Does reaction-time trimming improve test-retest agreement?",
-        "fa": "آیا حذف پاسخ‌های سریع و کند توافق آزمون و بازآزمون را بهتر می‌کند؟"
+        "en": "Can removing extreme reaction times make cognitive-task scores more consistent across sessions? A reproducible comparison using paired Stroop and Flanker data.",
+        "fa": "آیا کنار گذاشتن زمان‌های واکنش بسیار کوتاه یا بلند، ثبات نمره آزمون شناختی را در جلسات مختلف بهتر می‌کند؟ مقایسه‌ای بازتولیدپذیر با داده‌های استروپ و فلنکر."
       },
-      "cv": "Paired Stroop/Flanker analysis; all four simultaneous intervals include zero. Exploratory, not peer-reviewed.",
+      "cv": "Compared reaction-time trimming across paired Stroop/Flanker sessions using agreement estimates; all four simultaneous intervals include zero. Exploratory, not peer-reviewed.",
       "finding": {
         "en": "All four original contrasts favored Flanker in point estimates; all simultaneous intervals include zero. No general trimming benefit established.",
         "fa": "برآورد نقطه‌ای هر چهار مقایسه به نفع فلنکر بود؛ اما همه فاصله‌های هم‌زمان شامل صفر هستند. مزیت عمومی حذف داده ثابت نشد."
@@ -354,10 +358,10 @@
       "repo": "adhd-rt-clustering-public",
       "status": "research",
       "summary": {
-        "en": "Do relatively slow correct responses cluster more in ADHD?",
-        "fa": "آیا پاسخ‌های صحیح نسبتاً کند در ADHD بیشتر خوشه می‌شوند؟"
+        "en": "Are relatively slow correct responses more likely to occur consecutively in ADHD? An exploratory analysis of two public stop-signal datasets.",
+        "fa": "آیا پاسخ‌های صحیح اما نسبتاً کند در افراد دارای ADHD بیشتر پشت سر هم رخ می‌دهند؟ تحلیلی اکتشافی روی دو مجموعه داده عمومی تکلیف توقف پاسخ."
       },
-      "cv": "Two public stop-signal datasets; neither contrast establishes greater clustering in ADHD. Exploratory, non-diagnostic.",
+      "cv": "Analyzed two public stop-signal datasets using context-conditioned response sequences; neither contrast establishes greater clustering in ADHD. Non-diagnostic.",
       "finding": {
         "en": "Neither cohort contrast establishes greater clustering in ADHD; within-session agreement was low in Stanford. Not a diagnostic measure.",
         "fa": "هیچ‌یک از دو مقایسه افزایش خوشه‌بندی در ADHD را ثابت نمی‌کند؛ توافق درون‌جلسه‌ای در استنفورد پایین بود. ابزار تشخیصی نیست."
@@ -368,10 +372,10 @@
       "repo": "adhd-rt-clustering-code",
       "status": "research",
       "summary": {
-        "en": "MIT-licensed research software with synthetic examples.",
-        "fa": "نرم‌افزار پژوهشی MIT با مثال‌های مصنوعی."
+        "en": "MIT-licensed research software for measuring the adjacency of slow responses while accounting for task context and response frequency.",
+        "fa": "نرم‌افزار پژوهشی با مجوز MIT برای اندازه‌گیری رخ دادن پاسخ‌های کند پشت سر هم، با در نظر گرفتن شرایط تکلیف و فراوانی پاسخ‌ها."
       },
-      "cv": "Context-conditioned adjacency statistic, synthetic examples and reproducible computation."
+      "cv": "Built MIT-licensed research tooling for a context-conditioned adjacency statistic, with synthetic examples and reproducible computation."
     }
   ],
   "resumes": [
@@ -456,24 +460,24 @@
         "fa": "مدیریت اشتراک و سرویس"
       },
       "problem": {
-        "en": "Recurring orders, renewals and provisioning span multiple external services. An apparently successful HTTP response may not mean the underlying operation completed.",
-        "fa": "سفارش، تمدید و راه‌اندازی اشتراک بین چند سرویس خارجی انجام می‌شود. پاسخ موفق HTTP الزاماً به معنی انجام عملیات نیست."
+        "en": "Subscription services involve more than taking an order. Renewals, plan changes and provisioning must stay consistent even when a third-party API reports success without completing the requested operation.",
+        "fa": "در سامانه اشتراکی، ثبت سفارش فقط آغاز کار است. تمدید، تغییر پلن و راه‌اندازی سرویس باید هماهنگ بمانند، حتی وقتی API خارجی پاسخ موفق می‌دهد اما عملیات واقعاً انجام نشده است."
       },
       "role": {
-        "en": "Implemented backend workflows for order lifecycle, renewals, administration and service integration.",
-        "fa": "پیاده‌سازی گردش‌کار بک‌اند برای چرخه عمر سفارش، تمدید، مدیریت و اتصال سرویس‌ها."
+        "en": "I implemented the backend workflows for order creation, renewals, service changes and administrative controls, including integrations with external service providers.",
+        "fa": "مسئول پیاده‌سازی بخش بک‌اند ثبت سفارش، تمدید، تغییر سرویس و عملیات مدیریتی بودم؛ از جمله اتصال به ارائه‌دهندگان سرویس."
       },
       "approach": {
-        "en": "Separated pricing and order state from provisioning; added bounded retries, state checks, per-order coordination and recovery paths.",
-        "fa": "قیمت‌گذاری و وضعیت سفارش از راه‌اندازی تفکیک شد؛ تلاش مجدد محدود، بررسی وضعیت، هماهنگی هر سفارش و مسیر بازیابی اضافه شد."
+        "en": "I separated order and pricing decisions from provisioning, coordinated conflicting requests per order, and added bounded retries and state verification before reporting completion.",
+        "fa": "منطق سفارش و قیمت‌گذاری را از راه‌اندازی سرویس جدا کردم، درخواست‌های متداخل هر سفارش را هماهنگ کردم و پیش از اعلام موفقیت، بررسی وضعیت و تلاش مجدد محدود را در نظر گرفتم."
       },
       "outcome": {
-        "en": "Implemented operational workflows and regression checks for renewal, service changes and recovery. No independently verified customer or uptime figures are published.",
-        "fa": "گردش‌کارهای عملیاتی و بررسی رگرسیون برای تمدید، تغییر سرویس و بازیابی پیاده شد. آمار مشتری یا پایداری مستقل منتشر نمی‌شود."
+        "en": "The implemented workflows handle renewal, service changes and recovery through explicit state transitions, with regression checks for failure paths. This is a private client project; customer figures are not disclosed.",
+        "fa": "گردش‌کارهای تمدید، تغییر سرویس و بازیابی با تغییر وضعیت مشخص پیاده شدند و مسیرهای خطا تحت آزمون رگرسیون قرار گرفتند. اطلاعات و آمار مشتری خصوصی است."
       },
       "cv": {
-        "en": "Built subscription and order lifecycle workflows with provisioning, bounded retries and state verification across external APIs.",
-        "fa": "ساخت چرخه عمر اشتراک و سفارش با راه‌اندازی سرویس، تلاش مجدد محدود و بررسی وضعیت API خارجی."
+        "en": "Built subscription backends covering order creation, renewals, plan changes and external provisioning; added state verification and bounded retries to handle ambiguous API responses.",
+        "fa": "بک‌اند ثبت سفارش، تمدید، تغییر پلن و راه‌اندازی سرویس را پیاده کردم؛ با بررسی وضعیت واقعی سرویس و تلاش مجدد محدود برای مدیریت پاسخ‌های نامطمئن API."
       },
       "tech": [
         "Python",
@@ -489,24 +493,24 @@
         "fa": "گردش‌کارهای تجاری تراکنشی"
       },
       "problem": {
-        "en": "Multi-step approvals and administrative actions can create inconsistent records when requests repeat, permissions change or an operation fails halfway.",
-        "fa": "تأییدهای چندمرحله‌ای و عملیات مدیریتی ممکن است با درخواست تکراری، تغییر دسترسی یا خطای میانه عملیات، رکورد ناسازگار ایجاد کنند."
+        "en": "Business workflows can involve several parties, approval steps and permission levels. Repeated requests or a failure midway through an operation can leave orders and approval records inconsistent.",
+        "fa": "فرآیندهای تجاری گاهی چند طرف، چند مرحله تأیید و سطح دسترسی متفاوت دارند. درخواست تکراری یا خطا در میانه عملیات می‌تواند سفارش و سوابق تأیید را ناسازگار کند."
       },
       "role": {
-        "en": "Implemented approval, verification and order-management flows and administrative permissions.",
-        "fa": "پیاده‌سازی گردش‌کار تأیید، اعتبارسنجی، مدیریت سفارش و دسترسی مدیران."
+        "en": "I implemented order and verification flows, multi-step approvals, administrative access rules and records for reviewing completed actions.",
+        "fa": "گردش‌کار سفارش و اعتبارسنجی، تأیید چندمرحله‌ای، قواعد دسترسی مدیران و ثبت سوابق عملیات را پیاده کردم."
       },
       "approach": {
-        "en": "Used transactional state changes, validation at action boundaries, role-based checks and explicit audit records; deferred irreversible operations until the relevant database change succeeds.",
-        "fa": "تغییر وضعیت تراکنشی، اعتبارسنجی مرز عملیات، بررسی نقش و ثبت رویداد؛ عملیات برگشت‌ناپذیر پس از موفقیت تغییر دیتابیس انجام می‌شود."
+        "en": "I used database transactions for related state changes, checked roles at action boundaries, and kept irreversible external operations separate from uncommitted database changes.",
+        "fa": "برای تغییرات مرتبط از تراکنش دیتابیس استفاده کردم، دسترسی را هنگام انجام عملیات بررسی کردم و عملیات خارجی برگشت‌ناپذیر را تا ثبت موفق تغییرات دیتابیس به تعویق انداختم."
       },
       "outcome": {
-        "en": "Implemented structured approval and order transitions with permission and failure-path checks. Client identities and transaction volumes remain private.",
-        "fa": "گذارهای ساختاریافته تأیید و سفارش با بررسی دسترسی و مسیر خطا پیاده شد. هویت مشتری و حجم تراکنش خصوصی می‌ماند."
+        "en": "The resulting workflow separates approval, fulfillment and administrative decisions, with tests for permissions and failure paths. Client identities and transaction volumes remain private.",
+        "fa": "در گردش‌کار نهایی، تأیید، انجام سفارش و تصمیم‌های مدیریتی از یکدیگر تفکیک شدند؛ مسیرهای دسترسی و خطا نیز تحت آزمون قرار گرفتند. هویت مشتری و حجم تراکنش‌ها خصوصی است."
       },
       "cv": {
-        "en": "Designed multi-step approval and order flows with transactional state, role checks and audit-oriented records.",
-        "fa": "طراحی گردش‌کار چندمرحله‌ای تأیید و سفارش با وضعیت تراکنشی، بررسی نقش و ثبت رویداد."
+        "en": "Designed multi-step verification, approval and order-management workflows using PostgreSQL transactions, role-based checks and audit records.",
+        "fa": "گردش‌کار چندمرحله‌ای اعتبارسنجی، تأیید و مدیریت سفارش را با تراکنش PostgreSQL، کنترل دسترسی مبتنی بر نقش و ثبت سوابق طراحی کردم."
       },
       "tech": [
         "Python",
@@ -522,24 +526,24 @@
         "fa": "اتوماسیون عملیاتی و بازیابی"
       },
       "problem": {
-        "en": "Long-running scheduled services need to avoid duplicate processes, repeated network calls and state inconsistency after restarts.",
-        "fa": "سرویس‌های زمان‌بندی‌شده طولانی‌مدت باید از پردازش تکراری، درخواست غیرضروری شبکه و ناسازگاری وضعیت پس از راه‌اندازی مجدد جلوگیری کنند."
+        "en": "Long-running automated services can repeat database queries, start duplicate processes or lose coordination after a restart. These problems become costly as scheduled work grows.",
+        "fa": "سرویس‌های خودکار طولانی‌مدت ممکن است درخواست‌های دیتابیس را تکرار کنند، پردازه اضافی بسازند یا پس از راه‌اندازی مجدد هماهنگی خود را از دست بدهند. با افزایش حجم کار، این مشکلات پرهزینه‌تر می‌شوند."
       },
       "role": {
-        "en": "Implemented multi-process service lifecycle, scheduling, deduplication and operational performance improvements.",
-        "fa": "پیاده‌سازی چرخه عمر سرویس چندپردازه، زمان‌بندی، حذف تکرار و بهینه‌سازی عملیاتی."
+        "en": "I worked on process lifecycle management, scheduling, recovery and performance of recurring operational tasks.",
+        "fa": "روی مدیریت چرخه عمر پردازه‌ها، زمان‌بندی، بازیابی و بهینه‌سازی وظایف عملیاتی تکرارشونده کار کردم."
       },
       "approach": {
-        "en": "Coordinated readiness and shared state, reused database connections, batched cache operations and added controlled retry and cleanup paths.",
-        "fa": "آمادگی پردازه و وضعیت مشترک هماهنگ شد، اتصال دیتابیس بازاستفاده شد، عملیات کش دسته‌ای شد و مسیر تلاش مجدد و پاک‌سازی اضافه شد."
+        "en": "I reused database connections, combined Redis operations, removed repeated reads and coordinated readiness between processes. Recovery and cleanup paths were reviewed alongside regression tests.",
+        "fa": "اتصال‌های دیتابیس را بازاستفاده کردم، عملیات Redis را تجمیع کردم، خواندن‌های تکراری را حذف کردم و آمادگی پردازه‌ها را هماهنگ کردم. مسیر بازیابی و پاک‌سازی نیز همراه با تست رگرسیون بررسی شدند."
       },
       "outcome": {
-        "en": "Reduced redundant database and network operations and introduced recovery-focused regression checks. Benchmarks and production SLA are not asserted without review.",
-        "fa": "عملیات تکراری دیتابیس و شبکه کاهش یافت و بررسی رگرسیون بازیابی اضافه شد. بنچمارک و SLA تولید بدون بررسی ادعا نمی‌شود."
+        "en": "The implementation reduced redundant database and network work while preserving scheduled service behavior. Regression tests cover the reviewed paths; no independent production benchmark or SLA is claimed.",
+        "fa": "عملیات اضافی دیتابیس و شبکه کاهش پیدا کرد، در حالی که رفتار وظایف زمان‌بندی‌شده حفظ شد. مسیرهای بررسی‌شده تست رگرسیون دارند؛ ادعایی درباره SLA یا بنچمارک مستقل محیط تولید مطرح نمی‌شود."
       },
       "cv": {
-        "en": "Implemented process lifecycle and recovery; batched cache operations, reused database connections and removed redundant network work.",
-        "fa": "پیاده‌سازی چرخه عمر و بازیابی پردازه، دسته‌بندی عملیات کش، بازاستفاده اتصال دیتابیس و حذف درخواست‌های اضافی شبکه."
+        "en": "Improved scheduled services through Redis batching, database connection reuse and reduced redundant reads; implemented process coordination, restart recovery and cleanup.",
+        "fa": "سرویس‌های زمان‌بندی‌شده را با تجمیع عملیات Redis، بازاستفاده اتصال دیتابیس و حذف خواندن‌های تکراری بهینه کردم؛ همچنین هماهنگی پردازه، بازیابی و پاک‌سازی را پیاده کردم."
       },
       "tech": [
         "asyncio",

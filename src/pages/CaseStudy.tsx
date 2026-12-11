@@ -129,7 +129,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
             CASE STUDY / {String(currentIndex + 1).padStart(2, "0")} OF {String(caseStudies.length).padStart(2, "0")}
           </p>
           <p className="mt-4 font-mono text-sm font-semibold text-primary" dir="ltr">{item.projectName}</p>
-          <h1 className="mt-4 max-w-4xl font-mono text-[clamp(1.8rem,5vw,3.5rem)] font-bold leading-[1.28] tracking-tight">
+          <h1 className="mt-4 max-w-4xl text-[clamp(1.8rem,5vw,3.5rem)] font-bold leading-[1.28] tracking-tight">
             {t(item.headline)}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">
@@ -163,12 +163,12 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
           <div className="min-w-0 rounded-2xl border border-border/65 bg-card/65 p-6 sm:p-8">
             <span className="font-mono text-xs text-primary">01 / WHY</span>
             <h2 id="challenge-heading" className="mt-4 text-2xl font-bold">{labels.challenge}</h2>
-            <p className="mt-4 text-sm leading-8 text-muted-foreground sm:text-base">{t(item.challenge)}</p>
+            <p className="mt-4 text-base leading-8 text-muted-foreground sm:text-base">{t(item.challenge)}</p>
           </div>
           <div className="min-w-0 rounded-2xl border border-primary/25 bg-primary/5 p-6 sm:p-8">
             <span className="font-mono text-xs text-primary">02 / HOW</span>
             <h2 className="mt-4 text-2xl font-bold">{labels.solution}</h2>
-            <p className="mt-4 text-sm leading-8 text-foreground/85 sm:text-base">{t(item.implementation)}</p>
+            <p className="mt-4 text-base leading-8 text-foreground sm:text-base">{t(item.implementation)}</p>
           </div>
         </section>
 
@@ -179,7 +179,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             <h2 className="text-lg font-bold">{labels.result}</h2>
           </div>
-          <p className="mt-3 text-sm leading-8 text-muted-foreground">{t(item.outcome)}</p>
+          <p className="mt-3 text-base leading-8 text-muted-foreground">{t(item.outcome)}</p>
           <div className="mt-5 flex flex-wrap gap-2" dir="ltr">
             {item.tech.map((tech) => (
               <span key={tech} className="rounded-md border border-border/70 bg-background/65 px-3 py-1.5 font-mono text-[11px] text-foreground">{tech}</span>
@@ -202,7 +202,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
                   <GitBranch className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 text-sm font-semibold">{t(node.name)}</h3>
-                <p className="mt-2 text-xs leading-6 text-muted-foreground">{t(node.role)}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(node.role)}</p>
               </div>
             ))}
           </div>
@@ -223,10 +223,10 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
               <article key={index} className="flex min-w-0 flex-col rounded-xl border border-border/65 bg-card/65 p-5 sm:p-6">
                 <span className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-lg font-bold">{t(decision.title)}</h3>
-                <p className="mt-3 text-sm leading-7 text-foreground/90">{t(decision.choice)}</p>
+                <p className="mt-3 text-base leading-8 text-foreground">{t(decision.choice)}</p>
                 <div className="mt-5 border-t border-border/60 pt-4">
                   <p className="mb-2 text-xs font-semibold text-primary">{labels.tradeoff}</p>
-                  <p className="text-xs leading-7 text-muted-foreground">{t(decision.tradeoff)}</p>
+                  <p className="text-sm leading-7 text-muted-foreground">{t(decision.tradeoff)}</p>
                 </div>
                 <a href={evidenceUrl(item, decision.source)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-xs font-semibold text-primary underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />{labels.source}
@@ -251,8 +251,8 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold">{t(entry.label)}</span>
-                  <span className="mt-1 block text-xs leading-6 text-muted-foreground">{t(entry.description)}</span>
-                  <span className="mt-2 block break-all font-mono text-[10px] text-primary" dir="ltr">{entry.path}</span>
+                  <span className="mt-1 block text-sm leading-6 text-muted-foreground">{t(entry.description)}</span>
+                  <span className="mt-2 block break-all font-mono text-xs text-primary" dir="ltr">{entry.path}</span>
                 </span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
               </a>
@@ -267,8 +267,8 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
             <ShieldCheck className="h-5 w-5 text-amber-500" aria-hidden="true" />
             <h2 className="text-base font-bold">{labels.constraint}</h2>
           </div>
-          <p className="mt-3 text-sm leading-8 text-muted-foreground">{t(item.honestLimit)}</p>
-          <p className="mt-4 border-t border-border/50 pt-3 text-xs leading-6 text-muted-foreground">{t(item.scopeNote)}</p>
+          <p className="mt-3 text-base leading-8 text-muted-foreground">{t(item.honestLimit)}</p>
+          <p className="mt-4 border-t border-border/50 pt-3 text-sm leading-6 text-muted-foreground">{t(item.scopeNote)}</p>
           <a
             href={"https://github.com/dibbed/" + item.repo + "/tree/" + item.sourceCommit}
             target="_blank" rel="noopener noreferrer"

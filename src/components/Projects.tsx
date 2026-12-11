@@ -77,6 +77,8 @@ export function Projects({
         project.name,
         project.description,
         project.descriptionFa ?? "",
+        project.portfolio?.summary.en ?? "",
+        project.portfolio?.summary.fa ?? "",
         project.packageName ?? "",
         ...project.tech,
         ...(project.focus ?? []),
@@ -107,7 +109,7 @@ export function Projects({
           initial={isLightweight ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          className="mb-8 text-center font-mono text-3xl font-bold"
+          className="mb-8 text-center text-3xl font-bold"
         >
           {t(translations.sections.projects)}
         </motion.h2>
@@ -155,7 +157,7 @@ export function Projects({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t(translations.projects.searchPlaceholder)}
               aria-label={t(translations.projects.searchPlaceholder)}
-              className="h-11 w-full rounded-md border border-border/60 bg-background/60 pl-9 pr-9 text-base lg:h-9 lg:text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rtl:pl-8 rtl:pr-8"
+              className="h-11 w-full rounded-md border border-border/60 bg-background/60 pl-9 pr-9 text-base lg:h-11 lg:text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rtl:pl-8 rtl:pr-8"
             />
             {isFiltered && (
               <button
@@ -183,11 +185,11 @@ export function Projects({
                   <div className={"flex h-full flex-col gap-4 p-5 " + (index===0 ? "md:grid md:grid-cols-2 md:items-start" : "")}>
                     <div className="min-w-0 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-mono text-lg font-bold" dir="ltr">{p.name}</h3>
+                        <h3 className="text-xl font-bold" dir="ltr">{p.name}</h3>
                         <ProjectStatus project={p}/>
                       </div>
-                      <p className="text-sm leading-7 text-muted-foreground">{p.portfolio?.summary[lang] ?? (lang==="fa"?p.descriptionFa:p.description)}</p>
-                      <div className="flex flex-wrap gap-1.5" dir="ltr">{p.tech.slice(0,5).map(tc=><Badge key={tc} variant="secondary" className="font-mono text-[10px]">{tc}</Badge>)}</div>
+                      <p className="text-base leading-7 text-muted-foreground">{p.portfolio?.summary[lang] ?? (lang==="fa"?p.descriptionFa:p.description)}</p>
+                      <div className="flex flex-wrap gap-1.5" dir="ltr">{p.tech.slice(0,5).map(tc=><Badge key={tc} variant="secondary" className="font-mono text-xs">{tc}</Badge>)}</div>
                       <div className="flex flex-wrap items-center gap-2">
                         {caseStudies.filter(c=>c.projectName===p.name).map(c=><Link key={c.slug} to={caseStudyUrl(c.slug,lang)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground">{lang==="fa"?"مطالعه موردی":"Case study"}<ExternalLink className="h-4 w-4" aria-hidden="true"/></Link>)}
                         {p.portfolio?.primary&&<a href={p.portfolio.primary.url} className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-xs font-semibold text-primary">{p.portfolio.primary[lang]}</a>}
@@ -196,7 +198,7 @@ export function Projects({
                         {p.architecture&&<ArchitectureLauncher data={p.architecture} projectName={p.name} terminalPreview={p.terminalPreview} caseStudy={p.caseStudy}/>}
                         <button type="button" onClick={()=>void copyProjectLink(p.name)} aria-label={t(translations.projects.copyLink)+": "+p.name} className="inline-flex min-h-11 items-center gap-1 px-2 text-xs text-primary"><Link2 className="h-4 w-4" aria-hidden="true"/>{t(translations.projects.copyLink)}</button>
                       </div>
-                      {p.portfolio?.note&&<p className="border-t border-border/60 pt-3 text-xs leading-5 text-muted-foreground">{p.portfolio.note[lang]}</p>}
+                      {p.portfolio?.note&&<p className="border-t border-border/60 pt-3 text-sm leading-6 text-muted-foreground">{p.portfolio.note[lang]}</p>}
                     </div>
                     <ProjectMedia project={p}/>
                   </div>
@@ -255,12 +257,12 @@ export function Projects({
               <SpotlightCard id={projectAnchor(p.name)} key={p.name} className="h-full scroll-mt-24">
                 <div className="flex h-full flex-col justify-between space-y-3 p-5">
                   <div className="space-y-2.5">
-                    <h3 className="font-mono text-base font-semibold text-foreground sm:text-sm" dir="ltr">
+                    <h3 className="text-lg font-semibold text-foreground" dir="ltr">
                       {p.name}
                     </h3>
                     <ProjectStatus project={p}/>
-                    <p className="text-sm leading-6 text-muted-foreground sm:text-xs sm:leading-relaxed">
-                      {lang === "fa" && p.descriptionFa ? p.descriptionFa : p.description}
+                    <p className="text-[15px] leading-7 text-muted-foreground">
+                      {p.portfolio?.summary[lang] ?? (lang === "fa" && p.descriptionFa ? p.descriptionFa : p.description)}
                     </p>
                   </div>
 
@@ -268,7 +270,7 @@ export function Projects({
                     {p.name === "Smart Periodic Table" && <ProjectMedia project={p}/>}
                     <div className="ltr-content flex flex-wrap gap-1.5">
                       {p.tech.map((tc) => (
-                        <Badge key={tc} variant="secondary" className="font-mono text-[10px]">
+                        <Badge key={tc} variant="secondary" className="font-mono text-xs">
                           {tc}
                         </Badge>
                       ))}
@@ -294,7 +296,7 @@ export function Projects({
                         onClick={() => void copyProjectLink(p.name)}
                         aria-label={t(translations.projects.copyLink) + ": " + p.name}
                         title={t(translations.projects.copyLink)}
-                        className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 font-mono text-xs font-medium text-primary transition-colors active:scale-[0.98] hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:mt-2 lg:min-h-0 sm:px-0 sm:text-[11px]"
+                        className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 font-mono text-xs font-medium text-primary transition-colors active:scale-[0.98] hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:mt-2 lg:min-h-0 sm:px-0 sm:text-xs"
                       >
                         <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                         {t(translations.projects.copyLink)}

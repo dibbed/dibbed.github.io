@@ -13,8 +13,8 @@
       "fa": "یک API گفتار، با مسیر آفلاین مشخص."
     },
     "deck": {
-      "en": "A published Python SDK and CLI for online and local speech synthesis, with Persian Piper audio and optional service integrations.",
-      "fa": "SDK و CLI پایتون برای تولید گفتار آنلاین و محلی، با Piper فارسی و اتصال اختیاری سرویس‌ها."
+      "en": "One Python interface for turning text into speech, from network-based engines to Persian Piper voices that run offline. The SDK makes engine selection and model handling explicit.",
+      "fa": "یک رابط پایتون برای تبدیل متن به گفتار، از موتورهای آنلاین تا صداهای فارسی Piper که بدون اینترنت اجرا می‌شوند. انتخاب موتور و مدیریت مدل‌ها به‌صورت صریح انجام می‌شود."
     },
     "challenge": {
       "en": "Different speech engines have different network, model and voice constraints. A local-first workflow must not silently send private text to an online service when a local model is missing or fails.",
@@ -254,8 +254,8 @@
       "fa": "پخش پایدار به چیزی بیش از صف صوتی نیاز دارد."
     },
     "deck": {
-      "en": "Self-hosted Telegram audio/video streaming with helper-account pools, transactional playback queues, database and Redis isolation, and worker recovery.",
-      "fa": "پخش خودمیزبان صوت و تصویر تلگرام با استخر حساب کمکی، صف تراکنشی، جداسازی دیتابیس و Redis و بازیابی Worker."
+      "en": "A self-hosted streaming backend for Telegram groups, designed around the difficult parts of concurrent playback: persistent queues, helper accounts, isolated instances and recovery after failures.",
+      "fa": "بک‌اند پخش رسانه برای گروه‌های تلگرام روی سرور شخصی؛ با تمرکز بر چالش‌های پخش هم‌زمان: صف ماندگار، مدیریت حساب‌های کمکی، جداسازی نمونه‌ها و بازیابی پس از خطا."
     },
     "challenge": {
       "en": "Concurrent group requests, helper-account availability, interrupted media processing and separate bot instances can interfere with each other. Recovery must avoid presenting an uncertain playback operation as a verified success.",
