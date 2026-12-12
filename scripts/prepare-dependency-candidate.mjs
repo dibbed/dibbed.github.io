@@ -10,6 +10,14 @@ for(const file of candidates){
     console.log("SOURCE_CHANGE "+JSON.stringify([file,after]));
   }
 }
+// Vitest 5 no longer brings Node ambient types and Jest DOM needs its Vitest entry point.
+for (const [file,after] of [
+  ["tsconfig.app.json",fs.readFileSync("tsconfig.app.json","utf8").replace('"types": ["vitest/globals"]','"types": ["vitest/globals", "node", "@testing-library/jest-dom/vitest"]')],
+  ["src/test/setup.ts",fs.readFileSync("src/test/setup.ts","utf8").replace('import "@testing-library/jest-dom";','import "@testing-library/jest-dom/vitest";')]
+]){
+  fs.writeFileSync(file,after);
+  console.log("SOURCE_CHANGE "+JSON.stringify([file,after]));
+}
 const usesZod=walk("src").filter(p=>/\.(ts|tsx|js|jsx)$/.test(p)).some(p=>/["']zod(?:\/[^"']*)?["']/.test(fs.readFileSync(p,"utf8")));
 const pkg=JSON.parse(fs.readFileSync("package.json","utf8"));
 const locked=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
@@ -19,6 +27,11 @@ delete pkg.devDependencies["@vitejs/plugin-react-swc"];
 pkg.devDependencies["@vitejs/plugin-react"]="6.3.1";
 pkg.devDependencies.vite="8.4.2";
 pkg.devDependencies.vitest="5.1.2";
+pkg.devDependencies["@testing-library/jest-dom"]="8.0.0";
+pkg.devDependencies["typescript-eslint"]="8.75.0";
+// Tailwind config does not load typography; do not install this unused plugin.
+delete pkg.devDependencies["@tailwindcss/typography"];
+pkg.dependencies.mermaid="12.4.1";
 pkg.dependencies["react-router-dom"]="7.18.7";
 if(usesZod)pkg.dependencies.zod="4.6.7";
 else delete pkg.dependencies.zod;
