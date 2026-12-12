@@ -10,10 +10,10 @@ import { useLanguage } from "@/i18n/use-language";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { translations } from "@/i18n/translations";
 import { getResumeUrl } from "@/lib/utils";
-import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
+import { visitPortfolioSection } from "@/lib/portfolio-navigation";
 
-type SectionId = "hero" | "skills" | "experience" | "projects" | "education" | "contact";
-const SECTION_IDS: SectionId[] = ["hero", "projects", "experience", "skills", "education", "contact"];
+type SectionId = "research" | "for-teams" | "hero" | "skills" | "experience" | "projects" | "education" | "contact";
+const SECTION_IDS: SectionId[] = ["hero", "for-teams", "projects", "experience", "research", "skills", "education", "contact"];
 
 interface MobileBottomNavigationProps {
   onOpenTerminal: () => void;
@@ -91,7 +91,7 @@ export function MobileBottomNavigation({ onOpenTerminal, onOpenSearch }: MobileB
   const goTo = useCallback((id: SectionId) => {
     setMoreOpen(false);
     setActive(id);
-    navigateToPortfolioSection(id, isLightweight ? "auto" : "smooth");
+    visitPortfolioSection(id, isLightweight ? "auto" : "smooth");
   }, [isLightweight]);
 
   const doAction = (handler: () => void) => {
@@ -105,7 +105,7 @@ export function MobileBottomNavigation({ onOpenTerminal, onOpenSearch }: MobileB
     { id: "skills" as const, icon: Code2, label: t(translations.nav.skills) },
     { id: "contact" as const, icon: Mail, label: t(translations.nav.contact) },
   ];
-  const moreSelected = moreOpen || active === "education" || active === "experience";
+  const moreSelected = moreOpen || active === "education" || active === "experience" || active === "research" || active === "for-teams";
   const actionClass =
     "flex min-h-12 w-full items-center gap-3 rounded-xl border border-border/55 bg-card/60 px-3 py-2.5 text-start text-sm text-foreground transition-colors active:scale-[0.98] hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -147,7 +147,7 @@ export function MobileBottomNavigation({ onOpenTerminal, onOpenSearch }: MobileB
             onClick={() => setMoreOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={moreOpen}
-            aria-controls="mobile-more-sheet"
+            aria-controls={moreOpen ? "mobile-more-sheet" : undefined}
             aria-label={t(translations.nav.more)}
             aria-current={moreSelected ? "location" : undefined}
             className={"relative flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-0.5 py-1 transition-[background-color,color,transform] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" +
@@ -175,6 +175,8 @@ export function MobileBottomNavigation({ onOpenTerminal, onOpenSearch }: MobileB
             <SheetDescription className="text-xs">{t(translations.nav.moreDescription)}</SheetDescription>
           </SheetHeader>
           <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => goTo("for-teams")} className={actionClass}><BriefcaseBusiness aria-hidden="true" className="h-[18px] w-[18px] text-primary"/>{lang==="fa"?"همکاری":"Work with me"}</button>
+            <button type="button" onClick={() => goTo("research")} className={actionClass}><GraduationCap aria-hidden="true" className="h-[18px] w-[18px] text-primary"/>{lang==="fa"?"پژوهش":"Research"}</button>
             <button type="button" onClick={() => goTo("education")} className={actionClass}>
               <GraduationCap aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-primary" />
               {t(translations.nav.education)}

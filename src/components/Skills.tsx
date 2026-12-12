@@ -1,147 +1,45 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { caseStudyUrl } from "@/data/case-studies";
 import { skills } from "@/data/resume-data";
-import { Badge } from "@/components/ui/badge";
-import { SpotlightCard } from "@/components/SpotlightCard";
+import content from "@/data/portfolio-content.json";
 import { useLanguage } from "@/i18n/use-language";
-import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
-import { translations } from "@/i18n/translations";
-
-const RELATED_WORK: Record<string, { slug: string; name: string }> = {
-  Languages: { slug: "computerpilot-mcp", name: "ComputerPilot MCP" },
-  Frameworks: { slug: "tenant-rag", name: "TenantRAG" },
-  "Automation & Telegram": { slug: "computerpilot-mcp", name: "ComputerPilot MCP" },
-  "RAG & Language Tools": { slug: "tenant-rag", name: "TenantRAG" },
-  Databases: { slug: "tenant-rag", name: "TenantRAG" },
-  Infrastructure: { slug: "computerpilot-mcp", name: "ComputerPilot MCP" },
-  Security: { slug: "tenant-rag", name: "TenantRAG" },
-  "Research & Product": { slug: "psychology-atlas", name: "Psychology Atlas" },
+import { Badge } from "@/components/ui/badge";
+const Radar=lazy(()=>import("@/components/RadarChart"));
+const links: Record<string,string> = {
+  Languages:"computerpilot-mcp", Frameworks:"tenant-rag", "Automation & Telegram":"computerpilot-mcp",
+  "RAG & Language Tools":"tenant-rag", Databases:"tenant-rag", Infrastructure:"computerpilot-mcp",
+  Security:"tenant-rag", "Research & Product":"psychology-atlas",
 };
-const SkillRadarChart = lazy(() => import("@/components/RadarChart"));
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-};
-
-const bentoClasses = [
-  "sm:col-span-2 lg:col-span-2",
-  "sm:col-span-2 lg:col-span-2",
-  "sm:col-span-1 lg:col-span-1",
-  "sm:col-span-1 lg:col-span-1",
-  "sm:col-span-1 lg:col-span-2",
-  "sm:col-span-1 lg:col-span-1",
-  "sm:col-span-1 lg:col-span-1",
-  "sm:col-span-2 lg:col-span-2",
-];
-
-interface SkillsProps {
-  onFilterProjects?: (area: string) => void;
-}
-
-export function Skills({ onFilterProjects }: SkillsProps) {
-  const { t, lang } = useLanguage();
-  const radarRef = useRef<HTMLDivElement>(null);
-  const [radarVisible, setRadarVisible] = useState(false);
-
-  useEffect(() => {
-    const container = radarRef.current;
-    if (!container || typeof IntersectionObserver === "undefined") {
-      setRadarVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setRadarVisible(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "280px 0px" });
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
-  const { isLightweight } = useLightweightMode();
-
-  return (
-    <section id="skills" className="scroll-mt-24 px-4 py-14 sm:py-24">
-      <div className="mx-auto max-w-5xl">
-        <motion.h2
-          initial={isLightweight ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="mb-12 text-center font-mono text-3xl font-bold"
-        >
-          {t(translations.sections.technicalSkills)}
-        </motion.h2>
-
-        {/* Lazy-loaded interactive project focus map */}
-        <motion.div
-          initial={isLightweight ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          ref={radarRef}
-          className="mx-auto mb-8 hidden max-w-4xl sm:block"
-        >
-          <Suspense
-            fallback={
-              <div className="h-[420px] w-full rounded-lg border border-border/50 bg-card/50 animate-pulse" role="status" aria-label={lang === "fa" ? "در حال بارگذاری نمودار" : "Loading focus chart"} />
-            }
-          >
-            {radarVisible ? (
-              <SkillRadarChart onFilterProjects={onFilterProjects} />
-            ) : (
-              <div className="h-[420px] w-full rounded-lg border border-border/50 bg-card/50" aria-hidden="true" />
-            )}
-          </Suspense>
-        </motion.div>
-
-        <motion.div
-          variants={container}
-          initial={isLightweight ? false : "hidden"}
-          whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {skills.map((cat, ci) => (
-            <motion.div key={cat.category} variants={item} className={bentoClasses[ci] || ""}>
-              <SpotlightCard className="h-full p-5">
-                <h3 className="mb-3 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-                  {lang === "fa" ? cat.categoryFa : cat.category}
-                </h3>
-                <div className="ltr-content flex flex-wrap gap-1.5">
-                  {cat.items.map((sk) => (
-                    <Badge
-                      key={sk.name}
-                      variant={sk.level === "Expert" ? "default" : "secondary"}
-                      className="font-mono text-xs leading-5"
-                    >
-                      {sk.name}
-                      {sk.level && (
-                        <span className="ml-1.5 text-[9px] opacity-70">• {sk.level}</span>
-                      )}
-                    </Badge>
-                  ))}
-                </div>
-                {RELATED_WORK[cat.category] && (
-                  <Link to={caseStudyUrl(RELATED_WORK[cat.category].slug,lang)}
-                    className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    {lang === "fa" ? "پروژه مرتبط: " : "Related project: "}
-                    <span dir="ltr">{RELATED_WORK[cat.category].name}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                )}
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </motion.div>
+export function Skills({onFilterProjects}:{onFilterProjects?:(area:string)=>void}) {
+  const {lang,t}=useLanguage();
+  const fa=lang==="fa";
+  const [open,setOpen]=useState(false);
+  const groups=[["backend","Backend","بک‌اند"],["data","Data & retrieval","داده و بازیابی"],["systems","Automation & infrastructure","اتوماسیون و زیرساخت"],["frontend","Frontend","فرانت‌اند"]] as const;
+  return <section id="skills" className="scroll-mt-24 px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-5xl">
+      <div className="mb-6 rounded-xl border border-primary/25 bg-card/65 p-4">
+        <h2 className="text-xl font-bold">{fa?"چطور فکر می‌کنم و می‌سازم":"How I think & build"}</h2>
+        <p className="mt-2 text-sm leading-7 text-muted-foreground">{fa?"برایم مهم است بفهمم یک سیستم چرا به این شکل رفتار می‌کند، نه فقط اینکه کار کند. همین نگاه به مهندسی نرم‌افزار و پژوهش شناختی‌ام شکل می‌دهد.":"I want to understand why systems behave as they do, not just make them work. That perspective connects my software engineering and cognitive research."}</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">{(fa?[["نگاه سیستم‌محور","فهم وابستگی‌ها پیش از تغییر"],["پایداری در طراحی","توجه به خطا، بازیابی و رفتار قابل پیش‌بینی"],["شواهد به جای فرض","آزمون، اندازه‌گیری و بازبینی"]]:[["Systems thinking","Understand dependencies before changing them."],["Reliability by design","Plan for failure, recovery and predictable behavior."],["Evidence over assumptions","Test, measure and revisit conclusions."]]).map(([a,b])=><div key={a}><h3 className="text-sm font-semibold text-primary">{a}</h3><p className="text-sm leading-6 text-muted-foreground">{b}</p></div>)}</div>
       </div>
-    </section>
-  );
+      <h2 className="text-3xl font-bold">{fa?"مهارت‌های فنی":"Technical skills"}</h2>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {groups.map(([key,en,per])=><article key={key} className="rounded-xl border border-border bg-card/60 p-4">
+          <h3 className="font-semibold">{fa?per:en}</h3>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground" dir="ltr">{content.skills[key].split(" | ").join(" · ")}</p>
+        </article>)}
+      </div>
+      <details className="mt-4 rounded-lg border border-border px-4 py-3" onToggle={e=>setOpen(e.currentTarget.open)}>
+        <summary className="cursor-pointer font-semibold text-primary">{fa?"جزئیات مهارت‌ها و ارتباط با پروژه‌ها":"Skill evidence and interactive project map"}</summary>
+        {open&&<div className="mt-4 space-y-4">
+          <div className="hidden sm:block"><Suspense fallback={<p role="status">{fa?"در حال بارگذاری":"Loading chart"}</p>}><Radar onFilterProjects={onFilterProjects}/></Suspense></div>
+          <div className="grid gap-3 sm:grid-cols-2">{skills.map(cat=><article className="rounded-lg border border-border p-3" key={cat.category}>
+            <h3 className="mb-2 font-semibold">{fa?cat.categoryFa:cat.category}</h3><div className="flex flex-wrap gap-1.5" dir="ltr">{cat.items.map(sk=><Badge key={sk.name} variant="secondary">{sk.name}</Badge>)}</div>
+            {links[cat.category]&&<Link className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline" to={caseStudyUrl(links[cat.category],lang)}>{t({en:"Related project evidence",fa:"شواهد پروژه مرتبط"})}</Link>}
+          </article>)}</div>
+        </div>}
+      </details>
+    </div>
+  </section>;
 }

@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/i18n/use-language";
-import { mustPrepareSection, PREPARE_SECTION_NAVIGATION } from "@/lib/portfolio-navigation";
+import { mustPrepareSection, PREPARE_SECTION_NAVIGATION, readPortfolioHash } from "@/lib/portfolio-navigation";
 
 interface DeferredSectionProps {
   id: string;
@@ -12,7 +12,7 @@ interface DeferredSectionProps {
 
 function targetsSection(id: string): boolean {
   if (typeof window === "undefined") return false;
-  const hash = decodeURIComponent(window.location.hash.slice(1));
+  const hash = readPortfolioHash(window.location.hash);
   return hash === id || (id === "projects" && hash.startsWith("project-"));
 }
 
@@ -21,7 +21,7 @@ function targetsSection(id: string): boolean {
  * The placeholder remains a keyboard-accessible anchor, while IntersectionObserver,
  * direct hashes and a bounded idle fallback ensure the real content is available.
  */
-export function DeferredSection({ id, label, minHeight, children, rootMargin = "1500px 0px" }: DeferredSectionProps) {
+export function DeferredSection({ id, label, minHeight, children, rootMargin = "700px 0px" }: DeferredSectionProps) {
   const { lang } = useLanguage();
   const hostRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(() =>
@@ -33,7 +33,7 @@ export function DeferredSection({ id, label, minHeight, children, rootMargin = "
     const host = hostRef.current;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setLoaded(true);
-    }, { rootMargin });
+    }, { rootMargin: window.matchMedia("(max-width: 767px), (pointer: coarse)").matches ? "300px 0px" : rootMargin });
     if (host) observer.observe(host);
 
     // Allow non-scrolling users, screen readers and crawlers to reach the full DOM.

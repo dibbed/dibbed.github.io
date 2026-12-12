@@ -6,6 +6,7 @@
   const status = document.getElementById("status");
   const answer = document.getElementById("answer");
   const sources = document.getElementById("sources");
+  const fa=document.documentElement.lang==="fa";
   let examples = [];
   function render() {
     const row = examples.find(item => item.id === question.value);
@@ -25,7 +26,7 @@
       card.append(title, content);
       sources.append(card);
     }
-    status.textContent = "Reference example " + row.id;
+    status.textContent = (fa?"نمونه مرجع ":"Reference example ") + row.id;
   }
   function populate() {
     question.replaceChildren();
@@ -37,9 +38,19 @@
     }
     render();
   }
+  const tenant=document.getElementById("tenant-choice");
+  const tenantResult=document.getElementById("tenant-result");
+  const synthetic=[{tenant:"A",document:"A-101",title:fa?"سفارش نمونه الف":"Sample order A"},{tenant:"B",document:"B-201",title:fa?"سفارش نمونه ب":"Sample order B"}];
+  function showTenant(){
+    if(!tenant||!tenantResult)return;
+    const visible=synthetic.filter(row=>row.tenant===tenant.value);
+    tenantResult.textContent=visible.map(row=>row.document+" | "+row.title).join(", ");
+  }
+  tenant?.addEventListener("change",showTenant);
+  showTenant();
   language.addEventListener("change", populate);
   question.addEventListener("change", render);
-  fetch("examples.json").then(response => {
+  fetch("/try/examples.json").then(response => {
     if (!response.ok) throw new Error("Unable to load public examples");
     return response.json();
   }).then(data => {
@@ -47,7 +58,7 @@
     examples = data;
     populate();
   }).catch(() => {
-    status.textContent = "Examples could not be loaded. Open the source corpus using the link below.";
+    status.textContent = fa?"بارگذاری نمونه‌ها ناموفق بود. راهنمای پروژه را باز کنید.":"Examples could not be loaded. Open the source corpus using the link below.";
     language.disabled = true;
     question.disabled = true;
   });

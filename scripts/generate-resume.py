@@ -127,6 +127,27 @@ def persian(cfg):
         page.pdf(path=str(PUBLIC/cfg["file"]),prefer_css_page_size=True,print_background=True)
         browser.close()
 
+def text_export(cfg):
+    key=cfg["key"]
+    if key!="fa":
+        with fitz.open(PUBLIC/cfg["file"]) as doc:
+            content=doc[0].get_text(sort=True).strip()
+    else:
+        rows=["علی خلیلی",P["title"],P["location"],P["email"],P["site"],"https://"+P["github"],"https://"+P["telegram"],P["summary"]["fa"],"تجربه مستقل و فریلنسری"]
+        rows.extend(e["description"]["fa"] for e in DATA["experience"])
+        rows.append("پروژه‌های منتخب")
+        for name in cfg["projects"]:
+            project=PROJECTS[name]
+            rows.extend([name,project.get("cvFa",project["summary"]["fa"])])
+        rows.append("مهارت‌های فنی")
+        rows.extend(DATA["skills"].values())
+        rows.append("تحصیلات")
+        rows.extend(e["fa"]+" | "+e["institutionFa"] for e in DATA["education"])
+        rows.append("تاریخ بررسی: "+DATA["reviewed"])
+        content="\n".join(rows)
+    urls="\n".join(name+": https://github.com/dibbed/"+PROJECTS[name]["repo"] for name in cfg["projects"])
+    return content+"\n\n"+("پیوند پروژه‌ها" if key=="fa" else "Project links")+"\n"+urls+"\n"
+
 def digest(path):
     data = path.read_bytes()
     if path == SOURCE: data = data.replace(b"\r\n", b"\n")
@@ -138,6 +159,9 @@ def verify():
     for cfg in DATA["resumes"]:
         file=PUBLIC/cfg["file"]
         assert manifest["files"][cfg["file"]]==digest(file),f"CV hash mismatch: {file}"
+        txt_file=file.with_suffix(".txt")
+        assert txt_file.read_text(encoding="utf-8")==text_export(cfg),f"Stale text CV: {txt_file}"
+        assert manifest["files"][txt_file.name]==digest(txt_file),f"Text CV hash mismatch: {txt_file}"
         with fitz.open(file) as doc:
             assert len(doc)==1,f"Expected one page: {file}, got {len(doc)}"
             p=doc[0]; txt=p.get_text()
@@ -156,6 +180,7 @@ if __name__=="__main__":
         for cfg in DATA["resumes"]:
             if cfg["key"]=="fa": persian(cfg)
             else: english(cfg)
-        manifest={"reviewed":DATA["reviewed"],"source_sha256":digest(SOURCE),"files":{cfg["file"]:digest(PUBLIC/cfg["file"]) for cfg in DATA["resumes"]}}
+            (PUBLIC/cfg["file"]).with_suffix(".txt").write_text(text_export(cfg),encoding="utf-8",newline="\n")
+        manifest={"reviewed":DATA["reviewed"],"source_sha256":digest(SOURCE),"files":{name:digest(PUBLIC/name) for cfg in DATA["resumes"] for name in (cfg["file"],cfg["file"].replace(".pdf",".txt"))}}
         MANIFEST.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     verify()

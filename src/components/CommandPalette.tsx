@@ -3,7 +3,7 @@ import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { profile, projects } from "@/data/resume-data";
 import { getResumeUrl } from "@/lib/utils";
-import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
+import { visitPortfolioSection } from "@/lib/portfolio-navigation";
 import { useLanguage } from "@/i18n/use-language";
 import { translations } from "@/i18n/translations";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
@@ -43,11 +43,13 @@ interface CommandPaletteProps {
 export function CommandPalette({ open, onOpenChange, onOpenTerminal, onSelectProject }: CommandPaletteProps) {
   const setOpen = onOpenChange;
   const { resolvedTheme, setTheme } = useTheme();
-  const { t, toggleLang } = useLanguage();
+  const { t, toggleLang, lang } = useLanguage();
   const { isLightweight, manualLightweight, prefersReducedMotion, toggleLightweight } = useLightweightMode();
 
   const navItems = [
     { label: t(translations.nav.home), href: "#hero", icon: Home },
+    { label: lang==="fa"?"همکاری":"Work with me", href: "#for-teams", icon: Briefcase },
+    { label: lang==="fa"?"پژوهش":"Research", href: "#research", icon: GraduationCap },
     { label: t(translations.nav.projects), href: "#projects", icon: FolderGit2 },
     { label: t(translations.nav.skills), href: "#skills", icon: Code2 },
     { label: t(translations.nav.experience), href: "#experience", icon: Briefcase },
@@ -57,7 +59,7 @@ export function CommandPalette({ open, onOpenChange, onOpenTerminal, onSelectPro
 
   const scrollTo = (href: string) => {
     setOpen(false);
-    navigateToPortfolioSection(href.slice(1), isLightweight ? "auto" : "smooth");
+    visitPortfolioSection(href.slice(1), isLightweight ? "auto" : "smooth");
   };
 
   const toggleTheme = () => {
@@ -90,7 +92,7 @@ export function CommandPalette({ open, onOpenChange, onOpenTerminal, onSelectPro
   const downloadCV = () => {
     setOpen(false);
     const a = document.createElement("a");
-    a.href = getResumeUrl();
+    a.href = lang==="fa"?"/resume-fa.pdf":getResumeUrl();
     a.download = "Ali_Khalili_CV.pdf";
     a.click();
   };

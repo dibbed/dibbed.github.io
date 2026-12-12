@@ -13,8 +13,8 @@ const featured=content.projects.filter(p=>p.featured);
 assert.deepEqual(featured.map(p=>p.featured),[1,2,3,4,5]);
 assert.equal(new Set(featured.map(p=>p.caseSlug)).size,featured.length);
 assert.equal(content.projects.find(p=>p.repo==="rahvane").status,"paused");
-assert.equal(content.projects.find(p=>p.repo==="tenant-rag").beta,"2.0.0b1");
-assert.ok(content.projects.find(p=>p.repo==="tenant-rag").note.en.includes("unresolved advisories"));
+assert.equal(content.projects.find(p=>p.repo==="tenant-rag").beta,"2.0.0b2");
+assert.ok(content.projects.find(p=>p.repo==="tenant-rag").note.en.includes("not production-ready"));
 for(const p of content.projects){
   assert.ok(p.summary.en&&p.summary.fa&&p.status);
   const slug=p.repo==="TTSKit-multi-engine-tts"?"ttskit":p.repo;
@@ -27,6 +27,9 @@ for(const cv of content.resumes){
   const bytes=await read("public/"+cv.file);
   assert.equal(bytes.subarray(0,5).toString(),"%PDF-");
   assert.equal(hash(bytes),manifest.files[cv.file]);
+  const txt=cv.file.replace(/\.pdf$/,".txt");
+  assert.equal(hash(await read("public/"+txt)),manifest.files[txt]);
+  assert.equal(hash(await read("dist/"+txt)),manifest.files[txt]);
 }
 const media=await json("public/showcase/provenance.json");
 for(const asset of media){

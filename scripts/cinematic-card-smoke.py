@@ -31,7 +31,9 @@ with sync_playwright() as playwright:
         page.on("pageerror", lambda error: errors.append(str(error)))
         response = page.goto(base + "/", wait_until="domcontentloaded", timeout=30000)
         assert response.status == 200
+        page.locator("#cinematic-disclosure summary").click()
         stage = page.locator("#depth-showcase")
+        stage.wait_for(state="visible")
         assert stage.get_attribute("data-cinematic-mode") == "3d", (width, height)
 
         for lang in ("en", "fa"):
@@ -92,7 +94,9 @@ with sync_playwright() as playwright:
                                   is_mobile=True, has_touch=True)
     page = context.new_page()
     page.goto(base + "/", wait_until="domcontentloaded")
+    page.locator("#cinematic-disclosure summary").click()
     stage = page.locator("#depth-showcase")
+    stage.wait_for(state="visible")
     assert stage.get_attribute("data-cinematic-mode") == "accessible"
     assert stage.locator("a[href^='/case-studies/']").count() == 3
     print("PASS mobile accessible cards")

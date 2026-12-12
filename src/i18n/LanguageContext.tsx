@@ -1,3 +1,4 @@
+import { languageForPath, localizedPath } from "@/lib/locale";
 import { useState, useCallback, useEffect, type ReactNode } from "react";
 import type { Lang } from "./translations";
 import { LanguageContext } from "./language-context";
@@ -6,17 +7,7 @@ const STORAGE_KEY = "portfolio-lang";
 
 
 function readInitialLang(): Lang {
-  if (typeof window === "undefined") return "en";
-  if (window.location.pathname.startsWith("/fa/") || window.location.pathname === "/fa") return "fa";
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "fa") {
-      return saved;
-    }
-  } catch {
-    // Ignore storage access errors in restricted environments.
-  }
-  return "en";
+  return typeof window === "undefined" ? "en" : languageForPath(window.location.pathname);
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -24,23 +15,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage write errors.
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* optional preference */ }
+    const path = localizedPath(window.location.pathname, next);
+    if (path !== window.location.pathname) {
+      window.history.replaceState(window.history.state, "", path + window.location.search + window.location.hash);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
     }
   }, []);
 
-  const toggleLang = useCallback(() => {
-    setLangState((prev) => {
-      const next: Lang = prev === "en" ? "fa" : "en";
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage write errors.
-      }
-      return next;
-    });
+  const toggleLang = useCallback(() => setLang(lang === "en" ? "fa" : "en"), [lang, setLang]);
+
+  useEffect(() => {
+    const sync = () => setLangState(readInitialLang());
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
   }, []);
 
   const t = useCallback(

@@ -11,7 +11,7 @@ export function ProjectMedia({project}:{project:Project}) {
   const fa=lang==="fa";
   const shot=shots[project.name];
   if(shot) return <figure className="overflow-hidden rounded-lg border border-border/60 bg-background/70">
-    <a href={shot.href} target="_blank" rel="noopener noreferrer" aria-label={shot[lang]}><img src={shot.src} alt={shot[lang]} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-contain"/></a>
+    <a href={project.name==="ComputerPilot MCP"?(fa?"/fa": "")+"/try/#computerpilot":project.name==="Psychology Atlas"?(fa?"/fa":"")+"/try/#atlas":shot.href} target="_blank" rel="noopener noreferrer" aria-label={shot[lang]}><img src={shot.src} alt={shot[lang]} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-contain"/></a>
     <figcaption className="px-3 py-2 text-xs text-muted-foreground">{shot[lang]}</figcaption>
   </figure>;
   if(project.name==="TTSKit") return <div className="rounded-lg border border-border/60 bg-background/70 p-3">
@@ -24,12 +24,13 @@ export function ProjectMedia({project}:{project:Project}) {
     <div className="mt-3 grid grid-cols-2 gap-2 text-center font-mono text-xs" dir="ltr">
       {["Tenant A","Tenant B"].map(n=><div key={n} className="rounded-md border border-primary/30 p-2">{n}<div className="mt-2 rounded bg-primary/10 py-2">Scoped store</div></div>)}
     </div><p className="mt-2 text-xs text-muted-foreground">{fa?"نمودار مفهومی؛ نمونه‌های مرجع و دموی اجرایی جدا هستند.":"Illustrative isolation diagram; reference examples and executable demo are separate."}</p>
-    <a className="mt-2 inline-block text-xs font-semibold text-primary" href="https://github.com/dibbed/tenant-rag/blob/main/examples/two_tenant_demo.py">{fa?"دموی اجرایی":"Executable demo"}</a>
+    <a className="mt-2 inline-block text-xs font-semibold text-primary" href={(fa?"/fa":"")+"/try/#isolation"}>{fa?"مثال آموزشی و کد اجرای واقعی":"Interactive example and executable source"}</a>
   </div>;
   if(project.name==="Telegram Voice Streamer") return <div className="rounded-lg border border-border/60 bg-background/70 p-4">
     <p className="text-xs font-semibold text-primary">{fa?"گردش‌کار معماری پخش":"Playback architecture"}</p>
     <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs" dir="ltr">{["Queue","Helper pool","FFmpeg","Voice chat"].map((n,i)=><span key={n} className="rounded border border-border px-2 py-1">{i+1}. {n}</span>)}</div>
     <p className="mt-2 text-xs text-muted-foreground">{fa?"نمودار مفهومی، نه اسکرین‌شات پخش زنده.":"Illustrative flow, not a live playback screenshot."}</p>
+    <a className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary" href={(fa?"/fa":"")+"/try/#voice-streamer"}>{fa?"شواهد و نحوه نصب":"Evidence and setup"}</a>
   </div>;
   return null;
 }

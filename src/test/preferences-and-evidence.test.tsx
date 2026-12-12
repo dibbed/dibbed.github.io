@@ -37,7 +37,7 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe("saved user preferences", () => {
-  it("remembers Persian, including the document direction after remount", () => {
+  it("keeps the explicit language URL and document direction after remount", () => {
     const view = render(
       <LanguageProvider>
         <LanguageProbe />
@@ -47,6 +47,7 @@ describe("saved user preferences", () => {
     expect(screen.getByTestId("language").textContent).toBe("fa");
     expect(localStorage.getItem("portfolio-lang")).toBe("fa");
     expect(document.documentElement.dir).toBe("rtl");
+    expect(window.location.pathname).toBe("/fa/");
     view.unmount();
     render(
       <LanguageProvider>
@@ -55,6 +56,13 @@ describe("saved user preferences", () => {
     );
     expect(screen.getByTestId("language").textContent).toBe("fa");
     expect(document.documentElement.lang).toBe("fa");
+  });
+
+  it("uses explicit English paths even after a saved Persian preference", () => {
+    localStorage.setItem("portfolio-lang", "fa");
+    window.history.replaceState({}, "", "/case-studies/ttskit/");
+    render(<LanguageProvider><LanguageProbe /></LanguageProvider>);
+    expect(screen.getByTestId("language").textContent).toBe("en");
   });
 
   it("remembers manual lightweight mode on reload", () => {

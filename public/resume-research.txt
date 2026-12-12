@@ -1,0 +1,50 @@
+ALI KHALILI
+PSYCHOLOGY STUDENT | COMPUTATIONAL RESEARCH
+Gorgan, Iran                ali0.0kh1380@gmail.com
+github.com/dibbed               dibbed.github.io                t.me/dibbed
+
+Psychology student combining cognitive measurement with Python-based analysis. My research
+examines how reaction-time scoring and response sequences affect interpretation of behavioral data.
+Exploratory work; not peer reviewed.
+
+RESEARCH INTERESTS & METHODS
+
+Cognitive measurement and secondary-data analysis: paired Stroop/Flanker scores, 10% tail trimming and
+ICC(A,1); context-conditioned adjacency of slow correct Go responses in public stop-signal datasets.
+Reproducible protocols and aggregate results, with explicit uncertainty.
+SELECTED EXPLORATORY STUDIES & SOFTWARE
+RT Retest Transfer
+Compared reaction-time trimming across paired Stroop/Flanker sessions using agreement estimates; all
+four simultaneous intervals include zero. Exploratory, not peer-reviewed.
+ADHD Reaction-Time Clustering
+Analyzed two public stop-signal datasets using context-conditioned response sequences; neither
+contrast establishes greater clustering in ADHD. Non-diagnostic.
+Reaction-Time Clustering Utility
+Built MIT-licensed research tooling for a context-conditioned adjacency statistic, with synthetic examples
+and reproducible computation.
+Psychology Atlas
+Built a Persian learning platform with Django/DRF and Next.js, connected concepts, scientific references
+and learner workspaces; educational, non-diagnostic.
+
+TECHNICAL SKILLS
+
+Python | asyncio | FastAPI | Django/DRF | REST APIs | SQLAlchemy | Alembic | pytest
+PostgreSQL | Redis | MongoDB | SQLite | RAG | vector retrieval
+Reaction-time analysis | reproducibility | reliability estimation
+EDUCATION
+
+Bachelor's in Psychology (in progress) - Islamic Azad University, Gorgan
+Associate Degree in Computer Studies (completed) - Islamic Azad University, Gorgan
+Persian: native | English: technical documentation and communication
+
+
+
+
+
+ALI KHALILI  | Reviewed 2026-12-12
+
+Project links
+RT Retest Transfer: https://github.com/dibbed/rt-retest-transfer-research
+ADHD Reaction-Time Clustering: https://github.com/dibbed/adhd-rt-clustering-public
+Reaction-Time Clustering Utility: https://github.com/dibbed/adhd-rt-clustering-code
+Psychology Atlas: https://github.com/dibbed/psychology-atlas

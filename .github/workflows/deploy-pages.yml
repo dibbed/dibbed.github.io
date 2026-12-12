@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install locked dependencies
@@ -39,6 +39,7 @@ jobs:
         run: npm run test
 
       - name: Build
+        id: build
         run: npm run build
 
       - name: Set up Python for project guides
@@ -49,6 +50,7 @@ jobs:
           cache-dependency-path: requirements-docs.txt
 
       - name: Build searchable guides
+        id: guides
         run: |
           python -m pip install -r requirements-docs.txt pymupdf==1.24.11
           python -m mkdocs build --strict
@@ -60,12 +62,59 @@ jobs:
       - name: Browser release smoke
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
-          python scripts/portfolio-release-smoke.py
+          python -m playwright install --with-deps chromium firefox webkit
+          result=0
+          for browser in chromium firefox webkit; do
+            python scripts/portfolio-release-smoke.py --browser "$browser" || result=1
+          done
+          exit "$result"
+
+      - name: Route metadata verification
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
+        run: python scripts/verify-seo.py
+
+      - name: Dependency audit (zero known advisories)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
+        run: |
+          mkdir -p quality-reports
+          npm audit --json > quality-reports/npm-audit.json || true
+          npm audit --omit=dev --json > quality-reports/npm-audit-runtime.json || true
+          node -e 'for(const p of ["npm-audit","npm-audit-runtime"]){const r=require("./quality-reports/"+p+".json");if(!r.metadata)throw Error("Audit unavailable: "+p);console.log(p,JSON.stringify(r.metadata.vulnerabilities));for(const [n,v] of Object.entries(r.vulnerabilities||{})) console.log(n,v.severity,JSON.stringify(v.fixAvailable));if(r.metadata.vulnerabilities.total!==0)process.exitCode=1;}'
+
+      - name: Accessibility and page length audit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
+        run: |
+          npm pack axe-core@4.10.3 --pack-destination "$RUNNER_TEMP" --silent
+          tar -xzf "$RUNNER_TEMP/axe-core-4.10.3.tgz" -C "$RUNNER_TEMP" package/axe.min.js
+          python scripts/portfolio-quality.py --axe "$RUNNER_TEMP/package/axe.min.js"
+
+      - name: Lighthouse lab measurements
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
+        run: |
+          mkdir -p quality-reports
+          python scripts/serve-release.py --port 4173 --directory dist > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          for locale in en fa; do
+            route=""; if [ "$locale" = fa ]; then route="fa/"; fi
+            for device in mobile desktop; do
+              args=(); if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "http://127.0.0.1:4173/$route" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="quality-reports/lighthouse-$locale-$device.json" --quiet
+            done
+          done
+          node scripts/report-lighthouse.mjs
+
+      - name: Upload QA reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-quality-reports
+          path: quality-reports/
+          if-no-files-found: ignore
 
       - name: Verify output assets
         run: |
           test -f dist/index.html
+          test -f dist/build-info.json
           # Deep GitHub Pages routes must load root-absolute JS/CSS assets.
           grep -Eq 'src="/assets/' dist/index.html
           grep -Eq 'href="/assets/' dist/index.html
@@ -106,3 +155,48 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+  verify-public:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Confirm deployed commit and public pages
+        run: |
+          set -e
+          mkdir -p quality-reports
+          for i in {1..30}; do
+            if curl -fsS --max-time 10 "https://dibbed.github.io/build-info.json?sha=$GITHUB_SHA" | grep -Fq "$GITHUB_SHA"; then
+              echo "LIVE_COMMIT $GITHUB_SHA"
+              break
+            fi
+            if [ "$i" = 30 ]; then echo "Public build identity not confirmed"; exit 1; fi
+            sleep 5
+          done
+          for route in "" "fa/" "resume.pdf" "resume-ai.pdf" "resume-research.pdf" "resume-fa.pdf" "resume.txt" "fa/try/" "try/" "sitemap.xml"; do
+            curl -fsSL --max-time 20 -o /dev/null -w "PUBLIC_HTTP %{http_code} %{url_effective}\n" "https://dibbed.github.io/$route"
+          done
+      - name: Lighthouse on published GitHub Pages (mobile and desktop)
+        run: |
+          for locale in en fa; do
+            route=""; if [ "$locale" = fa ]; then route="fa/"; fi
+            for device in mobile desktop; do
+              args=(); if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "https://dibbed.github.io/$route" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="quality-reports/lighthouse-$locale-$device.json" --quiet
+            done
+          done
+          node scripts/report-lighthouse.mjs
+      - name: Upload public QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-public-quality-reports
+          path: quality-reports/
+          if-no-files-found: warn

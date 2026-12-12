@@ -34,5 +34,50 @@
     "sha": "4619370e71214997f0158adc01a28d72d4fd0ca9",
     "size": 130067,
     "sha256": "2452dd7833be287d097ad4591d1ab285d0576f4d6d6f6830b31756531fce192a"
+  },
+  {
+    "repo": "computerpilot-mcp",
+    "commit": "b0eafd880092408c9f9cdb07521217e9e6c20d82",
+    "path": "docs/media/browser-walkthrough-v0.11.0.gif",
+    "name": "computerpilot-walkthrough.gif",
+    "sha": "4887d0275cb371f035e641896b85d27f82716da1",
+    "size": 57649,
+    "sha256": "beeabd921cc5ec42785ba61337b8bfd2bcc55484be07e5e97f677354557d8aa6"
+  },
+  {
+    "repo": "psychology-atlas",
+    "commit": "989a29a95ba5bb56d851e61d5e4b012434c82bba",
+    "path": "docs/images/concepts.png",
+    "name": "atlas-concepts.png",
+    "sha": "47cb871278bc26dd8e0cee0ecab1652267b38786",
+    "size": 189296,
+    "sha256": "e8311be238511a16db2904bb49c50eaec3af4341ba95d68b42db433f85aa21dd"
+  },
+  {
+    "repo": "psychology-atlas",
+    "commit": "989a29a95ba5bb56d851e61d5e4b012434c82bba",
+    "path": "docs/images/map.png",
+    "name": "atlas-map.png",
+    "sha": "26884c8b40e6da02eb17e32f2aeb6e1cec704018",
+    "size": 202178,
+    "sha256": "1f4a50742bda9bfad4b2711cc0cea0ec6b45dfaa5fe6bb8dc4354f4858fa2621"
+  },
+  {
+    "repo": "cli-orchestrator",
+    "commit": "79de1534c1cd48f705eca0d67c4bbcd1545cb156",
+    "path": "docs/media/mock-transcript.png",
+    "name": "cli-mock-transcript.png",
+    "sha": "3f64359bd2ce392219f5fa4cdec4a3eafca2c7f9",
+    "size": 46741,
+    "sha256": "841c6296ac417af8ac2a9756a8a3ca24a7283695d1ef4c9130e417b6fcfa982b"
+  },
+  {
+    "repo": "cli-orchestrator",
+    "commit": "79de1534c1cd48f705eca0d67c4bbcd1545cb156",
+    "path": "docs/media/mock-run.txt",
+    "name": "cli-mock-run.txt",
+    "sha": "0fc6e34212e3979fb11ae85d8b431371227e3c96",
+    "size": 1081,
+    "sha256": "db266c194f29a936af8d9e7bba926680b89e2450b42bc2ac058d91f52cc02ce8"
   }
 ]

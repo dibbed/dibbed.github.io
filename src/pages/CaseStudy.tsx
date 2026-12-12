@@ -93,7 +93,7 @@ function CaseStudyContent({ item }: { item: CaseStudy }) {
             <a href={isFa?"/resume-fa.pdf":getResumeUrl()} download="Ali_Khalili_CV.pdf" className="hidden min-h-10 items-center gap-2 rounded-lg px-3 font-mono text-xs text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline-flex">
               <FileDown className="h-4 w-4" aria-hidden="true" />{labels.cv}
             </a>
-            <button type="button" onClick={() => { toggleLang(); if (window.location.pathname.includes("/case-studies/")) window.history.replaceState({}, "", caseStudyUrl(item.slug,isFa?"en":"fa")+window.location.hash); }} aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" onClick={toggleLang} aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <Languages className="h-4 w-4" aria-hidden="true" />
             </button>
             <button type="button" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} aria-label={isFa ? "تغییر تم" : "Toggle theme"} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">

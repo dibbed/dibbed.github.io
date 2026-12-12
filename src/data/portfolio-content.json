@@ -163,7 +163,7 @@
       "repo": "tenant-rag",
       "status": "published",
       "version": "1.0.0",
-      "beta": "2.0.0b1",
+      "beta": "2.0.0b2",
       "featured": 2,
       "summary": {
         "en": "Add document search and retrieval to a multi-tenant SaaS without mixing customer data. TenantRAG combines PostgreSQL row-level security with scoped vector search and bilingual retrieval.",
@@ -181,8 +181,8 @@
         "url": "/try/#retrieval"
       },
       "note": {
-        "en": "Version 1.0.0 is the documented stable baseline. The 2.0.0b1 beta is for local core evaluation only, not production-ready; optional extras have unresolved advisories.",
-        "fa": "نسخه 1.0.0 مبنای پایدار مستندات است. بتای 2.0.0b1 صرفاً برای ارزیابی محلی هسته است و برای محیط عملیاتی آماده نیست؛ برخی وابستگی‌های اختیاری هشدارهای حل‌نشده دارند."
+        "en": "Version 1.0.0 is the documented stable baseline. The 2.0.0b2 beta addresses audited dependency families and excludes Chroma. It remains limited to isolated local evaluation, one worker and one dataset owner, not production-ready; migration, concurrency, quality and soak gates are pending.",
+        "fa": "نسخه 1.0.0 مبنای پایدار مستندات است. بتای 2.0.0b2 وابستگی‌های ممیزی‌شده را اصلاح و Chroma را از مسیر نصب حذف کرده است. بتا همچنان برای ارزیابی محلی ایزوله با یک Worker و یک مالک داده است و برای محیط عملیاتی آماده نیست؛ آزمون‌های مهاجرت، هم‌زمانی، کیفیت و پایداری طولانی باقی مانده‌اند."
       },
       "caseSlug": "tenant-rag",
       "cvFa": "بازیابی اسناد فارسی و انگلیسی با FastAPI، جداسازی داده مشتریان و کنترل دسترسی ردیفی PostgreSQL."

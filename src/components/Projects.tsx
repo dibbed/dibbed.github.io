@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { caseStudies, caseStudyUrl } from "@/data/case-studies";
-import { motion } from "framer-motion";
 import { Github, ExternalLink, Search, X, Link2 } from "lucide-react";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { projects, type Project } from "@/data/resume-data";
@@ -11,7 +10,6 @@ import { ArchitectureLauncher } from "@/components/ArchitectureLauncher";
 import { toast } from "sonner";
 import { projectAnchor, projectShareUrl } from "@/lib/project-links";
 import { useLanguage } from "@/i18n/use-language";
-import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { translations } from "@/i18n/translations";
 
 const FOCUS_AREAS = [
@@ -47,7 +45,6 @@ export function Projects({
   onSearchChange,
 }: ProjectsProps) {
   const { t, lang } = useLanguage();
-  const { isLightweight } = useLightweightMode();
 
   const isFiltered = activeFilter !== "All" || searchQuery.trim().length > 0;
 
@@ -95,7 +92,7 @@ export function Projects({
   );
 
   return (
-    <section id="projects" className="scroll-mt-24 px-4 py-14 sm:py-24">
+    <section id="projects" className="scroll-mt-24 px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-5xl">
           <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
             <a href={lang==="fa"?"/fa/try/":"/try/"} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary/40 px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10 focus-visible:outline focus-visible:outline-2">
@@ -105,17 +102,14 @@ export function Projects({
               {lang === "fa" ? "راهنمای جست‌وجوپذیر پروژه‌ها" : "Searchable project guides"}
             </a>
           </div>
-        <motion.h2
-          initial={isLightweight ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+        <h2
           className="mb-8 text-center text-3xl font-bold"
         >
           {t(translations.sections.projects)}
-        </motion.h2>
+        </h2>
 
         {/* Interactive Filter Bar & Quick Search */}
-        <div className="mb-10 flex flex-col gap-3 rounded-xl border border-border/60 bg-card/55 p-3.5 backdrop-blur-sm md:flex-row md:items-center md:justify-between">
+        <div className="mb-5 flex flex-col gap-3 rounded-xl border border-border/60 bg-card/55 p-3.5 backdrop-blur-sm md:flex-row md:items-center md:justify-between">
           <div
             className="mobile-filter-rail -mx-1 flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
             role="group"
@@ -177,7 +171,7 @@ export function Projects({
 
         {/* Five products, one concise responsive card per project. */}
         {!isFiltered && featuredProjects.length > 0 && (
-          <div className="mb-10">
+          <div className="mb-5">
             <h2 className="mb-4 text-xl font-bold">{lang === "fa" ? "پروژه‌های شاخص" : "Featured products"}</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {featuredProjects.map((p, index) => (

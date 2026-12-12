@@ -10,7 +10,7 @@ Follow the tested bilingual onboarding guides ([EN](https://github.com/dibbed/te
 
 ## Release update (11 December 2026)
 
-The documented stable package is **1.0.0**. [2.0.0b1](https://github.com/dibbed/tenant-rag/releases/tag/v2.0.0b1) is a core-only local evaluation beta, not a production recommendation. Use one worker and one dataset owner, synthetic data and default FAISS; no multi-host writers. Optional extras have unresolved dependency advisories. Read the [beta scope](https://github.com/dibbed/tenant-rag/blob/main/docs/PUBLISHING.md#20-beta-scope). Earlier evaluation results below describe their original version, not the beta.
+The documented stable package is **1.0.0**. [2.0.0b2](https://github.com/dibbed/tenant-rag/releases/tag/v2.0.0b2) is a security and compatibility beta for isolated local evaluation, not a production recommendation. Audited dependency families were remediated and Chroma was excluded. Use one worker and one dataset owner, synthetic data and default FAISS; no multi-host writers. Migration, concurrency, quality and soak gates remain pending. Read the [pinned support matrix](https://github.com/dibbed/tenant-rag/blob/2aa94315e259be708c853b9f8a0fb309c65462de/docs/releases/phase7/SUPPORT_MATRIX.md). Earlier evaluation results below describe their original version, not the beta.
 
 ## Architecture, decisions, and comparison
 

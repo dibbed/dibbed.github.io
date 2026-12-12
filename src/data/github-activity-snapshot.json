@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-11T21:01:26+00:00",
+  "source": "https://api.github.com/users/dibbed/repos?per_page=100&sort=pushed",
+  "repos": [
+    {
+      "repo": "tenant-rag",
+      "date": "2026-12-11T20:49:31Z",
+      "message": "Multi-tenant RAG framework for SaaS: FastAPI, tenant-scoped stores and caches, English/Persian BM25 and vector retrieval, reranking and offline evaluation."
+    },
+    {
+      "repo": "computerpilot-mcp",
+      "date": "2026-12-11T19:53:50Z",
+      "message": "Local-first MCP server for computer use and AI automation: files, code, terminal, browser, Windows desktop, documents, durable jobs and recovery."
+    },
+    {
+      "repo": "rahvane",
+      "date": "2026-12-11T16:40:10Z",
+      "message": "Alpha routing and travel-time evaluation backend using Valhalla, with Persian web and Android planners, route comparison and opt-in trip timing."
+    },
+    {
+      "repo": "psychology-atlas",
+      "date": "2026-12-09T23:20:28Z",
+      "message": "Persian-first psychology learning platform: knowledge graphs, neuroscience references, spaced repetition, educational cases and governed content management."
+    },
+    {
+      "repo": "nginx-ssl-auto",
+      "date": "2026-12-07T19:48:46Z",
+      "message": "Python CLI for Nginx reverse proxies and Let's Encrypt TLS using Certbot, with configuration validation, staged writes and previous-state rollback."
+    }
+  ]
+}

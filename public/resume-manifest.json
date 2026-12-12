@@ -1,10 +1,14 @@
 {
   "reviewed": "2026-12-12",
-  "source_sha256": "93e118fe076a2fba1f7f514e40919fbd4057e7d67db867e40ee6a8d68b65f42f",
+  "source_sha256": "12f4222d14c07c99758fc6b623a4da375329584b723ccf6bf963be1facb45ef7",
   "files": {
     "resume.pdf": "00d83d0c45fd67c17ac214fd7e1481793996a23779d2d8c12d9746fc22764120",
     "resume-ai.pdf": "fa8c3333ad9ff9676e3ad79e11ddcf36c65a1ae6ff9054d69a8e06b1037e2c5d",
     "resume-research.pdf": "d9885e0151970cd1670ba2542f22c6b22aadc5f5056c23a86865f45ffcf4cdef",
-    "resume-fa.pdf": "e87690d573e87bd32259020e05fbb4a873ed4c4503eab97014a648a063d2627a"
+    "resume-fa.pdf": "e87690d573e87bd32259020e05fbb4a873ed4c4503eab97014a648a063d2627a",
+    "resume.txt": "26c498f3b609d498fe6848b05067e369ebc9e47b82ee8bfbdb78f884ad7facf5",
+    "resume-ai.txt": "301580c93e342ba7d364756e278b98dc293b2ad4e5ea4b0a1c4b3c2134aac1db",
+    "resume-research.txt": "ffd02852e4c3894fd7cbc4df24d42a929fc481229c9bc47333c1ad43d1fd60a7",
+    "resume-fa.txt": "379f0287a1c92455855bd8b5953cc074e8f722bca15e87d38389c41fcef12e82"
   }
 }

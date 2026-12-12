@@ -12,7 +12,7 @@ export const DEFERRED_SECTION_ORDER = [
 ] as const;
 
 function sectionOf(anchor: string): string {
-  return anchor.startsWith("project-") ? "projects" : anchor;
+  return anchor.startsWith("project-") && anchor !== "project-inquiry" ? "projects" : anchor;
 }
 
 export function mustPrepareSection(section: string, destination: string): boolean {
@@ -126,4 +126,16 @@ export function navigateToPortfolioSection(
     window.requestAnimationFrame(tick);
   };
   window.requestAnimationFrame(tick);
+}
+
+export function readPortfolioHash(hash: string): string {
+  try { return decodeURIComponent(hash.replace(/^#/, "")); }
+  catch { return ""; }
+}
+
+export function visitPortfolioSection(anchor: string, behavior: ScrollBehavior = "auto"): void {
+  if (typeof window === "undefined") return;
+  const hash = "#" + encodeURIComponent(anchor);
+  if (window.location.hash !== hash) window.history.pushState(window.history.state, "", hash);
+  navigateToPortfolioSection(anchor, behavior);
 }
