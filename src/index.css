@@ -14,19 +14,19 @@
     --popover-foreground: 215 28% 20%;
 
     /* WCAG AA >= 4.5:1 contrast on light surfaces */
-    --primary: 162 88% 24%;
+    --primary: 162 88% 19%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 20% 92%;
     --secondary-foreground: 215 28% 22%;
 
     --muted: 210 20% 93%;
-    --muted-foreground: 215 18% 38%;
+    --muted-foreground: 215 18% 31%;
 
     --accent: 210 20% 92%;
     --accent-foreground: 215 28% 22%;
 
-    --destructive: 0 76% 48%;
+    --destructive: 0 76% 37%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 20% 84%;
@@ -286,3 +286,9 @@ html[lang="fa"] :is(h1,h2,h3,p,button,a,label,summary) { letter-spacing: normal;
 }
 html.lightweight-mode .depth-stage-grid,
 html.lightweight-mode .hero-depth-orbit { display: none; }
+
+/* Static ambient backdrop on touch screens; avoid full-viewport canvas and backdrop blur. */
+@media (max-width: 1023px), (pointer: coarse) {
+  body { background-image: radial-gradient(ellipse at 50% 0%, hsl(var(--primary) / .07), transparent 650px); background-repeat:no-repeat; }
+  nav { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background-color:hsl(var(--background) / .98) !important; }
+}

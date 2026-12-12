@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect, lazy, Suspense } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNavigation } from "@/components/MobileBottomNavigation";
 import { Hero } from "@/components/Hero";
@@ -9,18 +8,18 @@ import { DeferredSection } from "@/components/DeferredSection";
 import { OptionalShowcase } from "@/components/OptionalShowcase";
 import { ScrollStage } from "@/components/ScrollStage";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { MatrixRain } from "@/components/MatrixRain";
-import { BootSequence } from "@/components/BootSequence";
 import { useKonamiCode } from "@/hooks/use-konami-code";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { useLanguage } from "@/i18n/use-language";
 import { translations } from "@/i18n/translations";
 import { projectAnchor } from "@/lib/project-links";
-import { projects } from "@/data/resume-data";
+import content from "@/data/portfolio-content.json";
 import { shouldSkipIntro } from "@/lib/mobile-ux";
 import { navigateToPortfolioSection, readPortfolioHash, visitPortfolioSection } from "@/lib/portfolio-navigation";
 
 // Command UIs and their dependencies are loaded only on first use.
+const MatrixRain = lazy(() => import("@/components/MatrixRain").then(m=>({default:m.MatrixRain})));
+const BootSequence = lazy(() => import("@/components/BootSequence").then(m=>({default:m.BootSequence})));
 const CommandPalette = lazy(() => import("@/components/CommandPalette").then((m) => ({ default: m.CommandPalette })));
 const MiniTerminal = lazy(() => import("@/components/MiniTerminal").then((m) => ({ default: m.MiniTerminal })));
 // Independent below-the-fold sections do not compete with the hero on first load.
@@ -84,7 +83,7 @@ const Index = () => {
       if (!window.location.hash.startsWith("#")) { navigateToPortfolioSection("hero", "auto"); return; }
       const anchor = readPortfolioHash(window.location.hash);
       const sections = ["hero", "for-teams", "projects", "skills", "experience", "github-activity", "education", "contact", "research", "resumes", "project-inquiry"];
-      const sharedProject = projects.some((project) => projectAnchor(project.name) === anchor);
+      const sharedProject = content.projects.some((project) => projectAnchor(project.name) === anchor);
       if (!sections.includes(anchor) && !sharedProject) return;
       if (anchor === "project-inquiry") { const inquiry = document.getElementById(anchor); if (inquiry instanceof HTMLDetailsElement) inquiry.open = true; }
       navigateToPortfolioSection(anchor, "auto");
@@ -140,9 +139,7 @@ const Index = () => {
 
   return (
     <>
-      <AnimatePresence>
-        {!booted && <BootSequence onComplete={handleBootComplete} />}
-      </AnimatePresence>
+      {!booted && <Suspense fallback={null}><BootSequence onComplete={handleBootComplete} /></Suspense>}
 
       <a
         href="#main-content"
@@ -152,10 +149,8 @@ const Index = () => {
       </a>
 
       {/* No opaque bg-background here so OrbitalVoid canvas stays visible behind sections */}
-      <motion.div
-        initial={isLightweight ? false : { opacity: 0 }}
-        animate={{ opacity: booted ? 1 : 0 }}
-        transition={{ duration: isLightweight ? 0 : 0.45 }}
+      <div
+        style={{visibility:booted?"visible":"hidden"}}
         className="relative z-10 min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0"
       >
         <ScrollProgress />
@@ -181,11 +176,11 @@ const Index = () => {
             />
           )}
         </Suspense>
-        <MatrixRain active={matrixActive} />
+        {matrixActive && <Suspense fallback={null}><MatrixRain active={matrixActive} /></Suspense>}
         <main id="main-content" tabIndex={-1} className="relative">
           <Hero />
           <HiringTrail />
-          <DeferredSection id="projects" label="Projects" minHeight={1250} rootMargin="1800px 0px">
+          <DeferredSection id="projects" label="Projects" minHeight={1250} rootMargin="700px 0px">
             <ScrollStage>
               <Projects
                 activeFilter={projectFilter}
@@ -215,7 +210,7 @@ const Index = () => {
             <ScrollStage><Contact /></ScrollStage>
           </DeferredSection>
         </main>
-      </motion.div>
+      </div>
     </>
   );
 };

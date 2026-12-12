@@ -40,6 +40,6 @@ finally:server.shutdown()
 Path("quality-reports").mkdir(exist_ok=True)
 Path("quality-reports/accessibility.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
 for row in rows:
-    print(json.dumps({**row,"violations":[{"id":v["id"],"nodes":len(v["nodes"])} for v in row["violations"]]},ensure_ascii=False))
+    print(json.dumps(row,ensure_ascii=False))
 # Report every violation, and gate definite serious/critical automated issues.
 assert not any(v["impact"] in ("critical","serious") for row in rows for v in row["violations"]),"Serious accessibility violations; inspect the artifact."

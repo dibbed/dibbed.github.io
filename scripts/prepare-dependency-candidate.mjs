@@ -12,10 +12,13 @@ for(const file of candidates){
 }
 const usesZod=walk("src").filter(p=>/\.(ts|tsx|js|jsx)$/.test(p)).some(p=>/["']zod(?:\/[^"']*)?["']/.test(fs.readFileSync(p,"utf8")));
 const pkg=JSON.parse(fs.readFileSync("package.json","utf8"));
+const locked=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
+// Preserve all unchanged direct dependency versions while re-resolving peer edges.
+for(const group of ["dependencies","devDependencies"])for(const name of Object.keys(pkg[group])){const v=locked.packages["node_modules/"+name]?.version;if(v)pkg[group][name]=v;}
 delete pkg.devDependencies["@vitejs/plugin-react-swc"];
 pkg.devDependencies["@vitejs/plugin-react"]="6.3.1";
 pkg.devDependencies.vite="8.4.2";
-pkg.devDependencies.vitest="4.1.12";
+pkg.devDependencies.vitest="5.1.2";
 pkg.dependencies["react-router-dom"]="7.18.7";
 if(usesZod)pkg.dependencies.zod="4.6.7";
 else delete pkg.dependencies.zod;

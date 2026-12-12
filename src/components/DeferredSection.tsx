@@ -21,7 +21,7 @@ function targetsSection(id: string): boolean {
  * The placeholder remains a keyboard-accessible anchor, while IntersectionObserver,
  * direct hashes and a bounded idle fallback ensure the real content is available.
  */
-export function DeferredSection({ id, label, minHeight, children, rootMargin = "1500px 0px" }: DeferredSectionProps) {
+export function DeferredSection({ id, label, minHeight, children, rootMargin = "700px 0px" }: DeferredSectionProps) {
   const { lang } = useLanguage();
   const hostRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(() =>
@@ -33,7 +33,7 @@ export function DeferredSection({ id, label, minHeight, children, rootMargin = "
     const host = hostRef.current;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setLoaded(true);
-    }, { rootMargin });
+    }, { rootMargin: window.matchMedia("(max-width: 767px), (pointer: coarse)").matches ? "300px 0px" : rootMargin });
     if (host) observer.observe(host);
 
     // Allow non-scrolling users, screen readers and crawlers to reach the full DOM.

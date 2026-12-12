@@ -2,7 +2,7 @@ import { ProjectInquiry } from "@/components/ProjectInquiry";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Mail, Server, Workflow } from "lucide-react";
 import content from "@/data/portfolio-content.json";
-import { caseStudyUrl } from "@/data/case-studies";
+import { caseStudyUrl } from "@/lib/case-study-url";
 import { useLanguage } from "@/i18n/use-language";
 import { visitPortfolioSection } from "@/lib/portfolio-navigation";
 
