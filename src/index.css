@@ -289,6 +289,8 @@ html.lightweight-mode .hero-depth-orbit { display: none; }
 
 /* Static ambient backdrop on touch screens; avoid full-viewport canvas and backdrop blur. */
 @media (max-width: 1023px), (pointer: coarse) {
-  body { background-color: hsl(var(--background)); }
+  body { background-color: hsl(var(--background)); transition:none; }
+  /* Avoid expensive compositor layers on touch devices. */
+  main [class*="backdrop-blur"], #mobile-bottom-nav { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
   nav { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background-color:hsl(var(--background) / .98) !important; }
 }

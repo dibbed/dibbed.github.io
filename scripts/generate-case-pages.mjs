@@ -7,6 +7,7 @@ const root=resolve(import.meta.dirname,"..");
 const dist=join(root,"dist");
 const registry=JSON.parse(await readFile(join(root,"src/data/portfolio-content.json"),"utf8"));
 const template=await readFile(join(dist,"index.html"),"utf8");
+const fontCSS=(await readFile(join(dist,"fonts/fonts.css"),"utf8")).replaceAll('url("./','url("/fonts/');
 const origin=registry.profile.site.replace(/\/$/,"");
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const repo=p=>"https://github.com/dibbed/"+p.repo;
@@ -31,6 +32,8 @@ const page=async ({path,lang="en",title,description,body,image="og-card.png",alt
   const canonical=origin+path;
   const fa=lang==="fa";
   let html=template.replace(/<html lang="en">/,'<html lang="'+lang+'" dir="'+(fa?"rtl":"ltr")+'">');
+  const fonts=fa?["vazirmatn-arabic-wght-normal.woff2","vazirmatn-latin-wght-normal.woff2"]:["inter-latin-wght-normal.woff2"];
+  html=html.replace(/<link rel="stylesheet" href="\/fonts\/fonts\.css"\s*\/?>/,fonts.map(f=>'<link rel="preload" href="/fonts/'+f+'" as="font" type="font/woff2" crossorigin>').join("")+"<style>"+fontCSS+"</style>");
   const field=(pattern,value)=>{if(!pattern.test(html))throw Error("Missing metadata field "+pattern);html=html.replace(pattern,()=>value)};
   field(/<title>[^<]*<\/title>/,"<title>"+esc(title)+"</title>");
   field(/<link rel="canonical" href="[^"]+"\s*\/>/,'<link rel="canonical" href="'+canonical+'" />'+(alternate?alternates(alternate):''));
@@ -88,3 +91,6 @@ routes.push("/try/","/guides/",...guideSlugs.map(s=>"/guides/"+s+"/"));
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...new Set(routes)].map(p=>'  <url><loc>'+origin+p+'</loc></url>').join("\n")+'\n</urlset>\n';
 await writeFile(join(dist,"sitemap.xml"),sitemap,"utf8");
 console.log("Generated "+routes.length+" public routes in sitemap, including five bilingual case studies, research pages and locale entrypoints.");
+
+// Identity checked after publication to avoid measuring stale Pages content.
+await writeFile(join(dist,"build-info.json"),JSON.stringify({commit:process.env.GITHUB_SHA??"local"},null,2)+"\n","utf8");

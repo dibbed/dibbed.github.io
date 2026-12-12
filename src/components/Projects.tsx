@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { caseStudies, caseStudyUrl } from "@/data/case-studies";
-import { motion } from "framer-motion";
 import { Github, ExternalLink, Search, X, Link2 } from "lucide-react";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { projects, type Project } from "@/data/resume-data";
@@ -11,7 +10,6 @@ import { ArchitectureLauncher } from "@/components/ArchitectureLauncher";
 import { toast } from "sonner";
 import { projectAnchor, projectShareUrl } from "@/lib/project-links";
 import { useLanguage } from "@/i18n/use-language";
-import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { translations } from "@/i18n/translations";
 
 const FOCUS_AREAS = [
@@ -47,7 +45,6 @@ export function Projects({
   onSearchChange,
 }: ProjectsProps) {
   const { t, lang } = useLanguage();
-  const { isLightweight } = useLightweightMode();
 
   const isFiltered = activeFilter !== "All" || searchQuery.trim().length > 0;
 
@@ -105,14 +102,11 @@ export function Projects({
               {lang === "fa" ? "راهنمای جست‌وجوپذیر پروژه‌ها" : "Searchable project guides"}
             </a>
           </div>
-        <motion.h2
-          initial={isLightweight ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+        <h2
           className="mb-8 text-center text-3xl font-bold"
         >
           {t(translations.sections.projects)}
-        </motion.h2>
+        </h2>
 
         {/* Interactive Filter Bar & Quick Search */}
         <div className="mb-5 flex flex-col gap-3 rounded-xl border border-border/60 bg-card/55 p-3.5 backdrop-blur-sm md:flex-row md:items-center md:justify-between">

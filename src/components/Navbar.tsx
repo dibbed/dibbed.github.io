@@ -126,7 +126,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
               size="icon"
               onClick={switchLanguage}
               title={lang === "en" ? "فارسی" : "English"}
-              aria-label={t(translations.nav.switchLangLabel)}
+              aria-label={(lang === "en" ? "FA: " : "EN: ") + t(translations.nav.switchLangLabel)}
               className="relative"
             >
               <Languages className="h-4 w-4" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function Navbar({ onOpenTerminal, onOpenCommandPalette }: NavbarProps) {
             variant="ghost"
             size="icon"
             onClick={switchLanguage}
-            aria-label={t(translations.nav.switchLangLabel)}
+            aria-label={(lang === "en" ? "FA: " : "EN: ") + t(translations.nav.switchLangLabel)}
             className="relative h-[44px] w-[44px]"
           >
             <Languages className="h-5 w-5" aria-hidden="true" />

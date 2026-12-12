@@ -13,18 +13,7 @@ export default defineConfig({
     },
   },
   plugins: [react()],
-  build: {
-    rollupOptions: {
-      output: {
-        // Stable framework chunks improve caching without importing deferred sections early.
-        manualChunks(id) {
-          const modulePath = id.replace(/\\/g, "/");
-          if (/\/node_modules\/(react|react-dom|scheduler)\//.test(modulePath)) return "react-vendor";
-          if (/\/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(modulePath)) return "motion-vendor";
-        },
-      },
-    },
-  },
+  // Preserve dynamic-import boundaries instead of forced eager shared chunks.
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

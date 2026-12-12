@@ -3,7 +3,7 @@ import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./src/**/*.{ts,tsx}", "!./src/test/**/*", "!./src/**/*.test.{ts,tsx}", "!./src/**/*.spec.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {

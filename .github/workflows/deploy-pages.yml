@@ -92,7 +92,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: |
           mkdir -p quality-reports
-          python -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
+          python scripts/serve-release.py --port 4173 --directory dist > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           for locale in en fa; do
             route=""; if [ "$locale" = fa ]; then route="fa/"; fi
@@ -114,6 +114,7 @@ jobs:
       - name: Verify output assets
         run: |
           test -f dist/index.html
+          test -f dist/build-info.json
           # Deep GitHub Pages routes must load root-absolute JS/CSS assets.
           grep -Eq 'src="/assets/' dist/index.html
           grep -Eq 'href="/assets/' dist/index.html
@@ -154,3 +155,48 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
+
+  verify-public:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Confirm deployed commit and public pages
+        run: |
+          set -e
+          mkdir -p quality-reports
+          for i in {1..30}; do
+            if curl -fsS --max-time 10 "https://dibbed.github.io/build-info.json?sha=$GITHUB_SHA" | grep -Fq "$GITHUB_SHA"; then
+              echo "LIVE_COMMIT $GITHUB_SHA"
+              break
+            fi
+            if [ "$i" = 30 ]; then echo "Public build identity not confirmed"; exit 1; fi
+            sleep 5
+          done
+          for route in "" "fa/" "resume.pdf" "resume-ai.pdf" "resume-research.pdf" "resume-fa.pdf" "resume.txt" "fa/try/" "try/" "sitemap.xml"; do
+            curl -fsSL --max-time 20 -o /dev/null -w "PUBLIC_HTTP %{http_code} %{url_effective}\n" "https://dibbed.github.io/$route"
+          done
+      - name: Lighthouse on published GitHub Pages (mobile and desktop)
+        run: |
+          for locale in en fa; do
+            route=""; if [ "$locale" = fa ]; then route="fa/"; fi
+            for device in mobile desktop; do
+              args=(); if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+              npx --yes lighthouse@12.8.2 "https://dibbed.github.io/$route" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="quality-reports/lighthouse-$locale-$device.json" --quiet
+            done
+          done
+          node scripts/report-lighthouse.mjs
+      - name: Upload public QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-public-quality-reports
+          path: quality-reports/
+          if-no-files-found: warn
