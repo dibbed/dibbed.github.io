@@ -286,9 +286,7 @@ export function caseStudyForSlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((item) => item.slug === slug);
 }
 
-export function caseStudyUrl(slug: string, lang: "en" | "fa" = "en"): string {
-  return (lang === "fa" ? "/fa" : "") + "/case-studies/" + slug + "/";
-}
+export { caseStudyUrl } from "@/lib/case-study-url";
 
 export function evidenceUrl(study: CaseStudy, path: string): string {
   return "https://github.com/dibbed/" + study.repo + "/blob/" + study.sourceCommit + "/" + path;

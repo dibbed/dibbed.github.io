@@ -68,7 +68,7 @@ export function Contact() {
         </motion.div>
 
         <p className="mt-6 font-semibold">Evolve or Repeat.</p>
-        <p className="mt-4 font-mono text-xs text-muted-foreground/70">
+        <p className="mt-4 font-mono text-xs text-muted-foreground">
           {t({
             en: translations.contact.copyright.en(new Date().getFullYear()),
             fa: translations.contact.copyright.fa(new Date().getFullYear()),

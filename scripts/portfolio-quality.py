@@ -16,7 +16,7 @@ rows=[]
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
-        for lang,width,height,theme in [("en",1440,900,"dark"),("fa",390,844,"light"),("en",390,844,"dark"),("fa",1440,900,"light")]:
+        for lang,width,height,theme in [(lang,width,height,theme) for lang in ("en","fa") for width,height in ((1440,900),(390,844)) for theme in ("dark","light")]:
             ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce",color_scheme=theme)
             ctx.add_init_script(f"localStorage.setItem('theme','{theme}')")
             ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base+"/") else r.abort())

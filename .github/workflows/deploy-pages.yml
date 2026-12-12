@@ -101,7 +101,7 @@ jobs:
               npx --yes lighthouse@12.8.2 "http://127.0.0.1:4173/$route" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="quality-reports/lighthouse-$locale-$device.json" --quiet
             done
           done
-          node -e 'for(const f of require("fs").readdirSync("quality-reports").filter(n=>n.startsWith("lighthouse-"))){const r=require("./quality-reports/"+f);if(r.runtimeError)throw Error(JSON.stringify(r.runtimeError));console.log(f,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]))),JSON.stringify(Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time"].map(k=>[k,r.audits[k]?.numericValue]))));console.log("LIGHTHOUSE_DETAIL "+f+" "+JSON.stringify(Object.values(r.audits).filter(a=>a.score!==null&&a.score<1&&a.scoreDisplayMode!=="informative"&&a.scoreDisplayMode!=="manual").map(a=>({id:a.id,score:a.score,display:a.displayValue,items:a.details?.items?.slice(0,3)?.map(i=>({node:i.node,source:i.source,url:i.url,wastedMs:i.wastedMs}))}))))}'
+          node scripts/report-lighthouse.mjs
 
       - name: Upload QA reports
         if: always()

@@ -289,6 +289,6 @@ html.lightweight-mode .hero-depth-orbit { display: none; }
 
 /* Static ambient backdrop on touch screens; avoid full-viewport canvas and backdrop blur. */
 @media (max-width: 1023px), (pointer: coarse) {
-  body { background-image: radial-gradient(ellipse at 50% 0%, hsl(var(--primary) / .07), transparent 650px); background-repeat:no-repeat; }
+  body { background-color: hsl(var(--background)); }
   nav { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background-color:hsl(var(--background) / .98) !important; }
 }
