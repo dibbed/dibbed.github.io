@@ -11,7 +11,7 @@ import { projects } from "@/data/resume-data";
 afterEach(()=>cleanup());
 describe("work-first portfolio and reviewed content",()=>{
   it("offers four real role-specific CVs and an explicit project inquiry",()=>{
-    render(<LanguageProvider><MemoryRouter future={{v7_startTransition:true,v7_relativeSplatPath:true}}><HiringTrail/></MemoryRouter></LanguageProvider>);
+    render(<LanguageProvider><MemoryRouter><HiringTrail/></MemoryRouter></LanguageProvider>);
     expect(screen.getByRole("heading",{name:"Work with me"})).toBeTruthy();
     for(const cv of content.resumes) expect(screen.getByRole("link",{name:new RegExp(cv.title.en)})).toHaveAttribute("href","/"+cv.file);
     expect(screen.getByRole("link",{name:"Discuss a project"}).getAttribute("href")).toMatch(/^mailto:.*subject=Project%20inquiry/);
@@ -53,7 +53,7 @@ describe("work-first portfolio and reviewed content",()=>{
     expect(screen.getByText(/Nothing is stored or sent/)).toBeTruthy();
   });
   it("can open the evidence-first hiring disclosure",()=>{
-    const {container}=render(<LanguageProvider><MemoryRouter future={{v7_startTransition:true,v7_relativeSplatPath:true}}><HiringTrail/></MemoryRouter></LanguageProvider>);
+    const {container}=render(<LanguageProvider><MemoryRouter><HiringTrail/></MemoryRouter></LanguageProvider>);
     const details=container.querySelector("details")!;
     const evidence = screen.getByText("Evidence-first hiring trail").closest("details")!;
     expect(evidence.open).toBe(false);

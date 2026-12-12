@@ -14,7 +14,7 @@ function renderShowcase() {
   return render(
     <LightweightModeProvider>
       <LanguageProvider>
-        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter>
           <CinematicShowcase />
           <ScrollStage><section>Next editorial section</section></ScrollStage>
           <ScrollProgress />

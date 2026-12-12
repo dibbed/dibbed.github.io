@@ -73,13 +73,13 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: python scripts/verify-seo.py
 
-      - name: Dependency audit (report)
+      - name: Dependency audit (zero known advisories)
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
         run: |
           mkdir -p quality-reports
           npm audit --json > quality-reports/npm-audit.json || true
           npm audit --omit=dev --json > quality-reports/npm-audit-runtime.json || true
-          node -e 'for(const p of ["npm-audit","npm-audit-runtime"]){const r=require("./quality-reports/"+p+".json");if(!r.metadata)throw Error("Audit unavailable: "+p);console.log(p,JSON.stringify(r.metadata.vulnerabilities));for(const [n,v] of Object.entries(r.vulnerabilities||{})) console.log(n,v.severity,JSON.stringify(v.fixAvailable));}'
+          node -e 'for(const p of ["npm-audit","npm-audit-runtime"]){const r=require("./quality-reports/"+p+".json");if(!r.metadata)throw Error("Audit unavailable: "+p);console.log(p,JSON.stringify(r.metadata.vulnerabilities));for(const [n,v] of Object.entries(r.vulnerabilities||{})) console.log(n,v.severity,JSON.stringify(v.fixAvailable));if(r.metadata.vulnerabilities.total!==0)process.exitCode=1;}'
 
       - name: Accessibility and page length audit
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.guides.outcome == 'success' }}
@@ -154,68 +154,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v4
-
-  dependency-candidate:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-      - name: Audit locked dependencies and prepare targeted major update candidate
-        run: |
-          mkdir -p quality-reports
-          cp package-lock.json "$RUNNER_TEMP/lock-before.json"
-          cp package.json "$RUNNER_TEMP/package-before.json"
-          npm audit --json > quality-reports/npm-before.json || true
-          npm audit --omit=dev --json > quality-reports/npm-runtime-before.json || true
-          node scripts/prepare-dependency-candidate.mjs
-          # Resolve a fresh candidate graph, not the incompatible old root peer edges.
-          rm -f package-lock.json
-          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
-          npm audit fix --package-lock-only --ignore-scripts --no-fund > quality-reports/npm-fix.log 2>&1 || true
-          npm audit --json > quality-reports/npm-after.json || true
-          npm audit --omit=dev --json > quality-reports/npm-runtime-after.json || true
-          node --input-type=commonjs <<'NODE'
-          const fs=require('fs');
-          for(const name of ['npm-before','npm-runtime-before','npm-after','npm-runtime-after']){
-            const r=JSON.parse(fs.readFileSync('quality-reports/'+name+'.json','utf8'));
-            if(!r.metadata)throw Error('Audit unavailable: '+name);
-            console.log('AUDIT_RESULT '+name+' '+JSON.stringify(r.metadata.vulnerabilities));
-            for(const [key,v] of Object.entries(r.vulnerabilities||{})) console.log('AUDIT_ITEM '+name+' '+JSON.stringify({name:key,severity:v.severity,fix:v.fixAvailable,via:v.via.map(x=>typeof x==='string'?x:{title:x.title,url:x.url,range:x.range}),nodes:v.nodes}));
-          }
-          const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/lock-before.json','utf8'));
-          const after=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
-          const changed={};
-          const removed=[];
-          for(const [k,v] of Object.entries(after.packages))if(JSON.stringify(v)!==JSON.stringify(before.packages[k]))changed[k]=v;
-          for(const k of Object.keys(before.packages))if(!(k in after.packages))removed.push(k);
-          const {packages,...meta}=after;
-          const candidate={meta,changed,removed,package:JSON.parse(fs.readFileSync('package.json','utf8'))};
-          fs.writeFileSync('quality-reports/lock-candidate.json',JSON.stringify(candidate,null,2));
-          console.log('LOCK_CANDIDATE_META '+JSON.stringify(meta));
-          console.log('LOCK_CANDIDATE_PACKAGE '+JSON.stringify(candidate.package));
-          for(const key of removed)console.log('LOCK_REMOVE '+JSON.stringify(key));
-          for(const [key,value] of Object.entries(changed))console.log('LOCK_CHANGE '+JSON.stringify([key,value]));
-          console.log('LOCK_COUNTS '+JSON.stringify({changed:Object.keys(changed).length,removed:removed.length}));
-          NODE
-          cp package-lock.json quality-reports/package-lock-candidate.json
-          npm ci --no-fund --no-audit
-      - name: Validate targeted dependency migration
-        run: |
-          npm run lint
-          npx tsc --noEmit -p tsconfig.app.json
-          npm run test
-          npm run build
-      - name: Upload dependency candidate evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-audit-candidate
-          path: quality-reports/
-          if-no-files-found: error

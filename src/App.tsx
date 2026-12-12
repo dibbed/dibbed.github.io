@@ -41,7 +41,7 @@ const App = () => (
         <LanguageProvider>
           <AmbientBackground />
           <Sonner />
-          <BrowserRouter basename={getBasePath() || "/"} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <BrowserRouter basename={getBasePath() || "/"}>
             <RouteLanguageSync />
             <Routes>
               <Route path="/" element={<Index />} />

@@ -14,7 +14,7 @@ function ProjectHarness() {
   return (
     <LightweightModeProvider>
       <LanguageProvider>
-        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter>
         <Projects
           activeFilter={area}
           onFilterChange={setArea}
