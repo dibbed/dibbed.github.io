@@ -41,6 +41,10 @@
     {
       "label": "Telegram",
       "url": "https://t.me/dibbed"
+    },
+    {
+      "label": "DEV",
+      "url": "https://dev.to/dibbed"
     }
   ]
 }
