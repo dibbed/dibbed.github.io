@@ -16,15 +16,24 @@ class Page(HTMLParser):
         self.alternates={}
         self.lang=None
         self.title=False
+        self.json_ld=[]
+        self.in_json_ld=False
+        self.links=set()
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="html":self.lang=a.get("lang")
         if tag=="title":self.title=True
+        if tag=="a" and a.get("href"):self.links.add(a["href"])
+        if tag=="script" and a.get("type")=="application/ld+json":self.in_json_ld=True
         if tag=="meta":
             key=a.get("name") or a.get("property")
             if key:self.meta[key]=a.get("content","")
         if tag=="link" and a.get("rel")=="canonical":self.canonical.append(a.get("href"))
         if tag=="link" and a.get("rel")=="alternate" and "hreflang" in a:self.alternates[a["hreflang"]]=a.get("href")
+    def handle_data(self,data):
+        if self.in_json_ld:self.json_ld.append(json.loads(data))
+    def handle_endtag(self,tag):
+        if tag=="script":self.in_json_ld=False
 def parse(path):
     p=Page()
     p.feed((dist/path.lstrip("/")/"index.html").read_text(encoding="utf-8"))
@@ -51,4 +60,14 @@ for url in routes:
             assert peer.alternates.get("fa" if path.startswith("/fa/") else "en")==url,(path,alternate)
         assert {"en","fa"}<=page.alternates.keys(),path
     checked+=1
-print(json.dumps({"metadata_routes_verified":checked}))
+identity=json.loads((dist.parent/"src/data/identity.json").read_text(encoding="utf-8"))
+expected_links={link["url"] for link in identity["links"]}
+for path in ["/","/fa/"]:
+    page=parse(path)
+    profiles=[schema for schema in page.json_ld if schema.get("@type")=="ProfilePage"]
+    assert len(profiles)==1,(path,profiles)
+    person=profiles[0]["mainEntity"]
+    assert person["@type"]=="Person" and person["@id"]==origin+"/#person",path
+    assert person["name"]==identity["name"] and person["alternateName"]==identity["alternateName"],path
+    assert set(person["sameAs"])==expected_links and expected_links<=page.links,path
+print(json.dumps({"metadata_routes_verified":checked,"identity_profiles_verified":2}))

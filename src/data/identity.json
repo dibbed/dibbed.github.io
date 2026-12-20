@@ -1,0 +1,46 @@
+{
+  "name": "Ali Khalili",
+  "alternateName": [
+    "Dibbed",
+    "علی خلیلی",
+    "ItsDibbed"
+  ],
+  "intro": {
+    "en": "I'm Ali Khalili (Dibbed), a Python backend developer, psychology student, and creator of Persian animated comedy.",
+    "fa": "من علی خلیلی (Dibbed) هستم؛ توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و سازنده انیمیشن‌های طنز فارسی."
+  },
+  "description": {
+    "en": "Ali Khalili (Dibbed) is a Python backend developer, psychology student and creator of Persian animated shorts. Explore his projects and official profiles.",
+    "fa": "علی خلیلی (Dibbed)، توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و خالق انیمیشن طنز فارسی. پروژه‌ها و پروفایل‌های رسمی."
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/dibbed"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ali-khalili-dibbed/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@ItsDibbed"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/itsDibbed/"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/Dibbed_"
+    },
+    {
+      "label": "Reddit",
+      "url": "https://www.reddit.com/user/Dibbedusername/"
+    },
+    {
+      "label": "Telegram",
+      "url": "https://t.me/dibbed"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/use-language";
 import { translations } from "@/i18n/translations";
 import content from "@/data/portfolio-content.json";
+import identity from "@/data/identity.json";
 import { getResumeUrl } from "@/lib/utils";
 import { navigateToPortfolioSection } from "@/lib/portfolio-navigation";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
@@ -51,9 +52,14 @@ export function Hero() {
         <p className="mb-4 text-base font-semibold text-foreground sm:text-lg">{lang==="fa"?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":content.profile.title}</p>
 
         <p className="mx-auto mb-6 max-w-3xl text-base leading-8 text-muted-foreground lg:mb-8 lg:text-lg">
-          {content.profile.summary[lang]}
+          {identity.intro[lang]}
+          {" "}
+          {lang === "fa" ? "در کنار ساخت نرم‌افزار، ویدیوهای کوتاه من را ببینید:" : "Find my animated shorts on:"}
+          {" "}
+          {identity.links.filter(link => link.label === "YouTube" || link.label === "Instagram").map(link => (
+            <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="mx-1 underline underline-offset-2 hover:text-primary">{link.label}</a>
+          ))}
         </p>
-
         <p className="mb-5 text-sm font-semibold text-primary">{content.profile.availability[lang]}</p>
         <div className="flex flex-col">
         {/* Stats: mobile prioritizes evidence-relevant figures after the calls to action. */}

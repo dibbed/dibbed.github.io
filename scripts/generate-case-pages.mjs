@@ -7,6 +7,7 @@ const root=resolve(import.meta.dirname,"..");
 const dist=join(root,"dist");
 const registry=JSON.parse(await readFile(join(root,"src/data/portfolio-content.json"),"utf8"));
 const template=await readFile(join(dist,"index.html"),"utf8");
+const identity=JSON.parse(await readFile(join(root,"src/data/identity.json"),"utf8"));
 const fontCSS=(await readFile(join(dist,"fonts/fonts.css"),"utf8")).replaceAll('url("./','url("/fonts/');
 const origin=registry.profile.site.replace(/\/$/,"");
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -15,7 +16,7 @@ const featured=registry.projects.filter(p=>p.featured);
 const routes=[];
 const href=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
 const shortDescription=s=>{const chars=Array.from(s??"");if(chars.length<=155)return chars.join("");const trimmed=chars.slice(0,152).join("");const end=trimmed.lastIndexOf(" ");return (end>90?trimmed.slice(0,end):trimmed)+"…";};
-const person={"@type":"Person",name:"Ali Khalili",url:origin+"/",sameAs:["https://github.com/dibbed","https://t.me/dibbed"]};
+const person={"@type":"Person","@id":origin+"/#person",name:identity.name,alternateName:identity.alternateName,url:origin+"/",jobTitle:registry.profile.title,description:identity.description.en,sameAs:identity.links.map(link=>link.url)};
 const ld=entity=>'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org",...entity}).replaceAll("<","\\u003c")+'</script>';
 const alternates=alt=>'<link rel="alternate" hreflang="en" href="'+origin+alt.en+'"><link rel="alternate" hreflang="fa" href="'+origin+alt.fa+'"><link rel="alternate" hreflang="x-default" href="'+origin+alt.en+'">';
 function standalone({path,lang,title,description,body,image="og-card.png",alternate,script="",entity}) {
@@ -27,7 +28,7 @@ async function writeStandalone(options) {
   const dir=join(dist,options.path.slice(1));await mkdir(dir,{recursive:true});await writeFile(join(dir,"index.html"),standalone(options),"utf8");routes.push(options.path);
 }
 
-const page=async ({path,lang="en",title,description,body,image="og-card.png",alternate,entity})=>{
+const page=async ({path,lang="en",title,description,body,image="og-card.png",alternate,entity,profilePage=false})=>{
   description=shortDescription(description);
   const canonical=origin+path;
   const fa=lang==="fa";
@@ -37,7 +38,7 @@ const page=async ({path,lang="en",title,description,body,image="og-card.png",alt
   const field=(pattern,value)=>{if(!pattern.test(html))throw Error("Missing metadata field "+pattern);html=html.replace(pattern,()=>value)};
   field(/<title>[^<]*<\/title>/,"<title>"+esc(title)+"</title>");
   field(/<link rel="canonical" href="[^"]+"\s*\/>/,'<link rel="canonical" href="'+canonical+'" />'+(alternate?alternates(alternate):''));
-  html=html.replace("</head>",'<meta property="og:locale" content="'+(fa?"fa_IR":"en_US")+'">'+(entity?ld({"@type":"WebPage",name:title,url:canonical,inLanguage:lang,description,author:person,mainEntity:entity}):'')+"</head>");
+  html=html.replace("</head>",'<meta property="og:locale" content="'+(fa?"fa_IR":"en_US")+'">'+(profilePage?ld({"@type":"ProfilePage","@id":canonical+"#profile",name:title,url:canonical,inLanguage:lang,description,mainEntity:person}):entity?ld({"@type":"WebPage",name:title,url:canonical,inLanguage:lang,description,author:person,mainEntity:entity}):'')+"</head>");
   for(const [key,value] of [["description",description],["twitter:title",title],["twitter:description",description],["twitter:image",origin+"/"+image]]){
     field(new RegExp('<meta name="'+key+'" content="[^"]*"\\s*/>'),'<meta name="'+key+'" content="'+esc(value)+'" />');
   }
@@ -50,9 +51,9 @@ const page=async ({path,lang="en",title,description,body,image="og-card.png",alt
 };
 const homeBody=lang=>{
   const fa=lang==="fa";
-  return '<h1>'+esc(fa?"علی خلیلی":"Ali Khalili")+'</h1><p>'+esc(fa?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":registry.profile.title)+'</p><p>'+esc(registry.profile.summary[lang])+'</p><h2>'+esc(fa?"همکاری با من":"Work with me")+'</h2><p>'+esc(registry.profile.availability[lang])+'</p><p>'+href("mailto:"+registry.profile.email,fa?"ایمیل":"Email")+' · '+href("https://"+registry.profile.telegram,"Telegram")+' · '+href("https://"+registry.profile.github,"GitHub")+'</p><h2>'+esc(fa?"رزومه‌ها":"Resumes")+'</h2><ul>'+registry.resumes.map(c=>"<li>"+href("/"+c.file,c.title[lang])+" · "+href("/"+c.file.replace(/\.pdf$/,".txt"),fa?"متن":"Text")+"</li>").join("")+'</ul><h2>'+esc(fa?"پروژه‌های منتخب":"Featured projects")+'</h2><ul>'+featured.map(p=>"<li>"+href((fa?"/fa":"")+"/case-studies/"+p.caseSlug+"/",p.name)+" — "+esc(p.summary[lang])+"</li>").join("")+'</ul><p>'+href(fa?"/fa/try/":"/try/",fa?"نمونه‌های واقعی":"Try real samples")+' · '+href(fa?"/fa/guides/":"/guides/",fa?"راهنمای پروژه‌ها":"Project guides")+' · '+href(fa?"/":"/fa/",fa?"English":"فارسی")+'</p><h2>'+esc(fa?"تجربه تجاری":"Commercial engineering")+'</h2><ul>'+registry.commercialCases.map(c=>"<li>"+href((fa?"/fa":"")+"/commercial/"+c.slug+"/",c.title[lang])+"</li>").join("")+'</ul><h2>'+esc(fa?"پژوهش":"Research")+'</h2><ul>'+registry.projects.filter(p=>p.finding).map(p=>"<li>"+href((fa?"/fa":"")+"/research/"+p.repo+"/",p.name)+" — "+esc(p.finding[lang])+"</li>").join("")+'</ul>';
+  return '<h1>'+esc(fa?"علی خلیلی (Dibbed)":"Ali Khalili (Dibbed)")+'</h1><p>'+esc(identity.intro[lang])+'</p><p>'+esc(fa?"توسعه‌دهنده بک‌اند پایتون | هوش مصنوعی و اتوماسیون":registry.profile.title)+'</p><p>'+esc(registry.profile.summary[lang])+'</p><h2>'+esc(fa?"همکاری با من":"Work with me")+'</h2><p>'+esc(registry.profile.availability[lang])+'</p><p>'+href("mailto:"+registry.profile.email,fa?"ایمیل":"Email")+' · '+identity.links.map(link=>href(link.url,link.label)).join(" · ")+'</p><h2>'+esc(fa?"رزومه‌ها":"Resumes")+'</h2><ul>'+registry.resumes.map(c=>"<li>"+href("/"+c.file,c.title[lang])+" · "+href("/"+c.file.replace(/\.pdf$/,".txt"),fa?"متن":"Text")+"</li>").join("")+'</ul><h2>'+esc(fa?"پروژه‌های منتخب":"Featured projects")+'</h2><ul>'+featured.map(p=>"<li>"+href((fa?"/fa":"")+"/case-studies/"+p.caseSlug+"/",p.name)+" — "+esc(p.summary[lang])+"</li>").join("")+'</ul><p>'+href(fa?"/fa/try/":"/try/",fa?"نمونه‌های واقعی":"Try real samples")+' · '+href(fa?"/fa/guides/":"/guides/",fa?"راهنمای پروژه‌ها":"Project guides")+' · '+href(fa?"/":"/fa/",fa?"English":"فارسی")+'</p><h2>'+esc(fa?"تجربه تجاری":"Commercial engineering")+'</h2><ul>'+registry.commercialCases.map(c=>"<li>"+href((fa?"/fa":"")+"/commercial/"+c.slug+"/",c.title[lang])+"</li>").join("")+'</ul><h2>'+esc(fa?"پژوهش":"Research")+'</h2><ul>'+registry.projects.filter(p=>p.finding).map(p=>"<li>"+href((fa?"/fa":"")+"/research/"+p.repo+"/",p.name)+" — "+esc(p.finding[lang])+"</li>").join("")+'</ul>';
 };
-for(const lang of ["en","fa"])await page({path:lang==="fa"?"/fa/":"/",lang,title:lang==="fa"?"علی خلیلی | توسعه‌دهنده بک‌اند و اتوماسیون":"Ali Khalili | Python Backend Engineer & AI Automation",description:lang==="fa"?"علی خلیلی، توسعه‌دهنده بک‌اند پایتون و اتوماسیون. نمونه‌کار تجاری، پروژه‌های هوش مصنوعی، رزومه و پژوهش روان‌شناسی.":"Ali Khalili, Python backend and automation engineer. Explore client engineering, AI infrastructure, public projects, resumes and psychology research.",body:homeBody(lang),alternate:{en:"/",fa:"/fa/"}});
+for(const lang of ["en","fa"])await page({path:lang==="fa"?"/fa/":"/",lang,title:lang==="fa"?"علی خلیلی (Dibbed) | توسعه‌دهنده بک‌اند و اتوماسیون":"Ali Khalili (Dibbed) | Python Backend Engineer & AI Automation",description:identity.description[lang],body:homeBody(lang),alternate:{en:"/",fa:"/fa/"},profilePage:true});
 for(const p of featured){
   const slug=p.caseSlug;
   const body=lang=>'<h1>'+esc(p.name)+'</h1><p>'+esc(p.summary[lang])+'</p><p>'+esc(p.note?.[lang]??"")+'</p><p>'+href(repo(p),"GitHub")+' · '+href(p.primary?.url??repo(p),p.primary?.[lang]??"Source")+' · '+href(lang==="fa"?"/fa/":"/",lang==="fa"?"بازگشت":"Portfolio")+'</p>';

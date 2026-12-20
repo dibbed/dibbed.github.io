@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
-import { Github, Send, Mail, Globe, MapPin } from "lucide-react";
+import { Github, Send, Mail, Globe, MapPin, Youtube, Instagram, Linkedin, ExternalLink } from "lucide-react";
 import { profile } from "@/data/resume-data";
+import identity from "@/data/identity.json";
 import { useLanguage } from "@/i18n/use-language";
 import { useLightweightMode } from "@/hooks/use-lightweight-mode-context";
 import { translations } from "@/i18n/translations";
 
+const icons = { GitHub: Github, Telegram: Send, YouTube: Youtube, Instagram, LinkedIn: Linkedin };
 const links = [
-  { icon: Github, label: "GitHub", href: `https://${profile.github}` },
-  { icon: Send, label: "Telegram", href: `https://${profile.telegram}` },
+  ...identity.links.map(link => ({ icon: icons[link.label as keyof typeof icons] ?? ExternalLink, label: link.label, href: link.url })),
   { icon: Mail, label: "Email", href: `mailto:${profile.email}` },
 ];
 
