@@ -6,7 +6,7 @@ Local-first MCP runtime for computer use, development, document operations and d
 
 Follow local HTTP setup in the observer profile with extensions disabled and a synthetic checkout fixture. Native desktop tools are Windows-specific; macOS is experimental.
 
-[Authoritative setup and limitations](https://github.com/dibbed/computerpilot-mcp/blob/main/docs/installation.md) · [Repository](https://github.com/dibbed/computerpilot-mcp) · [Report actual setup friction](https://github.com/dibbed/computerpilot-mcp/issues/new/choose)
+[Install from GitHub MCP Registry](https://github.com/mcp/io.github.dibbed/computerpilot-mcp) · [Install from PyPI](https://pypi.org/project/computerpilot-mcp/) · [Authoritative setup and limitations](https://github.com/dibbed/computerpilot-mcp/blob/main/docs/installation.md) · [Repository](https://github.com/dibbed/computerpilot-mcp) · [Report actual setup friction](https://github.com/dibbed/computerpilot-mcp/issues/new/choose)
 
 ## Read-only starting point
 
@@ -16,11 +16,11 @@ Choose local HTTP instead of the default tunnel. Start the server on loopback us
 
 ## Released build and real demos
 
-[Version 0.11.0](https://github.com/dibbed/computerpilot-mcp/releases/tag/v0.11.0) is available on GitHub (8 December 2026). See the [recorded browser walkthrough and reproducible demos](https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/product-demo.md), [MCPB installation validation](https://github.com/dibbed/computerpilot-mcp/actions/workflows/mcpb-validation.yml), and [Glama directory listing](https://glama.ai/mcp/servers/dibbed/computerpilot-mcp). These are not a hosted computer-control service.
+[Version 0.12.1](https://github.com/dibbed/computerpilot-mcp/releases/tag/v0.12.1) was released on 15 December 2026; see the [latest GitHub release](https://github.com/dibbed/computerpilot-mcp/releases/latest) for current downloads. For evidence, see the [recorded browser walkthrough and reproducible demos](https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/product-demo.md) (the original browser recording used v0.11.0), [MCPB installation validation](https://github.com/dibbed/computerpilot-mcp/actions/workflows/mcpb-validation.yml), and [Glama directory listing](https://glama.ai/mcp/servers/dibbed/computerpilot-mcp). These are not a hosted computer-control service.
 
-## Python package candidate
+## Python package
 
-A Python 3.11+ wheel and source distribution are under release validation. Clean Windows and Ubuntu WSL2 installations of the same wheel verified the installed stdio observer/full catalogues, synthetic file read and a real idempotent durable job. Trusted Publishing is configured, but the first PyPI upload is pending. [Candidate installation scope](https://github.com/dibbed/computerpilot-mcp/blob/ae32dd6f1154071c8268b748fdb194f79ca5920b/docs/PYPI.md) · [Raw Windows acceptance](https://github.com/dibbed/computerpilot-mcp/blob/1d7e6996129d2943bdc6cb87a3852eef81ba1d19/docs/security/evidence/2026-12-07/pypi-wheel-windows.json) · [Raw Linux acceptance](https://github.com/dibbed/computerpilot-mcp/blob/ae32dd6f1154071c8268b748fdb194f79ca5920b/docs/security/evidence/2026-12-07/pypi-wheel-linux-wsl2.json).
+The Python 3.11+ wheel and source distribution are published through Trusted Publishing on [PyPI](https://pypi.org/project/computerpilot-mcp/). Install using `python -m pip install computerpilot-mcp`. See the [distribution scope and installation instructions](https://github.com/dibbed/computerpilot-mcp/blob/main/docs/PYPI.md). Historical candidate acceptance checks verified the installed stdio observer/full catalogues, a synthetic file read and an idempotent durable job in clean Windows and Ubuntu WSL2 environments: [Raw Windows acceptance](https://github.com/dibbed/computerpilot-mcp/blob/1d7e6996129d2943bdc6cb87a3852eef81ba1d19/docs/security/evidence/2026-12-07/pypi-wheel-windows.json) · [Raw Linux acceptance](https://github.com/dibbed/computerpilot-mcp/blob/ae32dd6f1154071c8268b748fdb194f79ca5920b/docs/security/evidence/2026-12-07/pypi-wheel-linux-wsl2.json).
 
 ## Scope
 
