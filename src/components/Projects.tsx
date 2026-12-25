@@ -126,6 +126,7 @@ export function Projects({
                   key={area.key}
                   type="button"
                   aria-pressed={active}
+                  aria-label={`${lang === "fa" ? area.fa : area.en} ${count}`}
                   onClick={() => onFilterChange(area.key)}
                   className={`inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     active
