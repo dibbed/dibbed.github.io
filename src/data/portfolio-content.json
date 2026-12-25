@@ -133,8 +133,8 @@
     {
       "name": "ComputerPilot MCP",
       "repo": "computerpilot-mcp",
-      "status": "released",
-      "version": "0.11.0",
+      "status": "published",
+      "version": "0.12.1",
       "featured": 1,
       "summary": {
         "en": "Connect AI agents to real working environments. ComputerPilot gives them access to files, code, terminals, browsers and Windows desktop applications, with persistent jobs and explicit execution controls.",
@@ -142,9 +142,9 @@
       },
       "cv": "Built MCP tooling for files, code, browsers and Windows desktop automation; implemented SQLite-backed durable jobs, execution controls and recoverable workflows.",
       "primary": {
-        "en": "Download release",
-        "fa": "دانلود نسخه",
-        "url": "https://github.com/dibbed/computerpilot-mcp/releases/tag/v0.11.0"
+        "en": "Install from GitHub MCP Registry",
+        "fa": "نصب از رجیستری MCP گیت‌هاب",
+        "url": "https://github.com/mcp/io.github.dibbed/computerpilot-mcp"
       },
       "demo": {
         "en": "Real workflow recording",
@@ -152,8 +152,8 @@
         "url": "https://github.com/dibbed/computerpilot-mcp/blob/main/docs/examples/product-demo.md"
       },
       "note": {
-        "en": "GitHub releases are available for Windows and Linux. PyPI publication is pending; macOS source execution is experimental.",
-        "fa": "نسخه‌های ویندوز و لینوکس در گیت‌هاب منتشر شده‌اند. انتشار PyPI هنوز انجام نشده و اجرای سورس روی مک آزمایشی است."
+        "en": "Also available on PyPI as computerpilot-mcp (Python 3.11+). Windows and Linux releases are available on GitHub; native desktop tools are Windows-specific and macOS source execution is experimental.",
+        "fa": "بسته computerpilot-mcp برای پایتون ۳.۱۱ به بالا در PyPI منتشر شده است. نسخه‌های ویندوز و لینوکس در گیت‌هاب در دسترس‌اند؛ ابزارهای دسکتاپ بومی مخصوص ویندوز و اجرای سورس روی مک آزمایشی است."
       },
       "caseSlug": "computerpilot-mcp",
       "cvFa": "ابزار MCP برای کار دستیارهای هوشمند با فایل، کد، مرورگر و ویندوز؛ با کنترل اجرا و بازیابی وظایف."
