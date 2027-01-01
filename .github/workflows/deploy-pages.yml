@@ -183,6 +183,25 @@ jobs:
           for route in "" "fa/" "resume.pdf" "resume-ai.pdf" "resume-research.pdf" "resume-fa.pdf" "resume.txt" "fa/try/" "try/" "sitemap.xml"; do
             curl -fsSL --max-time 20 -o /dev/null -w "PUBLIC_HTTP %{http_code} %{url_effective}\n" "https://dibbed.github.io/$route"
           done
+          curl -fsSL --max-time 20 -D "$RUNNER_TEMP/sitemap.headers" -o "$RUNNER_TEMP/sitemap.xml" "https://dibbed.github.io/sitemap.xml"
+          grep -Eiq '^content-type: (application|text)/xml' "$RUNNER_TEMP/sitemap.headers"
+          python - "$RUNNER_TEMP/sitemap.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          path = sys.argv[1]
+          root = ET.parse(path).getroot()
+          namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [node.text for node in root.findall(".//sm:loc", namespace)]
+          assert root.tag.endswith("urlset"), root.tag
+          assert len(urls) >= 40, f"Expected at least 40 sitemap URLs, got {len(urls)}"
+          assert len(urls) == len(set(urls)), "Duplicate sitemap URLs"
+          assert all(url and url.startswith("https://dibbed.github.io/") for url in urls), "Unexpected sitemap host"
+          assert "https://dibbed.github.io/" in urls
+          assert "https://dibbed.github.io/fa/" in urls
+          print(f"PUBLIC_SITEMAP_OK urls={len(urls)}")
+          PY
+          curl -fsSL --max-time 20 -o "$RUNNER_TEMP/robots.txt" "https://dibbed.github.io/robots.txt"
+          grep -Fqx "Sitemap: https://dibbed.github.io/sitemap.xml" "$RUNNER_TEMP/robots.txt"
       - name: Lighthouse on published GitHub Pages (mobile and desktop)
         run: |
           for locale in en fa; do
