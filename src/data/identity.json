@@ -6,45 +6,48 @@
     "ItsDibbed"
   ],
   "intro": {
-    "en": "I'm Ali Khalili (Dibbed), a Python backend developer, psychology student, and creator of Persian animated comedy.",
-    "fa": "من علی خلیلی (Dibbed) هستم؛ توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و سازنده انیمیشن‌های طنز فارسی."
+    "en": "I'm Ali Khalili, professionally known as Dibbed and ItsDibbed: a Python backend developer, psychology student, and creator of Persian animated comedy.",
+    "fa": "من علی خلیلی هستم که با نام‌های Dibbed و ItsDibbed شناخته می‌شوم؛ توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و سازنده محتوای طنز و انیمیشن فارسی."
   },
   "description": {
-    "en": "Ali Khalili (Dibbed) is a Python backend developer, psychology student and creator of Persian animated shorts. Explore his projects and official profiles.",
-    "fa": "علی خلیلی (Dibbed)، توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و خالق انیمیشن طنز فارسی. پروژه‌ها و پروفایل‌های رسمی."
+    "en": "Ali Khalili, also known as Dibbed and ItsDibbed, is a Python backend developer, psychology student, and Persian animated comedy creator. This is his official website and portfolio.",
+    "fa": "علی خلیلی با نام‌های Dibbed و ItsDibbed شناخته می‌شود؛ توسعه‌دهنده بک‌اند پایتون، دانشجوی روان‌شناسی و سازنده محتوای طنز و انیمیشن فارسی. این وب‌سایت و پورتفولیوی رسمی اوست."
   },
   "links": [
     {
       "label": "GitHub",
-      "url": "https://github.com/dibbed"
+      "url": "https://github.com/dibbed",
+      "displayLabel": "GitHub @dibbed"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/itsdibbed/"
+      "url": "https://www.linkedin.com/in/itsdibbed/",
+      "displayLabel": "LinkedIn @itsdibbed"
     },
     {
       "label": "YouTube",
-      "url": "https://www.youtube.com/@ItsDibbed"
+      "url": "https://www.youtube.com/@ItsDibbed",
+      "displayLabel": "YouTube @ItsDibbed"
     },
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/itsDibbed/"
+      "url": "https://www.instagram.com/itsDibbed/",
+      "displayLabel": "Instagram @ItsDibbed"
     },
     {
       "label": "X",
-      "url": "https://x.com/ItsDibbed"
+      "url": "https://x.com/ItsDibbed",
+      "displayLabel": "X @ItsDibbed"
     },
     {
       "label": "Reddit",
-      "url": "https://www.reddit.com/user/Dibbedusername/"
-    },
-    {
-      "label": "Telegram",
-      "url": "https://t.me/dibbed"
+      "url": "https://www.reddit.com/user/Dibbedusername/",
+      "displayLabel": "Reddit u/Dibbedusername"
     },
     {
       "label": "DEV",
-      "url": "https://dev.to/dibbed"
+      "url": "https://dev.to/dibbed",
+      "displayLabel": "DEV @dibbed"
     }
   ]
 }

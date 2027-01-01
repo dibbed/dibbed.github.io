@@ -57,8 +57,11 @@ export function Hero() {
           {lang === "fa" ? "در کنار ساخت نرم‌افزار، ویدیوهای کوتاه من را ببینید:" : "Find my animated shorts on:"}
           {" "}
           {identity.links.filter(link => link.label === "YouTube" || link.label === "Instagram").map(link => (
-            <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="mx-1 underline underline-offset-2 hover:text-primary">{link.label}</a>
+            <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="mx-1 underline underline-offset-2 hover:text-primary">{link.displayLabel ?? link.label}</a>
           ))}
+          <span className="mx-1">·</span>
+          <a href={lang === "fa" ? "/fa/about/" : "/about/"} className="mx-1 underline underline-offset-2 hover:text-primary">{lang === "fa" ? "درباره علی خلیلی" : "About Ali Khalili"}</a>
+          <a href={lang === "fa" ? "/fa/creator/" : "/creator/"} className="mx-1 underline underline-offset-2 hover:text-primary">{lang === "fa" ? "هویت هنری ItsDibbed" : "ItsDibbed Creator"}</a>
         </p>
         <p className="mb-5 text-sm font-semibold text-primary">{content.profile.availability[lang]}</p>
         <div className="flex flex-col">

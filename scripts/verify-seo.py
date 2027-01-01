@@ -70,4 +70,19 @@ for path in ["/","/fa/"]:
     assert person["@type"]=="Person" and person["@id"]==origin+"/#person",path
     assert person["name"]==identity["name"] and person["alternateName"]==identity["alternateName"],path
     assert set(person["sameAs"])==expected_links and expected_links<=page.links,path
-print(json.dumps({"metadata_routes_verified":checked,"identity_profiles_verified":2}))
+    assert "ItsDibbed" in page.meta.get("og:title",""),path
+
+# About and creator entrypoints must resolve to the exact same Person entity.
+for path in ["/about/","/fa/about/","/creator/","/fa/creator/"]:
+    page=parse(path)
+    schemas=[schema for schema in page.json_ld if schema.get("@type") in ("AboutPage","WebPage")]
+    assert len(schemas)==1,(path,schemas)
+    person=schemas[0].get("mainEntity")
+    assert person and person.get("@type")=="Person",path
+    assert person.get("@id")==origin+"/#person",path
+    assert person.get("name")==identity["name"],path
+    assert person.get("alternateName")==identity["alternateName"],path
+    assert set(person.get("sameAs",[]))==expected_links,path
+    assert "ItsDibbed" in page.meta.get("og:title",""),path
+
+print(json.dumps({"metadata_routes_verified":checked,"identity_profiles_verified":2,"about_creator_pages_verified":4}))
