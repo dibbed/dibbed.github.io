@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dibbed.github.io/</loc></url>
   <url><loc>https://dibbed.github.io/fa/</loc></url>
+  <url><loc>https://dibbed.github.io/about/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/about/</loc></url>
+  <url><loc>https://dibbed.github.io/creator/</loc></url>
+  <url><loc>https://dibbed.github.io/fa/creator/</loc></url>
   <url><loc>https://dibbed.github.io/case-studies/computerpilot-mcp/</loc></url>
   <url><loc>https://dibbed.github.io/fa/case-studies/computerpilot-mcp/</loc></url>
   <url><loc>https://dibbed.github.io/case-studies/tenant-rag/</loc></url>
