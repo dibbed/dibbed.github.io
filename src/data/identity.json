@@ -16,35 +16,43 @@
   "links": [
     {
       "label": "GitHub",
-      "url": "https://github.com/dibbed"
+      "url": "https://github.com/dibbed",
+      "displayLabel": "GitHub @dibbed"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/itsdibbed/"
+      "url": "https://www.linkedin.com/in/itsdibbed/",
+      "displayLabel": "LinkedIn @itsdibbed"
     },
     {
       "label": "YouTube",
-      "url": "https://www.youtube.com/@ItsDibbed"
+      "url": "https://www.youtube.com/@ItsDibbed",
+      "displayLabel": "YouTube @ItsDibbed"
     },
     {
       "label": "Instagram",
-      "url": "https://www.instagram.com/itsDibbed/"
+      "url": "https://www.instagram.com/itsDibbed/",
+      "displayLabel": "Instagram @ItsDibbed"
     },
     {
       "label": "X",
-      "url": "https://x.com/ItsDibbed"
+      "url": "https://x.com/ItsDibbed",
+      "displayLabel": "X @ItsDibbed"
     },
     {
       "label": "Reddit",
-      "url": "https://www.reddit.com/user/Dibbedusername/"
+      "url": "https://www.reddit.com/user/Dibbedusername/",
+      "displayLabel": "Reddit u/Dibbedusername"
     },
     {
       "label": "Telegram",
-      "url": "https://t.me/dibbed"
+      "url": "https://t.me/dibbed",
+      "displayLabel": "Telegram @dibbed"
     },
     {
       "label": "DEV",
-      "url": "https://dev.to/dibbed"
+      "url": "https://dev.to/dibbed",
+      "displayLabel": "DEV @dibbed"
     }
   ]
 }
